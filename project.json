@@ -1,0 +1,449 @@
+{
+  "contentrating": "Everyone",
+  "description": "32-layer ultra-detailed anatomical Live2D audio-reactive wallpaper featuring procedural cozy ambient soundscapes, drowsy night-owl companion life cycle, Kemono paper-sketch mode, 24-band spectrum scene triggers, filmic cinema director with rack-focus DOF & 2.39:1 scope bars, independent saccadic eyes & blinks, true dual-channel stereo BPM groove, circadian sky & window weather, and kinetic karaoke lyrics.",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "parallax_strength": {
+        "order": 100,
+        "text": "Độ sâu Parallax 2.5D",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "audio_reactivity": {
+        "order": 101,
+        "text": "Độ nhạy phản ứng nhạc",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.2,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "spring_physics": {
+        "order": 102,
+        "text": "Bẻ cong tai & đuôi (Spring)",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "hair_flow": {
+        "order": 103,
+        "text": "Sóng tóc sau & gió",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "breath_motion": {
+        "order": 104,
+        "text": "Nhịp thở cơ thể",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "glow_intensity": {
+        "order": 105,
+        "text": "Ánh sáng Halo, LED & EQ",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "bg_fg_reactivity": {
+        "order": 106,
+        "text": "Phản ứng nền & tiền cảnh",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "bg_glitch_thresh": {
+        "order": 107,
+        "text": "Ngưỡng Glitch nền",
+        "type": "slider",
+        "value": 0.55,
+        "min": 0.2,
+        "max": 0.95,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.02
+      },
+      "auto_camera": {
+        "order": 108,
+        "text": "Tự động lắc camera nhẹ",
+        "type": "bool",
+        "value": true
+      },
+      "show_particles": {
+        "order": 109,
+        "text": "Bướm sáng & hạt bụi",
+        "type": "bool",
+        "value": true
+      },
+      "hide_hud": {
+        "order": 110,
+        "text": "Ẩn thanh test khi chạy nền",
+        "type": "bool",
+        "value": true
+      },
+      "enable_shadows": {
+        "order": 111,
+        "text": "Đổ bóng động giữa các lớp",
+        "type": "bool",
+        "value": true
+      },
+      "shadow_strength": {
+        "order": 112,
+        "text": "Cường độ đổ bóng (Shadow)",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "shadow_softness": {
+        "order": 113,
+        "text": "Độ rộng & mềm bóng",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.4,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "music_punch": {
+        "order": 114,
+        "text": "Lực phản ứng theo mức độ nhạc",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "eye_life": {
+        "order": 115,
+        "text": "Đảo mắt tự nhiên & chớp mắt",
+        "type": "bool",
+        "value": true
+      },
+      "blink_speed": {
+        "order": 116,
+        "text": "Tốc độ chớp mắt",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 1.8,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "show_lyrics": {
+        "order": 117,
+        "text": "Hiển thị Lyric chạy từng chữ",
+        "type": "bool",
+        "value": true
+      },
+      "lyric_scale": {
+        "order": 118,
+        "text": "Cỡ chữ Lyric",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.7,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "lyric_offset": {
+        "order": 119,
+        "text": "Độ lệch đồng bộ Lyric (ms)",
+        "type": "slider",
+        "value": 0,
+        "min": -1000,
+        "max": 1000,
+        "fraction": false,
+        "step": 25
+      },
+      "lyric_behind": {
+        "order": 120,
+        "text": "Lyric nền sau (chữ ngắn giãn full cao) & Random lớp",
+        "type": "bool",
+        "value": true
+      },
+      "split_sub_lyrics": {
+        "order": 121,
+        "text": "Tách tầng chiều sâu cho câu thì thầm & ad-lib",
+        "type": "bool",
+        "value": true
+      },
+      "bpm_stereo_groove": {
+        "order": 122,
+        "text": "Bắt nhịp BPM & chia stereo 3 nhân vật",
+        "type": "bool",
+        "value": true
+      },
+      "auto_director": {
+        "order": 123,
+        "text": "Đạo diễn đoạn nhạc & Drop Show tự động",
+        "type": "bool",
+        "value": true
+      },
+      "drop_show_intensity": {
+        "order": 124,
+        "text": "Cường độ Drop Show",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "cinema_mode": {
+        "order": 125,
+        "text": "Tự chuyển cảnh điện ảnh theo phổ âm",
+        "type": "bool",
+        "value": true
+      },
+      "cinema_scope": {
+        "order": 126,
+        "text": "Khung viền điện ảnh 2.39:1",
+        "type": "bool",
+        "value": true
+      },
+      "trigger_sensitivity": {
+        "order": 127,
+        "text": "Độ nhạy Trigger phổ âm",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 1.8,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "time_mode": {
+        "order": 195,
+        "text": "Chu kỳ ngày đêm cửa sổ",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "label": "Tự động theo giờ thực", "value": "auto" },
+          { "label": "Bình minh", "value": "dawn" },
+          { "label": "Ban ngày", "value": "day" },
+          { "label": "Hoàng hôn", "value": "dusk" },
+          { "label": "Đêm khuya", "value": "night" }
+        ]
+      },
+      "weather_mode": {
+        "order": 196,
+        "text": "Thời tiết ngoài cửa sổ",
+        "type": "combo",
+        "value": "clear",
+        "options": [
+          { "label": "Quang đãng", "value": "clear" },
+          { "label": "Mưa đêm", "value": "rain" },
+          { "label": "Tuyết rơi", "value": "snow" },
+          { "label": "Cánh hoa Sakura", "value": "sakura" }
+        ]
+      },
+      "weather_intensity": {
+        "order": 197,
+        "text": "Mật độ thời tiết cửa sổ",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "show_corner_clock": {
+        "order": 198,
+        "text": "Hiển thị đồng hồ góc phòng tinh gọn",
+        "type": "bool",
+        "value": true
+      },
+      "night_theme": {
+        "order": 199,
+        "text": "Theme Đêm (Midnight Moonlight)",
+        "type": "bool",
+        "value": true
+      },
+      "fx_fisheye": {
+        "order": 200,
+        "text": "Filter: Ống kính mắt cá (Fisheye)",
+        "type": "slider",
+        "value": 0.55,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_chroma": {
+        "order": 201,
+        "text": "Filter: Tách sắc RGB & Lens Kick (Bass)",
+        "type": "slider",
+        "value": 0.75,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_rays": {
+        "order": 202,
+        "text": "Filter: Tia sáng cửa sổ God Rays (Mid)",
+        "type": "slider",
+        "value": 0.7,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_glitch": {
+        "order": 203,
+        "text": "Filter: Micro-Glitch & Scanline (Snare)",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_grade": {
+        "order": 204,
+        "text": "Filter: Chỉnh màu điện ảnh & Halation",
+        "type": "slider",
+        "value": 0.8,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_grain": {
+        "order": 205,
+        "text": "Filter: Hạt phim 35mm & Lens Bokeh",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_sketch": {
+        "order": 206,
+        "text": "Filter: Nét giấy vẽ Kemono (Sketchbook)",
+        "type": "slider",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.02
+      },
+      "fx_motion_blur": {
+        "order": 207,
+        "text": "Filter: Làm mờ chuyển động (Motion Blur)",
+        "type": "slider",
+        "value": 0.75,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_cinematic": {
+        "order": 208,
+        "text": "Filter: Điện ảnh (Anamorphic & Filmic)",
+        "type": "slider",
+        "value": 0.65,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "cinema_look": {
+        "order": 209,
+        "text": "Màu phim điện ảnh (35mm Film Look)",
+        "type": "combo",
+        "value": "anime",
+        "options": [
+          { "label": "Anime (Shinkai)", "value": "anime" },
+          { "label": "Kodak 2383 (Theatrical)", "value": "kodak" },
+          { "label": "Fujifilm Eterna (Soft)", "value": "fuji" },
+          { "label": "Moonlit Noir (Silver)", "value": "noir" }
+        ]
+      },
+      "verse_env": {
+        "order": 210,
+        "text": "Đổi môi trường & thời tiết tự động theo mỗi Verse",
+        "type": "bool",
+        "value": true
+      },
+      "ambient_enabled": {
+        "order": 210,
+        "text": "Âm thanh nền thư giãn (Mưa, Gió, Rừ rừ, Lo-fi)",
+        "type": "bool",
+        "value": false
+      },
+      "ambient_volume": {
+        "order": 211,
+        "text": "Âm lượng âm nền thư giãn",
+        "type": "slider",
+        "value": 0.45,
+        "min": 0.0,
+        "max": 1.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.02
+      }
+    },
+    "supportsaudioprocessing": true,
+    "supportsmedia": true
+  },
+  "preview": "preview.jpg",
+  "tags": [
+    "Anime",
+    "Music",
+    "Relaxing"
+  ],
+  "title": "Kemono Neon Room — 32-Layer Live2D Audio-Reactive",
+  "type": "web",
+  "version": 8
+}
