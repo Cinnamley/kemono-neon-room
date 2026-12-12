@@ -398,6 +398,52 @@
         "precision": 2,
         "step": 0.05
       },
+      "fx_dof": {
+        "order": 208.5,
+        "text": "Filter: Xoá phông quang học 4 tầng (f/1.4)",
+        "type": "slider",
+        "value": 0.85,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "dof_focus_mode": {
+        "order": 208.8,
+        "text": "Mặt phẳng lấy nét 4 tầng (DOF)",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "label": "Tự động theo góc máy & nhân vật", "value": "auto" },
+          { "label": "Nền phòng & cửa sổ", "value": "bg" },
+          { "label": "Cả 3 nhân vật", "value": "chars" },
+          { "label": "Cận Cinnamley (Hero)", "value": "hero" },
+          { "label": "Tiền cảnh (Chăn, Laptop, Tai nghe)", "value": "fg" }
+        ]
+      },
+      "fx_rim_light": {
+        "order": 208.9,
+        "text": "Filter: Ánh sáng viền 2.5D (3 nguồn sáng)",
+        "type": "slider",
+        "value": 0.9,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_depth_atmos": {
+        "order": 208.95,
+        "text": "Filter: Khí quyển 3 tầng & Bóng mây cửa sổ",
+        "type": "slider",
+        "value": 0.95,
+        "min": 0.0,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
       "cinema_look": {
         "order": 209,
         "text": "Màu phim điện ảnh (35mm Film Look)",

@@ -51,7 +51,7 @@ function loadLyricHelpersFromIndexHtml() {
     ${html.slice(hStart, hEnd)}
     ${html.slice(smStart, smEnd)}
     ${html.slice(blStart, blEnd)}
-    module.exports = { SAMPLE_NAIVE_YAML, SAMPLE_PUPSTAR_YAML, BUILTIN_TRACKS, parseEnhancedLrc, buildLyricChunks, shouldRunSampleIdleDemo, isShortBackgroundChunk, assignChunkLayouts, RANDOM_LYRIC_ZONES, classifySpecialWordEffect, computeCensorMosaicState, computeVisibleCanvasSpan, computeHoldCameraOffset, computeWordCameraCue, clampLayerTransformForEdges, resolveCharacterClickAction, resolveHubFocusChar, computeHoldIntroPhase, resolveCharacterIntroMotif, parseTrackMetadata, computeInterpolatedWeMediaTime, applyWeMediaTimelineEvent, cleanMediaQueryForLrclib, tokenizeLyricText, estimateWordWeight, computeWordSpans, shouldMergeAdjacentLrcLine, buildWallpaperCinQueryPairs, evaluateLyricCandidate, isGoodLyricCandidate, computeLrcDecoyPenalty, rankLyricCandidates, parseLrclibYamlLyricsfile, parseNeteaseYrcToLrc, parseKugouKrcToLrc, EYE_RIG, computeBlinkEnvelope, computeBlinkBlend, deformEyeSocketNarrowing, deformIrisBlinkAndGaze, deformBlinkLidSettle, computeLidFollow, computePettingEyeClose, clampGazeOffset, combineBlinkAndExpression, computeUnifiedBreeze, computeHeadNeckTilt, computePlushSquish, hitTestForegroundProp, computeWindowLightIntensity, computeBgLyricEyeGlow, computeBgLyricNeonGlow, projectNdcThroughFisheye, stepAdaptiveAudioEngine, createMusicDirectorState, stepMusicSectionDirector, computeDropShowVisuals, serializeUserSettings, deserializeUserSettings, computeCircadianAtmosphere, createWindowWeatherState, stepWindowWeather, formatAmbientClockLabel, createBpmTrackerState, stepBpmTracker, computeStereoCharacterGroove, resolveLyricDepthSeparation, computeRealStereoPan, computeFilmicBloomParams, createSocialBondState, stepCharacterSocialBond, resolveWindowPropTap, cycleEnumOption, computeWordKineticState, resolveLyricPalette, computeWhisperTypographyDrift, CINEMA_SHOT_PRESETS, CINEMA_SHOT_ORDER, extractSpectrum24, createSpectrumTriggerState, stepSpectrumTriggerEngine, createCinemaDirectorState, stepCinemaDirector, computeSketchShaderMix, createCameraMotionBlurState, stepCameraMotionBlur, CINEMA_LOOKS, getCinemaLookProfile, computeCinematicPipelineParams, computeAnamorphicBokehOrbs, extractEmbeddedAudioCover, createTrackIntroState, triggerTrackIntro, stepTrackIntro, VERSE_ENVIRONMENTS, createVerseEnvironmentState, resetVerseEnvironmentState, cycleVerseEnvironment, stepVerseEnvironmentDirector, blendAtmosphereWithVerse, STRUCTURE_SECTION_META, extractAudioBandEnvelopesFromPcm, analyzeSongStructureFromEnvelopes, parseExternalStructureJson, lookupStructureAtTime, computeAmbientMixTargets, createCompanionLifeState, stepCompanionLifeState, cfg };
+    module.exports = { SAMPLE_NAIVE_YAML, SAMPLE_PUPSTAR_YAML, SAMPLE_LIVELEARN_YAML, BUILTIN_TRACKS, cleanUploadedAudioFilename, matchBuiltinTrackByTitle, parseEnhancedLrc, buildLyricChunks, shouldRunSampleIdleDemo, isShortBackgroundChunk, assignChunkLayouts, RANDOM_LYRIC_ZONES, classifySpecialWordEffect, computeCensorMosaicState, computeVisibleCanvasSpan, computeHoldCameraOffset, computeWordCameraCue, clampLayerTransformForEdges, resolveCharacterClickAction, resolveHubFocusChar, computeHoldIntroPhase, resolveCharacterIntroMotif, parseTrackMetadata, computeInterpolatedWeMediaTime, applyWeMediaTimelineEvent, cleanMediaQueryForLrclib, tokenizeLyricText, estimateWordWeight, computeWordSpans, shouldMergeAdjacentLrcLine, buildWallpaperCinQueryPairs, evaluateLyricCandidate, isGoodLyricCandidate, computeLrcDecoyPenalty, rankLyricCandidates, parseLrclibYamlLyricsfile, parseNeteaseYrcToLrc, parseKugouKrcToLrc, EYE_RIG, computeBlinkEnvelope, computeBlinkBlend, deformEyeSocketNarrowing, deformIrisBlinkAndGaze, deformBlinkLidSettle, computeLidFollow, computePettingEyeClose, clampGazeOffset, combineBlinkAndExpression, computeUnifiedBreeze, computeHeadNeckTilt, computePlushSquish, hitTestForegroundProp, computeWindowLightIntensity, computeBgLyricEyeGlow, computeBgLyricNeonGlow, projectNdcThroughFisheye, stepAdaptiveAudioEngine, createMusicDirectorState, stepMusicSectionDirector, computeDropShowVisuals, serializeUserSettings, deserializeUserSettings, computeCircadianAtmosphere, createWindowWeatherState, stepWindowWeather, formatAmbientClockLabel, createBpmTrackerState, stepBpmTracker, computeStereoCharacterGroove, resolveLyricDepthSeparation, computeRealStereoPan, computeFilmicBloomParams, createSocialBondState, stepCharacterSocialBond, resolveWindowPropTap, cycleEnumOption, computeWordKineticState, resolveLyricPalette, computeWhisperTypographyDrift, CINEMA_SHOT_PRESETS, CINEMA_SHOT_ORDER, extractSpectrum24, createSpectrumTriggerState, stepSpectrumTriggerEngine, createCinemaDirectorState, stepCinemaDirector, computeSketchShaderMix, createCameraMotionBlurState, stepCameraMotionBlur, CINEMA_LOOKS, getCinemaLookProfile, computeCinematicPipelineParams, computeAnamorphicBokehOrbs, extractEmbeddedAudioCover, createTrackIntroState, triggerTrackIntro, stepTrackIntro, VERSE_ENVIRONMENTS, createVerseEnvironmentState, resetVerseEnvironmentState, cycleVerseEnvironment, stepVerseEnvironmentDirector, blendAtmosphereWithVerse, STRUCTURE_SECTION_META, extractAudioBandEnvelopesFromPcm, analyzeSongStructureFromEnvelopes, parseExternalStructureJson, lookupStructureAtTime, computeAmbientMixTargets, createCompanionLifeState, stepCompanionLifeState, DOF_FOCUS_MODES, DOF_TIER_PRESETS, getLayerOpticalDepth, createOpticalDofState, resolveOpticalFocusTarget, computeLayerOpticalDof, computeLayerDofUvRadius, stepOpticalDofState, RIM_LIGHT_DIRS, getLayerRimProfile, computeRimDirectionalWeight, computeSceneRimLights, computeLayerRimUniforms, ATMOS_DEPTH_TIERS, getLayerGoboWeight, evaluateWindowGoboAt, createDepthAtmosState, stepDepthAtmosState, computeLayerGoboUniforms, cfg };
   `;
   const ctx: Record<string, unknown> = { module: { exports: {} }, Math, Intl, Date };
   vm.runInNewContext(snippet, ctx);
@@ -1579,7 +1579,7 @@ test('26. cozy ambient soundscape mixer, drowsy night-owl companion cycle, Kemon
 });
 
 test('27. Test Track #3 (INTERNET PUPSTAR feat. pawcord) word sync, silence breaks, quotes, whisper layers & stutter glitch FX', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 3, 'Expected 3 built-in test tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 4, 'Expected 4 built-in test tracks');
   const pupTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'pupstar');
   assert.ok(pupTrack, 'Expected built-in pupstar track in BUILTIN_TRACKS');
   assert.equal(pupTrack.index, 3);
@@ -1638,7 +1638,21 @@ test('27. Test Track #3 (INTERNET PUPSTAR feat. pawcord) word sync, silence brea
   assert.equal(helpers.classifySpecialWordEffect('whore,'), 'censor');
   assert.equal(helpers.classifySpecialWordEffect('shit'), 'censor');
 
-  // Settings persistence round-trips activeBuiltinTrackId = 'pupstar'
+  // Intro sample & echo word-sync lines match real audio
+  assert.ok(lrc.includes("<00:00.85>(Don't <00:01.08>you <00:01.28>worry)"), 'Expected opening intro line at 00:00.85');
+  assert.ok(lrc.includes('[00:02.45]'), 'Expected clean silence break after intro sample');
+  assert.ok(lrc.includes('<00:10.62>(artist,'), 'Expected intro artist echo at 00:10.62');
+
+  // Uploaded filename cleanup & built-in word-sync auto-matching
+  assert.equal(
+    helpers.cleanUploadedAudioFilename('fur_trash__pawcord__Miko_Kaila_-_INTERNET_PUPSTAR__feat._pawcord___1__b83f7d0a.mp3'),
+    'fur trash pawcord Miko Kaila - INTERNET PUPSTAR feat. pawcord'
+  );
+  const matchedPup = helpers.matchBuiltinTrackByTitle('fur_trash__pawcord__Miko_Kaila_-_INTERNET_PUPSTAR__feat._pawcord___1__b83f7d0a.mp3');
+  assert.ok(matchedPup && matchedPup.id === 'pupstar', 'Uploaded INTERNET PUPSTAR mp3 must auto-match built-in word-sync');
+  assert.equal(helpers.matchBuiltinTrackByTitle('Some Random Unrelated Song.mp3'), null);
+
+  // Settings persistence round-trips activeBuiltinTrackId = 'pupstar' (also default fallback)
   const ser = helpers.serializeUserSettings({}, { activeBuiltinTrackId: 'pupstar' });
   const deser = helpers.deserializeUserSettings(ser, {});
   assert.equal(deser.ok, true);
@@ -2190,6 +2204,370 @@ test('32. Offline Audio Structure Pre-Scanner (Im Drum, Drop, Verse 1/2, Sub-ver
   assert.equal(vDrop.changed, true);
   assert.equal(vDrop.reason, 'struct_drop');
   assert.equal(vDrop.env.id, helpers.VERSE_ENVIRONMENTS[atDrop.envIdx].id);
+});
+
+test('33. True 4-Tier Per-Layer Optical DOF (CoC math, focus pull, aspect-corrected UV radius, persistence & project.json)', () => {
+  // 1. Verify physical depth assignments across all 4 depth tiers
+  assert.equal(helpers.getLayerOpticalDepth('bg_room'), 0.12);
+  assert.equal(helpers.getLayerOpticalDepth('window_weather'), 0.12);
+  assert.equal(helpers.getLayerOpticalDepth('bg_vines'), 0.34);
+  assert.equal(helpers.getLayerOpticalDepth('left_head'), 0.72);
+  assert.equal(helpers.getLayerOpticalDepth('right_head'), 0.78);
+  assert.equal(helpers.getLayerOpticalDepth('center_halo'), 0.98);
+  assert.equal(helpers.getLayerOpticalDepth('center_head'), 1.00);
+  assert.equal(helpers.getLayerOpticalDepth('fg_duvet'), 1.08);
+  assert.equal(helpers.getLayerOpticalDepth('fg_headphones'), 1.15);
+  assert.equal(helpers.getLayerOpticalDepth('fg_laptop'), 1.15);
+
+  // 2. Idle wide ('auto') keeps all 3 characters crisp while bokeh'ing BG and FG props
+  const st = helpers.createOpticalDofState();
+  let snap = helpers.stepOpticalDofState(st, 0.05, {
+    filtersMaster: true,
+    fxDof: 0.85,
+    mode: 'auto',
+    isSoftwareGl: false,
+  });
+  assert.equal(snap.enabled, true);
+  assert.equal(snap.activeTier, 'chars');
+  assert.equal(snap.left.coc, 0);
+  assert.equal(snap.right.coc, 0);
+  assert.equal(snap.center.coc, 0);
+  assert.ok(snap.bg.coc > 0.35, `Expected BG CoC > 0.35 in wide mode, got ${snap.bg.coc}`);
+  assert.ok(snap.vines.coc > 0.20, `Expected vines CoC > 0.20 in wide mode, got ${snap.vines.coc}`);
+  assert.ok(snap.fgDuvet.coc > 0.05, `Expected fgDuvet CoC > 0.05 in wide mode, got ${snap.fgDuvet.coc}`);
+  assert.ok(snap.fgProp.coc > 0.20, `Expected fgProp CoC > 0.20 in wide mode, got ${snap.fgProp.coc}`);
+
+  // 3. Hero focus ('hero') isolates Cinnamley crisp, gently softens Shiro/Rei, strongly bokehs BG & FG
+  for (let i = 0; i < 40; i++) {
+    snap = helpers.stepOpticalDofState(st, 0.05, { filtersMaster: true, fxDof: 1.0, mode: 'hero' });
+  }
+  assert.equal(snap.activeTier, 'hero');
+  assert.equal(snap.center.coc, 0);
+  assert.ok(snap.left.coc > 0.15, `Expected Shiro defocused in hero mode, got ${snap.left.coc}`);
+  assert.ok(snap.right.coc > 0.10, `Expected Rei defocused in hero mode, got ${snap.right.coc}`);
+  assert.ok(snap.bg.coc > snap.left.coc, 'Expected BG more blurred than mid-rear characters in hero mode');
+  assert.ok(snap.fgProp.coc > 0.15, `Expected FG props blurred in hero mode, got ${snap.fgProp.coc}`);
+
+  // 4. Foreground focus ('fg') makes duvet/props crisp while defocusing characters & BG
+  for (let i = 0; i < 40; i++) {
+    snap = helpers.stepOpticalDofState(st, 0.05, { filtersMaster: true, fxDof: 1.0, mode: 'fg' });
+  }
+  assert.equal(snap.activeTier, 'fg');
+  assert.equal(snap.fgDuvet.coc, 0);
+  assert.equal(snap.fgProp.coc, 0);
+  assert.ok(snap.center.coc > 0.05, `Expected center defocused in fg mode, got ${snap.center.coc}`);
+  assert.ok(snap.bg.coc > 0.70, `Expected BG heavily bokeh'd in fg mode, got ${snap.bg.coc}`);
+
+  // 5. Background focus ('bg') makes room crisp & triggers rackPulse on big plane shift
+  const bgFirst = helpers.stepOpticalDofState(st, 0.05, { filtersMaster: true, fxDof: 1.0, mode: 'bg' });
+  assert.ok(bgFirst.rackPulse > 0.5, `Expected rackPulse spike when switching fg -> bg, got ${bgFirst.rackPulse}`);
+  for (let i = 0; i < 40; i++) {
+    snap = helpers.stepOpticalDofState(st, 0.05, { filtersMaster: true, fxDof: 1.0, mode: 'bg' });
+  }
+  assert.equal(snap.activeTier, 'bg');
+  assert.equal(snap.bg.coc, 0);
+  assert.ok(snap.fgProp.coc > 0.75, `Expected FG props strongly bokeh'd in bg mode, got ${snap.fgProp.coc}`);
+
+  // Verify asymmetric near-field multiplier (near layers blur stronger than equidistant far layers)
+  const nearDof = helpers.computeLayerOpticalDof(0.86 + 0.25, 0.86, 1.0, { tol: 0.04 });
+  const farDof = helpers.computeLayerOpticalDof(0.86 - 0.25, 0.86, 1.0, { tol: 0.04 });
+  assert.ok(nearDof.coc > farDof.coc, `Expected near CoC (${nearDof.coc}) > equidistant far CoC (${farDof.coc})`);
+
+  // 6. Auto focus priority: holdChar > cinemaShot > pointerFresh hover > idle
+  const tHold = helpers.resolveOpticalFocusTarget('auto', {
+    holdChar: 'left',
+    holdProgress: 0.6,
+    cinemaShot: 'hero_center',
+    pointerFresh: true,
+    hoverProp: 'laptop',
+  });
+  assert.equal(tHold.z, 0.72);
+  assert.equal(tHold.label, 'Shiro');
+
+  const tCine = helpers.resolveOpticalFocusTarget('auto', {
+    cinemaShot: 'portrait_right',
+    cinemaDof: 0.7,
+    pointerFresh: true,
+    hoverProp: 'laptop',
+  });
+  assert.equal(tCine.z, 0.78);
+  assert.equal(tCine.label, 'Rei');
+
+  const tHoverProp = helpers.resolveOpticalFocusTarget('auto', {
+    pointerFresh: true,
+    hoverProp: 'headphones',
+    hoverWindow: true,
+  });
+  assert.equal(tHoverProp.tier, 'fg');
+  assert.equal(tHoverProp.z, 1.14);
+
+  const tHoverWin = helpers.resolveOpticalFocusTarget('auto', {
+    pointerFresh: true,
+    hoverWindow: true,
+  });
+  assert.equal(tHoverWin.tier, 'bg');
+  assert.equal(tHoverWin.z, 0.16);
+
+  // 7. Disabling filtersMaster or fxDof=0 zeros all CoC cleanly
+  const offSnap = helpers.stepOpticalDofState(st, 0.05, { filtersMaster: false, fxDof: 1.4, mode: 'fg' });
+  assert.equal(offSnap.enabled, false);
+  assert.equal(offSnap.bg.coc, 0);
+  assert.equal(offSnap.fgProp.screenRadius, 0);
+
+  const zeroSnap = helpers.stepOpticalDofState(st, 0.05, { filtersMaster: true, fxDof: 0, mode: 'fg' });
+  assert.equal(zeroSnap.enabled, false);
+  assert.equal(zeroSnap.bg.coc, 0);
+
+  // 8. Aspect-corrected UV bokeh radius math & tiny-layer safety clamp
+  const zeroRad = helpers.computeLayerDofUvRadius(0, [0, 0, 1, 1], 1.0, 16 / 9);
+  assert.equal(zeroRad[0], 0);
+  assert.equal(zeroRad[1], 0);
+  const [ruFull, rvFull] = helpers.computeLayerDofUvRadius(0.015, [0, 0, 1, 1], 1.0, 16 / 9);
+  assert.ok(Math.abs(rvFull / ruFull - 16 / 9) < 0.01, `Expected isotropic circular ratio ~16/9, got ${(rvFull / ruFull).toFixed(3)}`);
+  const [ruTiny, rvTiny] = helpers.computeLayerDofUvRadius(0.018, [0.4, 0.4, 0.43, 0.43], 1.0, 16 / 9);
+  assert.ok(ruTiny <= 0.11 && rvTiny <= 0.11, `Expected tiny-layer UV radius <= 0.11, got [${ruTiny}, ${rvTiny}]`);
+
+  // 9. Settings persistence round-trip + project.json schema validation (preserving version 8)
+  const ser = helpers.serializeUserSettings({ fxDof: 1.42, dofFocusMode: 'fg' }, {});
+  const deser = helpers.deserializeUserSettings(ser, { fxDof: 0.85, dofFocusMode: 'auto' });
+  assert.equal(deser.ok, true);
+  assert.equal(deser.cfg.fxDof, 1.42);
+  assert.equal(deser.cfg.dofFocusMode, 'fg');
+
+  const serInvalid = helpers.serializeUserSettings({ fxDof: 9.9, dofFocusMode: 'bogus_plane' }, {});
+  const deserInvalid = helpers.deserializeUserSettings(serInvalid, { fxDof: 0.85, dofFocusMode: 'auto' });
+  assert.equal(deserInvalid.ok, true);
+  assert.equal(deserInvalid.cfg.fxDof, 2.0);
+  assert.equal(deserInvalid.cfg.dofFocusMode, 'auto');
+
+  const pj = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'project.json'), 'utf8'));
+  assert.equal(pj.version, 8);
+  assert.ok(pj.general && pj.general.properties && pj.general.properties.fx_dof, 'Missing project.json property: fx_dof');
+  assert.ok(pj.general.properties.dof_focus_mode, 'Missing project.json property: dof_focus_mode');
+  assert.equal(pj.general.properties.dof_focus_mode.options.length, 5);
+});
+
+test('34. Test Track #4 (LIVE & LEARN Interlude) word-level sync, speedcore drop silence break, embedded cover & filename auto-match', () => {
+  assert.equal(helpers.BUILTIN_TRACKS.length, 4, 'Expected 4 built-in tracks');
+  const llTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'livelearn');
+  assert.ok(llTrack, 'Expected built-in livelearn track in BUILTIN_TRACKS');
+  assert.equal(llTrack.index, 4);
+  assert.equal(llTrack.durationSec, 189);
+  assert.equal(
+    llTrack.src,
+    '/assets/aistudio/fur_trash__Miko_Kailaste_-_LIVE___LEARN__Interlude__d91c29c0.mp3'
+  );
+
+  // Audio file exists on disk and contains embedded ID3 APIC album cover art
+  const audioDiskPath = path.resolve(process.cwd(), 'public', llTrack.src.replace(/^\//, ''));
+  assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
+  const mp3Buf = fs.readFileSync(audioDiskPath);
+  const cover = helpers.extractEmbeddedAudioCover(
+    new Uint8Array(mp3Buf.buffer, mp3Buf.byteOffset, Math.min(mp3Buf.byteLength, 1024 * 1024))
+  );
+  assert.ok(cover && cover.size > 20000 && cover.bytes && cover.bytes.byteLength > 20000, 'Expected embedded album cover in LIVE & LEARN MP3');
+
+  // Parse YAML -> Enhanced LRC -> Lines -> Chunks
+  const lrc = helpers.parseLrclibYamlLyricsfile(helpers.SAMPLE_LIVELEARN_YAML);
+  assert.ok(lrc && lrc.includes('<00:18.18>I <00:18.52>was'), 'YAML must convert to inline word-synced LRC');
+  assert.ok(lrc.includes('<00:20.82>naive') && lrc.includes("<00:22.58>Didn't"), 'Step-2 calibrated beat-7 and line-2 onsets must be preserved');
+  assert.ok(lrc.includes('[01:10.45]'), 'Speedcore drop break must emit [01:10.45] silence marker');
+  assert.ok(lrc.includes('[02:56.40]'), 'Outro break must emit [02:56.40] silence marker');
+
+  const lines = helpers.parseEnhancedLrc(lrc);
+  assert.equal(lines.length, 32, `Expected 32 vocal lines (2x16 across both choruses), got ${lines.length}`);
+  assert.ok(lines.every((ln: any) => ln.syncMode === 'word'), 'Every line in Track #4 must use word-level sync');
+
+  // Strictly monotonic word timestamps within every line and across consecutive lines
+  for (let li = 0; li < lines.length; li++) {
+    const l = lines[li];
+    assert.ok(Array.isArray(l.words) && l.words.length >= 2);
+    if (li > 0) {
+      assert.ok(l.start >= lines[li - 1].end - 0.001, `Line ${li} overlaps previous line`);
+    }
+    for (let i = 1; i < l.words.length; i++) {
+      assert.ok(
+        l.words[i].start > l.words[i - 1].start,
+        `Non-increasing word timestamps in "${l.text}": ${l.words[i - 1].start} -> ${l.words[i].start}`
+      );
+    }
+  }
+
+  // Silence breaks clear lyrics during intro (0:08), speedcore drop (1:35), and outro (3:02)
+  const chunks = helpers.buildLyricChunks(lines);
+  for (const silentSec of [8.0, 95.0, 182.0]) {
+    const active = chunks.filter((c: any) => c.start <= silentSec && c.end >= silentSec);
+    assert.equal(active.length, 0, `Expected zero active lyric chunks during instrumental at ${silentSec}s`);
+  }
+
+  // Vocals are active during Chorus 1 (0:21.2, 0:50.0) and Chorus 2 (2:07.1, 2:49.0)
+  for (const vocalSec of [21.2, 50.0, 127.1, 169.0]) {
+    const active = chunks.filter((c: any) => c.start <= vocalSec && c.end >= vocalSec);
+    assert.ok(active.length >= 1, `Expected active vocal chunk at ${vocalSec}s`);
+  }
+
+  // Uploaded filename & SMTC title auto-matching resolves cleanly to livelearn
+  const matchedFile = helpers.matchBuiltinTrackByTitle(
+    'fur_trash__Miko_Kailaste_-_LIVE___LEARN__Interlude__d91c29c0.mp3'
+  );
+  assert.ok(matchedFile && matchedFile.id === 'livelearn', 'Uploaded LIVE & LEARN MP3 must match built-in track #4');
+  const matchedSmtc = helpers.matchBuiltinTrackByTitle('fur:trash, Miko Kailaste - LIVE & LEARN (Interlude)');
+  assert.ok(matchedSmtc && matchedSmtc.id === 'livelearn', 'SMTC title for LIVE & LEARN must match built-in track #4');
+
+  // Settings persistence defaults to and round-trips activeBuiltinTrackId = 'livelearn'
+  const serDefault = helpers.serializeUserSettings({}, {});
+  const deserDefault = helpers.deserializeUserSettings(serDefault, {});
+  assert.equal(deserDefault.ok, true);
+  assert.equal(deserDefault.activeBuiltinTrackId, 'livelearn');
+});
+
+test('multi-source per-layer 2.5D rim lighting: profiles, directional physics, circadian/audio reaction, aspect step, and persistence', () => {
+  // 1. Excluded layers (background, halo emitter, eyes/eyelids) must stay disabled
+  for (const id of ['bg_room', 'center_halo', 'left_iris', 'center_iris', 'right_iris', 'left_blink', 'center_blink', 'right_blink']) {
+    const p = helpers.getLayerRimProfile(id);
+    assert.equal(p.enabled, false, `Expected ${id} to have rim lighting disabled`);
+  }
+
+  // 2. Active receiver hierarchy: Rei closest to window, Cinnamley strongest Halo, Duvet/Plush strongest Laptop bounce
+  const reiEar = helpers.getLayerRimProfile('right_ear_R');
+  const shiroEar = helpers.getLayerRimProfile('left_ear_L');
+  const cinEar = helpers.getLayerRimProfile('center_ear_L');
+  const duvet = helpers.getLayerRimProfile('fg_duvet');
+  const vines = helpers.getLayerRimProfile('bg_vines');
+  assert.ok(reiEar.win > shiroEar.win, 'Rei (closest to window) must receive stronger window rim than Shiro');
+  assert.ok(cinEar.halo > reiEar.halo && cinEar.halo > shiroEar.halo, 'Cinnamley ears must receive strongest halo rim');
+  assert.ok(duvet.lap > duvet.win && duvet.lap > 0.85, 'Foreground duvet must receive strong laptop bounce rim');
+  assert.equal(vines.halo, 0, 'Background vines must not receive halo rim');
+
+  // 3. Directional physics: upper-right window lights top-right outward normal, NOT bottom-left
+  const [wx, wy] = helpers.RIM_LIGHT_DIRS.window;
+  const wTopRight = helpers.computeRimDirectionalWeight(0.78, -0.62, wx, wy);
+  const wBotLeft  = helpers.computeRimDirectionalWeight(-0.78, 0.62, wx, wy);
+  assert.ok(wTopRight > 0.95, `Expected top-right edge to receive full window rim, got ${wTopRight}`);
+  assert.equal(wBotLeft, 0, `Expected opposite bottom-left edge to receive zero window rim, got ${wBotLeft}`);
+
+  // Laptop bottom-up light lights bottom-facing edges (+y) and NOT top edges (-y)
+  const [lx, ly] = helpers.RIM_LIGHT_DIRS.laptop;
+  assert.ok(helpers.computeRimDirectionalWeight(0.16, 0.98, lx, ly) > 0.95);
+  assert.equal(helpers.computeRimDirectionalWeight(0.0, -1.0, lx, ly), 0);
+
+  // 4. Master off / fxRimLight=0 cleanly zeroes all 3 light channels
+  const offMaster = helpers.computeSceneRimLights({ filtersMaster: false, fxRimLight: 1.2 });
+  assert.equal(offMaster.enabled, false);
+  assert.equal(offMaster.strength, 0);
+  const offZero = helpers.computeSceneRimLights({ filtersMaster: true, fxRimLight: 0 });
+  assert.equal(offZero.enabled, false);
+
+  // 5. Circadian warm dusk vs cool night + lightning & audio reactivity + anti-blowout clamping
+  const duskRim = helpers.computeSceneRimLights({
+    filtersMaster: true, fxRimLight: 1.0, glow: 1.0, nightFactor: 0.35,
+    rayTint: [1.05, 0.68, 0.44], skyTint: [0.98, 0.62, 0.46],
+    bass: 0.1, mid: 0.1, vocal: 0.1, high: 0.1
+  });
+  const nightDropRim = helpers.computeSceneRimLights({
+    filtersMaster: true, fxRimLight: 1.0, glow: 1.0, nightFactor: 0.95,
+    rayTint: [0.56, 0.72, 1.00], skyTint: [0.52, 0.68, 1.04],
+    lightningFlash: 0.9, bass: 1.1, mid: 0.8, vocal: 0.9, high: 0.8, kick: 0.9, drop: 0.8, bgLyricDim: 0.8
+  });
+  assert.equal(duskRim.enabled, true);
+  assert.ok(duskRim.winCol[0] > duskRim.winCol[2], 'Warm dusk window rim must have red > blue');
+  assert.ok(nightDropRim.winCol[2] > nightDropRim.winCol[0], 'Night window rim must have blue > red');
+  assert.ok(nightDropRim.lapAmt > duskRim.lapAmt * 1.35, 'Audio drop/bass must boost laptop rim bounce');
+  assert.ok(nightDropRim.winAmt > duskRim.winAmt, 'Lightning + high sparkle must boost window rim');
+  assert.ok(nightDropRim.strength <= 1.9, 'Master rim strength must remain anti-blowout clamped');
+
+  // 6. Aspect-corrected per-layer UV step is larger in UV for small cropped layers than full-frame layers
+  const earUniforms = helpers.computeLayerRimUniforms('center_ear_L', nightDropRim, [0.40, 0.18, 0.50, 0.34], 1.0, 16 / 9);
+  const duvetUniforms = helpers.computeLayerRimUniforms('fg_duvet', nightDropRim, [0.0, 0.56, 1.0, 1.0], 1.0, 16 / 9);
+  const irisUniforms = helpers.computeLayerRimUniforms('center_iris', nightDropRim, [0.44, 0.34, 0.56, 0.44], 1.0, 16 / 9);
+  assert.equal(irisUniforms.enabled, false);
+  assert.equal(earUniforms.enabled, true);
+  assert.ok(earUniforms.stepUv[0] > duvetUniforms.stepUv[0], 'Smaller cropped ear texture needs larger UV step for consistent screen px width');
+  assert.ok(earUniforms.stepUv[0] <= 0.018 && earUniforms.stepUv[1] <= 0.018, 'UV step must stay safely clamped');
+
+  // 7. Persistence round-trips & clamps fxRimLight, and project.json keeps version 8 + fx_rim_light
+  const ser = helpers.serializeUserSettings({ fxRimLight: 1.45 }, {});
+  const deser = helpers.deserializeUserSettings(ser, {});
+  assert.equal(deser.ok, true);
+  assert.equal(deser.cfg.fxRimLight, 1.45);
+  const clamped = helpers.deserializeUserSettings(helpers.serializeUserSettings({ fxRimLight: 9.9 }, {}), {});
+  assert.equal(clamped.cfg.fxRimLight, 2);
+
+  const pj = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'project.json'), 'utf8'));
+  assert.equal(pj.version, 8, 'project.json must preserve version 8');
+  assert.ok(pj.general.properties.fx_rim_light, 'project.json must define fx_rim_light property');
+  assert.equal(pj.general.properties.fx_rim_light.type, 'slider');
+});
+
+test('depth-interleaved 3D atmosphere & window cloud-shadow gobo: 3 tiers, face-safe weights, rain caustics, breeze physics & persistence', () => {
+  // 1. 3 depth tiers are strictly ordered from back (behind chars) -> mid (between Shiro/Rei & Cin) -> front (foreground bokeh)
+  assert.equal(helpers.ATMOS_DEPTH_TIERS.length, 3);
+  const [backT, midT, frontT] = helpers.ATMOS_DEPTH_TIERS;
+  assert.ok(backT.zPlane < midT.zPlane && midT.zPlane < frontT.zPlane, 'Depth tiers must strictly increase in Z');
+  assert.ok(backT.opticalZ < midT.opticalZ && midT.opticalZ < frontT.opticalZ, 'Optical DOF depths must strictly increase');
+
+  // 2. Eye/eyelid/halo/bg_room stay gobo-free; heads stay soft; clothes/duvet/ears receive rich cloud-shadow gobo
+  for (const id of ['bg_room', 'center_halo', 'left_iris', 'center_iris', 'right_iris', 'left_blink', 'center_blink', 'right_blink']) {
+    assert.equal(helpers.getLayerGoboWeight(id), 0, `Expected ${id} to have zero gobo weight`);
+  }
+  assert.ok(helpers.getLayerGoboWeight('center_head') > 0.3 && helpers.getLayerGoboWeight('center_head') <= 0.55);
+  assert.ok(helpers.getLayerGoboWeight('fg_duvet') >= 0.95);
+  assert.ok(helpers.getLayerGoboWeight('right_ear_R') >= 1.0);
+
+  // 3. Screen-space Window Gobo math: closer to upper-right window has higher winProx; cloudDip safely clamped <= 0.24
+  const nearWin = helpers.evaluateWindowGoboAt(0.88, 0.14, 1.5, 0.85, 0.18, 2.0);
+  const farCorner = helpers.evaluateWindowGoboAt(0.08, 0.92, 1.5, 0.85, 0.18, 2.0);
+  assert.ok(nearWin.winProx > farCorner.winProx + 0.5, 'Upper-right window must have stronger proximity than bottom-left corner');
+  assert.ok(nearWin.cloudDip >= 0 && nearWin.cloudDip <= 0.24, 'Cloud shadow dip must stay clamped <= 0.24');
+  assert.ok(farCorner.cloudDip >= 0 && farCorner.cloudDip <= 0.24);
+  const clearNoCaustic = helpers.evaluateWindowGoboAt(0.85, 0.20, 1.5, 0.0, 0.14, 2.0);
+  assert.equal(clearNoCaustic.caustic, 0, 'Zero causticAmt must produce zero caustic glare');
+
+  // 4. Deterministic 3-tier particle simulation & weather coupling
+  const st = helpers.createDepthAtmosState(42);
+  assert.equal(st.particles.length, backT.count + midT.count + frontT.count);
+  const p0x = st.particles[0].x;
+  const rainSnap = helpers.stepDepthAtmosState(st, 0.05, {
+    filtersMaster: true, fxDepthAtmos: 1.0, particles: true,
+    weatherMode: 'rain', weatherIntensity: 1.0, nightFactor: 0.9,
+    rayTint: [0.58, 0.76, 1.0], skyTint: [0.50, 0.68, 1.0],
+    breezeX: 0.4, bass: 0.3, vocal: 0.2, high: 0.4
+  });
+  assert.equal(rainSnap.enabled, true);
+  assert.ok(rainSnap.gobo.enabled && rainSnap.gobo.causticAmt > 0.7, 'Rain weather must activate glass water caustics');
+  assert.ok(rainSnap.totalActive > 20, 'Active 3-tier particles must populate all 3 planes');
+  assert.notEqual(st.particles[0].x, p0x, 'Stepping must advance particle coordinates');
+
+  // Soft-GL & particles-off behavior
+  const noPartSnap = helpers.stepDepthAtmosState(st, 0.05, {
+    filtersMaster: true, fxDepthAtmos: 1.0, particles: false, weatherMode: 'sakura'
+  });
+  assert.equal(noPartSnap.totalActive, 0, 'particles=false must zero particle draws while preserving gobo lighting');
+  assert.equal(noPartSnap.gobo.enabled, true);
+
+  const offSnap = helpers.stepDepthAtmosState(st, 0.05, { filtersMaster: false, fxDepthAtmos: 1.2 });
+  assert.equal(offSnap.enabled, false);
+  assert.equal(offSnap.gobo.enabled, false);
+
+  // Per-layer gobo uniforms
+  const duvetGobo = helpers.computeLayerGoboUniforms('fg_duvet', rainSnap);
+  const irisGobo = helpers.computeLayerGoboUniforms('center_iris', rainSnap);
+  assert.equal(duvetGobo.enabled, true);
+  assert.ok(duvetGobo.amt > 0.5);
+  assert.equal(irisGobo.enabled, false);
+
+  // 5. Persistence round-trips & clamps fxDepthAtmos, and project.json keeps version 8 + fx_depth_atmos
+  const ser = helpers.serializeUserSettings({ fxDepthAtmos: 1.35 }, {});
+  const deser = helpers.deserializeUserSettings(ser, {});
+  assert.equal(deser.ok, true);
+  assert.equal(deser.cfg.fxDepthAtmos, 1.35);
+  const clamped = helpers.deserializeUserSettings(helpers.serializeUserSettings({ fxDepthAtmos: 7.5 }, {}), {});
+  assert.equal(clamped.cfg.fxDepthAtmos, 2);
+
+  const pj = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'project.json'), 'utf8'));
+  assert.equal(pj.version, 8, 'project.json must preserve version 8');
+  assert.ok(pj.general.properties.fx_depth_atmos, 'project.json must define fx_depth_atmos property');
+  assert.equal(pj.general.properties.fx_depth_atmos.type, 'slider');
 });
 
 

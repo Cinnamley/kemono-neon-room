@@ -298,6 +298,9 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
   }
+  .preset-row.track-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .preset-btn {
     padding: 7px 8px;
     border-radius: 7px;
@@ -1821,6 +1824,17 @@
       </div>
     </div>
 
+    <div class="we-sub-block">
+      <div class="we-sub-label">Tiêu cự 4 tầng (DOF · Phím F)</div>
+      <div class="we-seg compact" id="hubDofFocusRow">
+        <button class="active" data-doffocus="auto">Tự động</button>
+        <button data-doffocus="bg">Nền</button>
+        <button data-doffocus="chars">Nhân vật</button>
+        <button data-doffocus="hero">Cinnamley</button>
+        <button data-doffocus="fg">Tiền cảnh</button>
+      </div>
+    </div>
+
     <div class="we-sub-block" id="hubVerseEnvBlock">
       <div class="we-slider-top" style="margin-bottom:6px;">
         <span class="we-sub-label" style="margin-bottom:0;">Môi trường theo Verse</span>
@@ -1859,6 +1873,18 @@
       <div class="we-slider-row">
         <div class="we-slider-top"><span>Điện ảnh (Cinematic)</span><span class="we-slider-val" id="hubValCinematic">0.65</span></div>
         <input type="range" id="hubSlCinematic" min="0" max="2" step="0.05" value="0.65" />
+      </div>
+      <div class="we-slider-row">
+        <div class="we-slider-top"><span>Xoá phông 4 tầng (f/1.4)</span><span class="we-slider-val" id="hubValDof">0.85</span></div>
+        <input type="range" id="hubSlDof" min="0" max="2" step="0.05" value="0.85" />
+      </div>
+      <div class="we-slider-row">
+        <div class="we-slider-top"><span>Ánh sáng viền 2.5D (Rim)</span><span class="we-slider-val" id="hubValRimLight">0.90</span></div>
+        <input type="range" id="hubSlRimLight" min="0" max="2" step="0.05" value="0.90" />
+      </div>
+      <div class="we-slider-row">
+        <div class="we-slider-top"><span>Khí quyển 3 tầng &amp; Mây</span><span class="we-slider-val" id="hubValDepthAtmos">0.95</span></div>
+        <input type="range" id="hubSlDepthAtmos" min="0" max="2" step="0.05" value="0.95" />
       </div>
       <div class="we-slider-row">
         <div class="we-slider-top"><span>Cường độ Drop Show</span><span class="we-slider-val" id="hubValDropShow">100%</span></div>
@@ -2046,10 +2072,11 @@
         <span id="npTimeDur">3:01</span>
       </div>
     </div>
-    <div class="preset-row" id="npTrackPresetRow" aria-label="Chọn bài test dựng sẵn">
+    <div class="preset-row track-grid" id="npTrackPresetRow" aria-label="Chọn bài test dựng sẵn">
       <button class="preset-btn" data-builtin-track="spellcaster" title="Test 1 · SPARKLEWOLF RADIO - Spellcaster!">1 · Spellcaster!</button>
-      <button class="preset-btn active" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
+      <button class="preset-btn" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
       <button class="preset-btn" data-builtin-track="pupstar" title="Test 3 · fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
+      <button class="preset-btn active" data-builtin-track="livelearn" title="Test 4 · fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
     </div>
     <div class="np-controls">
       <div class="np-transport">
@@ -2275,10 +2302,11 @@
           <div class="section-head">
             <div class="section-label">Bài test dựng sẵn</div>
           </div>
-          <div class="preset-row" id="lrcTrackPresetRow">
+          <div class="preset-row track-grid" id="lrcTrackPresetRow">
             <button class="preset-btn" data-builtin-track="spellcaster" title="Test 1 · SPARKLEWOLF RADIO - Spellcaster!">1 · Spellcaster!</button>
-            <button class="preset-btn active" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
+            <button class="preset-btn" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
             <button class="preset-btn" data-builtin-track="pupstar" title="Test 3 · fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
+            <button class="preset-btn active" data-builtin-track="livelearn" title="Test 4 · fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
           </div>
         </div>
 
@@ -2345,6 +2373,17 @@
             <button class="preset-btn" data-cinemalook="kodak">Kodak 2383</button>
             <button class="preset-btn" data-cinemalook="fuji">Fujifilm</button>
             <button class="preset-btn" data-cinemalook="noir">Noir</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Tiêu cự quang học 4 tầng (DOF)</div>
+          <div class="preset-row compact" id="studioDofFocusRow">
+            <button class="preset-btn active" data-doffocus="auto">Tự động</button>
+            <button class="preset-btn" data-doffocus="bg">Nền</button>
+            <button class="preset-btn" data-doffocus="chars">Nhân vật</button>
+            <button class="preset-btn" data-doffocus="hero">Cinnamley</button>
+            <button class="preset-btn" data-doffocus="fg">Tiền cảnh</button>
           </div>
         </div>
 
@@ -2461,6 +2500,21 @@
           <div class="slider-item">
             <div class="slider-top"><span>Điện ảnh (Anamorphic &amp; Filmic)</span><span class="slider-val" id="valFxCinematic">0.65</span></div>
             <input type="range" id="slFxCinematic" min="0" max="2" step="0.05" value="0.65" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top"><span>Xoá phông quang học 4 tầng (f/1.4)</span><span class="slider-val" id="valFxDof">0.85</span></div>
+            <input type="range" id="slFxDof" min="0" max="2" step="0.05" value="0.85" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top"><span>Ánh sáng viền 2.5D (3 nguồn sáng)</span><span class="slider-val" id="valFxRimLight">0.90</span></div>
+            <input type="range" id="slFxRimLight" min="0" max="2" step="0.05" value="0.90" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top"><span>Khí quyển 3 tầng &amp; Bóng mây cửa sổ</span><span class="slider-val" id="valFxDepthAtmos">0.95</span></div>
+            <input type="range" id="slFxDepthAtmos" min="0" max="2" step="0.05" value="0.95" />
           </div>
 
           <div class="slider-item">
@@ -2617,6 +2671,10 @@
     fxSketch: 0.0,
     fxMotionBlur: 0.75,
     fxCinematic: 0.65,
+    fxDof: 0.85,
+    fxRimLight: 0.90,
+    fxDepthAtmos: 0.95,
+    dofFocusMode: 'auto',
     cinemaLook: 'anime',
     verseEnv: true,
     ambientEnabled: false,
@@ -2629,11 +2687,11 @@
   };
 
   const FX_PRESETS = {
-    clean:     { nightTheme: false, fxFisheye: 0.00, fxChroma: 0.25, fxRays: 0.55, fxGlitch: 0.00, fxGrade: 0.55, fxGrain: 0.35, fxSketch: 0.00, fxMotionBlur: 0.35, fxCinematic: 0.25 },
-    night:     { nightTheme: true,  fxFisheye: 0.55, fxChroma: 0.75, fxRays: 0.70, fxGlitch: 0.55, fxGrade: 0.85, fxGrain: 0.60, fxSketch: 0.00, fxMotionBlur: 0.75, fxCinematic: 0.65 },
-    cinematic: { nightTheme: true,  fxFisheye: 0.22, fxChroma: 0.55, fxRays: 0.90, fxGlitch: 0.12, fxGrade: 1.15, fxGrain: 0.85, fxSketch: 0.00, fxMotionBlur: 1.25, fxCinematic: 1.35 },
-    breakcore: { nightTheme: true,  fxFisheye: 0.85, fxChroma: 1.40, fxRays: 0.90, fxGlitch: 1.35, fxGrade: 1.10, fxGrain: 0.90, fxSketch: 0.00, fxMotionBlur: 1.45, fxCinematic: 0.80 },
-    sketch:    { nightTheme: false, fxFisheye: 0.08, fxChroma: 0.12, fxRays: 0.42, fxGlitch: 0.00, fxGrade: 0.48, fxGrain: 0.25, fxSketch: 0.72, fxMotionBlur: 0.20, fxCinematic: 0.15 }
+    clean:     { nightTheme: false, fxFisheye: 0.00, fxChroma: 0.25, fxRays: 0.55, fxGlitch: 0.00, fxGrade: 0.55, fxGrain: 0.35, fxSketch: 0.00, fxMotionBlur: 0.35, fxCinematic: 0.25, fxDof: 0.45, fxRimLight: 0.55, fxDepthAtmos: 0.65 },
+    night:     { nightTheme: true,  fxFisheye: 0.55, fxChroma: 0.75, fxRays: 0.70, fxGlitch: 0.55, fxGrade: 0.85, fxGrain: 0.60, fxSketch: 0.00, fxMotionBlur: 0.75, fxCinematic: 0.65, fxDof: 0.85, fxRimLight: 0.90, fxDepthAtmos: 0.95 },
+    cinematic: { nightTheme: true,  fxFisheye: 0.22, fxChroma: 0.55, fxRays: 0.90, fxGlitch: 0.12, fxGrade: 1.15, fxGrain: 0.85, fxSketch: 0.00, fxMotionBlur: 1.25, fxCinematic: 1.35, fxDof: 1.35, fxRimLight: 1.15, fxDepthAtmos: 1.25 },
+    breakcore: { nightTheme: true,  fxFisheye: 0.85, fxChroma: 1.40, fxRays: 0.90, fxGlitch: 1.35, fxGrade: 1.10, fxGrain: 0.90, fxSketch: 0.00, fxMotionBlur: 1.45, fxCinematic: 0.80, fxDof: 0.65, fxRimLight: 1.25, fxDepthAtmos: 1.10 },
+    sketch:    { nightTheme: false, fxFisheye: 0.08, fxChroma: 0.12, fxRays: 0.42, fxGlitch: 0.00, fxGrade: 0.48, fxGrain: 0.25, fxSketch: 0.72, fxMotionBlur: 0.20, fxCinematic: 0.15, fxDof: 0.25, fxRimLight: 0.35, fxDepthAtmos: 0.45 }
   };
 
   const PRESETS = {
@@ -3268,7 +3326,12 @@
         const lrcIn = document.getElementById('lrcQueryInput');
         if (lrcIn && cleanQ) lrcIn.value = cleanQ;
         const reqToken = clearLyricsForTrackChange(`Đang tìm lyric cho "${cleanQ || weMedia.title}"...`);
-        if (cleanQ || weMedia.title) {
+        const matchedBuiltin = typeof matchBuiltinTrackByTitle === 'function'
+          ? matchBuiltinTrackByTitle(`${weMedia.artist || ''} ${weMedia.title || ''}`)
+          : null;
+        if (matchedBuiltin) {
+          loadLrcText(matchedBuiltin.lyrics, `Tự khớp lyric word-sync: ${matchedBuiltin.fullTitle}`, 'sample');
+        } else if (cleanQ || weMedia.title) {
           searchLrclib(cleanQ || weMedia.title, true, reqToken, {
             title: weMedia.title,
             artist: weMedia.artist,
@@ -3385,6 +3448,10 @@
       if (props.fx_sketch) { cfg.fxSketch = Math.max(0, Math.min(1, Number(props.fx_sketch.value) || 0)); syncSliders(); }
       if (props.fx_motion_blur) { cfg.fxMotionBlur = Math.max(0, Math.min(2, Number(props.fx_motion_blur.value) || 0)); syncSliders(); }
       if (props.fx_cinematic) { cfg.fxCinematic = Math.max(0, Math.min(2, Number(props.fx_cinematic.value) || 0)); syncSliders(); }
+      if (props.fx_dof) { cfg.fxDof = Math.max(0, Math.min(2, Number(props.fx_dof.value) || 0)); syncSliders(); }
+      if (props.fx_rim_light) { cfg.fxRimLight = Math.max(0, Math.min(2, Number(props.fx_rim_light.value) || 0)); syncSliders(); }
+      if (props.fx_depth_atmos) { cfg.fxDepthAtmos = Math.max(0, Math.min(2, Number(props.fx_depth_atmos.value) || 0)); syncSliders(); }
+      if (props.dof_focus_mode) { if (typeof setDofFocusMode === 'function') setDofFocusMode(String(props.dof_focus_mode.value || 'auto'), { silent: true }); else cfg.dofFocusMode = String(props.dof_focus_mode.value || 'auto'); }
       if (props.cinema_look) { if (typeof setCinemaLook === 'function') setCinemaLook(String(props.cinema_look.value || 'anime'), { silent: true }); else cfg.cinemaLook = String(props.cinema_look.value || 'anime'); }
       if (props.verse_env) { if (typeof setVerseEnv === 'function') setVerseEnv(!!props.verse_env.value, { silent: true }); else cfg.verseEnv = !!props.verse_env.value; }
       if (props.ambient_enabled) { if (typeof setAmbientEnabled === 'function') setAmbientEnabled(!!props.ambient_enabled.value, { silent: true }); else cfg.ambientEnabled = !!props.ambient_enabled.value; }
@@ -3699,11 +3766,23 @@ metadata:
   duration_ms: 216000
   instrumental: false
 lines:
+- text: <00:00.85>(Don't <00:01.08>you <00:01.28>worry)
+  start_ms: 850
+  end_ms: 2450
+- text: ''
+  start_ms: 2450
+  end_ms: 8740
 - text: <00:08.74>Am <00:08.99>I <00:09.13>your <00:09.42>favourite <00:09.97>artist?
   start_ms: 8740
+  end_ms: 10620
+- text: <00:10.62>(artist, <00:11.02>artist, <00:11.45>artist)
+  start_ms: 10620
   end_ms: 12260
 - text: <00:12.26>Am <00:12.43>I <00:12.63>on <00:12.85>all <00:13.15>your <00:13.39>playlists?
   start_ms: 12260
+  end_ms: 14200
+- text: <00:14.20>(playlists, <00:14.78>playlists)
+  start_ms: 14200
   end_ms: 15650
 - text: ''
   start_ms: 15650
@@ -4014,6 +4093,116 @@ lines:
 - text: ''
   start_ms: 209860`;
 
+  const SAMPLE_LIVELEARN_YAML = `version: '1.0'
+metadata:
+  title: LIVE & LEARN (Interlude)
+  artist: fur:trash, Miko Kailaste
+  album: SCHOOLYARD UNDERDOG
+  duration_ms: 189440
+  instrumental: false
+lines:
+- text: <00:18.18>I <00:18.52>was <00:19.00>too <00:20.82>naive
+  start_ms: 18180
+  end_ms: 22580
+- text: <00:22.58>Didn't <00:23.04>see <00:23.38>the <00:23.74>warning <00:24.54>signs
+  start_ms: 22580
+  end_ms: 25840
+- text: <00:25.84>No <00:26.12>I <00:26.44>can't <00:27.00>trust <00:27.52>my <00:27.98>gut
+  start_ms: 25840
+  end_ms: 29220
+- text: <00:29.22>At <00:29.70>all
+  start_ms: 29220
+  end_ms: 31420
+- text: <00:31.42>And <00:31.76>I'm <00:32.24>too <00:34.06>afraid
+  start_ms: 31420
+  end_ms: 35820
+- text: <00:35.82>That <00:36.16>I'll <00:36.50>make <00:36.84>the <00:37.18>same <00:37.74>mistakes
+  start_ms: 35820
+  end_ms: 39080
+- text: <00:39.08>So <00:39.36>I <00:39.68>can't <00:40.18>get <00:40.60>out <00:40.90>of <00:41.18>bed
+  start_ms: 39080
+  end_ms: 42460
+- text: <00:42.46>At <00:42.94>all
+  start_ms: 42460
+  end_ms: 44660
+- text: <00:44.66>Oh <00:45.00>I'm <00:45.48>still <00:47.30>alive
+  start_ms: 44660
+  end_ms: 49060
+- text: <00:49.06>Gotta <00:49.56>show <00:49.96>them <00:50.38>I <00:50.92>survived
+  start_ms: 49060
+  end_ms: 52320
+- text: <00:52.32>And <00:52.68>prove <00:53.16>that <00:53.56>they <00:53.98>were <00:54.42>wrong
+  start_ms: 52320
+  end_ms: 55600
+- text: <00:55.60>After <00:56.18>all
+  start_ms: 55600
+  end_ms: 57900
+- text: <00:57.90>Yeah <00:58.24>I'm <00:58.72>still <01:00.54>alive
+  start_ms: 57900
+  end_ms: 62300
+- text: <01:02.30>And <01:02.64>I'm <01:03.00>better <01:03.50>than <01:03.86>you <01:04.28>thought
+  start_ms: 62300
+  end_ms: 65560
+- text: <01:05.56>Maybe <01:06.12>I'm <01:06.52>not <01:07.02>so <01:07.58>bad
+  start_ms: 65560
+  end_ms: 68840
+- text: <01:08.84>After <01:09.42>all
+  start_ms: 68840
+  end_ms: 70450
+- text: ''
+  start_ms: 70450
+  end_ms: 124110
+- text: <02:04.11>I <02:04.45>was <02:04.93>too <02:06.75>naive
+  start_ms: 124110
+  end_ms: 128510
+- text: <02:08.51>Didn't <02:08.97>see <02:09.31>the <02:09.67>warning <02:10.47>signs
+  start_ms: 128510
+  end_ms: 131770
+- text: <02:11.77>No <02:12.05>I <02:12.37>can't <02:12.93>trust <02:13.45>my <02:13.91>gut
+  start_ms: 131770
+  end_ms: 135150
+- text: <02:15.15>At <02:15.63>all
+  start_ms: 135150
+  end_ms: 137350
+- text: <02:17.35>And <02:17.69>I'm <02:18.17>too <02:19.99>afraid
+  start_ms: 137350
+  end_ms: 141750
+- text: <02:21.75>That <02:22.09>I'll <02:22.43>make <02:22.77>the <02:23.11>same <02:23.67>mistakes
+  start_ms: 141750
+  end_ms: 145010
+- text: <02:25.01>So <02:25.29>I <02:25.61>can't <02:26.11>get <02:26.53>out <02:26.83>of <02:27.11>bed
+  start_ms: 145010
+  end_ms: 148390
+- text: <02:28.39>At <02:28.87>all
+  start_ms: 148390
+  end_ms: 150590
+- text: <02:30.59>Oh <02:30.93>I'm <02:31.41>still <02:33.23>alive
+  start_ms: 150590
+  end_ms: 154990
+- text: <02:34.99>Gotta <02:35.49>show <02:35.89>them <02:36.31>I <02:36.85>survived
+  start_ms: 154990
+  end_ms: 158250
+- text: <02:38.25>And <02:38.61>prove <02:39.09>that <02:39.49>they <02:39.91>were <02:40.35>wrong
+  start_ms: 158250
+  end_ms: 161530
+- text: <02:41.53>After <02:42.11>all
+  start_ms: 161530
+  end_ms: 163840
+- text: <02:43.84>Yeah <02:44.18>I'm <02:44.66>still <02:46.48>alive
+  start_ms: 163840
+  end_ms: 168240
+- text: <02:48.24>And <02:48.58>I'm <02:48.94>better <02:49.44>than <02:49.80>you <02:50.22>thought
+  start_ms: 168240
+  end_ms: 171500
+- text: <02:51.50>Maybe <02:52.06>I'm <02:52.46>not <02:52.96>so <02:53.52>bad
+  start_ms: 171500
+  end_ms: 174780
+- text: <02:54.78>After <02:55.36>all
+  start_ms: 174780
+  end_ms: 176400
+- text: ''
+  start_ms: 176400`;
+
   const BUILTIN_TRACKS = [
     {
       id: 'spellcaster',
@@ -4049,9 +4238,54 @@ lines:
       durationSec: 216,
       lyrics: SAMPLE_PUPSTAR_YAML,
       statusMsg: 'Đang dùng bản sync từng chữ dựng sẵn cho INTERNET PUPSTAR (fur:trash, pawcord, Miko Kaila)'
+    },
+    {
+      id: 'livelearn',
+      index: 4,
+      title: 'LIVE & LEARN (Interlude)',
+      artist: 'fur:trash, Miko Kailaste',
+      album: 'SCHOOLYARD UNDERDOG',
+      fullTitle: 'fur:trash, Miko Kailaste - LIVE & LEARN (Interlude)',
+      src: '/assets/aistudio/fur_trash__Miko_Kailaste_-_LIVE___LEARN__Interlude__d91c29c0.mp3',
+      durationSec: 189,
+      lyrics: SAMPLE_LIVELEARN_YAML,
+      statusMsg: 'Đang dùng bản sync từng chữ dựng sẵn cho LIVE & LEARN (Interlude)'
     }
   ];
-  let activeBuiltinTrackId = 'naive';
+  function cleanUploadedAudioFilename(rawName) {
+    return String(rawName || '')
+      .replace(/\.[^.]+$/, '')
+      .replace(/[_-][0-9a-f]{7,10}$/i, '')
+      .replace(/[_(\s]+(?:\d+)[_)\s]*$/g, '')
+      .replace(/\s*_-_\s*/g, ' - ')
+      .replace(/__+/g, ' ')
+      .replace(/_/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  function matchBuiltinTrackByTitle(rawName, tracks = BUILTIN_TRACKS) {
+    const cleaned = cleanUploadedAudioFilename(rawName)
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned || !Array.isArray(tracks)) return null;
+    for (const bt of tracks) {
+      const baseTitle = String(bt.title || '')
+        .replace(/\([^)]*\)/g, '')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (baseTitle.length >= 4 && cleaned.includes(baseTitle)) {
+        return bt;
+      }
+    }
+    return null;
+  }
+
+  let activeBuiltinTrackId = 'livelearn';
 
   const lyricState = {
     lines: [],
@@ -6073,6 +6307,14 @@ lines:
     resize();
   }, false);
 
+  const IS_SOFTWARE_GL = (() => {
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = String((dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || '');
+      return /swiftshader|llvmpipe|software|angle.*google/i.test(r);
+    } catch (_) { return false; }
+  })();
+
   const VS_SRC = `
     attribute vec2 aPos;
     attribute vec2 aUv;
@@ -6081,6 +6323,7 @@ lines:
     uniform float uRoll;
     uniform float uAspect;
     varying vec2 vUv;
+    varying vec2 vScreenUv;
     void main() {
       vUv = aUv;
       vec2 p = aPos * uScale + uOffset;
@@ -6090,6 +6333,7 @@ lines:
         vec2 pa = vec2(p.x * uAspect, p.y);
         p = vec2((pa.x * c - pa.y * s) / uAspect, pa.x * s + pa.y * c);
       }
+      vScreenUv = vec2(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5);
       gl_Position = vec4(p, 0.0, 1.0);
     }
   `;
@@ -6115,7 +6359,19 @@ lines:
     uniform float uLyricNeon;
     uniform vec3 uSkyTint;
     uniform float uStarVis;
+    uniform vec2 uDofRad;
+    uniform float uDofBokeh;
+    uniform float uRimLightStr;
+    uniform vec3 uRimWinCol;
+    uniform vec3 uRimLapCol;
+    uniform vec3 uRimHaloCol;
+    uniform vec2 uRimHaloDir;
+    uniform vec2 uRimStep;
+    uniform float uGoboAmt;
+    uniform vec3 uGoboTint;
+    uniform vec4 uGoboParams;
     varying vec2 vUv;
+    varying vec2 vScreenUv;
 
     float hash11(float p) {
       p = fract(p * 0.1031);
@@ -6221,6 +6477,42 @@ lines:
       }
 
       vec4 c = texture2D(uTex, uv);
+      if (uEdgeOnly <= 0.005 && (uDofRad.x + uDofRad.y) > 0.00025) {
+        // True Per-Layer Optical Bokeh (Apodized Golden-Angle Vogel Disk, premultiplied alpha + specular highlight bloom)
+        float aCenter = c.a;
+        vec3 accRgb = c.rgb * aCenter * 1.15;
+        float accA = aCenter * 1.15;
+        float wSum = 1.15;
+        ${IS_SOFTWARE_GL ? `
+        vec4 s0 = texture2D(uTex, clamp(uv + vec2( 0.62,  0.26) * uDofRad, 0.0, 1.0));
+        vec4 s1 = texture2D(uTex, clamp(uv + vec2(-0.26,  0.62) * uDofRad, 0.0, 1.0));
+        vec4 s2 = texture2D(uTex, clamp(uv + vec2(-0.62, -0.26) * uDofRad, 0.0, 1.0));
+        vec4 s3 = texture2D(uTex, clamp(uv + vec2( 0.26, -0.62) * uDofRad, 0.0, 1.0));
+        float w0 = 0.88 * (1.0 + smoothstep(0.66, 0.96, dot(s0.rgb, vec3(0.299, 0.587, 0.114))) * uDofBokeh);
+        float w1 = 0.88 * (1.0 + smoothstep(0.66, 0.96, dot(s1.rgb, vec3(0.299, 0.587, 0.114))) * uDofBokeh);
+        float w2 = 0.88 * (1.0 + smoothstep(0.66, 0.96, dot(s2.rgb, vec3(0.299, 0.587, 0.114))) * uDofBokeh);
+        float w3 = 0.88 * (1.0 + smoothstep(0.66, 0.96, dot(s3.rgb, vec3(0.299, 0.587, 0.114))) * uDofBokeh);
+        accRgb += s0.rgb * (s0.a * w0) + s1.rgb * (s1.a * w1) + s2.rgb * (s2.a * w2) + s3.rgb * (s3.a * w3);
+        accA += s0.a * w0 + s1.a * w1 + s2.a * w2 + s3.a * w3;
+        wSum += w0 + w1 + w2 + w3;` : `
+        float rotSeed = hash21(floor(gl_FragCoord.xy)) * 2.6389378;
+        vec2 dir = vec2(cos(rotSeed), sin(rotSeed));
+        mat2 goldRot = mat2(-0.73736888, 0.67549029, -0.67549029, -0.73736888);
+        for (int i = 0; i < 12; i++) {
+          float rr = sqrt((float(i) + 0.5) * 0.08333333);
+          vec2 tapUv = clamp(uv + dir * (rr * uDofRad), 0.0, 1.0);
+          dir = goldRot * dir;
+          vec4 sc = texture2D(uTex, tapUv);
+          float sLuma = dot(sc.rgb, vec3(0.299, 0.587, 0.114));
+          float apod = mix(1.08, 0.80, rr);
+          float hW = apod * (1.0 + smoothstep(0.64, 0.96, sLuma) * uDofBokeh);
+          accRgb += sc.rgb * (sc.a * hW);
+          accA += sc.a * hW;
+          wSum += hW;
+        }`}
+        float bAlpha = clamp(accA / max(0.001, wSum), 0.0, 1.0);
+        c = vec4(accRgb / max(0.0004, accA), bAlpha);
+      }
       float outAlpha = c.a * uAlpha;
       if (outAlpha < 0.004 && uEdgeOnly <= 0.005) discard;
       vec3 rgb = c.rgb;
@@ -6311,6 +6603,47 @@ lines:
           rgb += vec3(0.86, 0.92, 1.00) * starMask * starTwinkle * uWindowSky * uStarVis * 0.58;
         }
       }
+      if (uGoboAmt > 0.005) {
+        // Screen-space continuous Window Cloud-Shadow Gobo & Rain-Glass Caustics projected across 32 layers
+        float diag = vScreenUv.x * 0.74 + vScreenUv.y * 0.67;
+        float across = vScreenUv.x * 0.67 - vScreenUv.y * 0.74;
+        float tScroll = uGoboParams.x;
+        float cloudA = 0.5 + 0.5 * sin(diag * 4.2 - tScroll * 0.42 + sin(across * 3.1 + tScroll * 0.18) * 0.65);
+        float cloudB = 0.5 + 0.5 * sin(diag * 7.8 + across * 2.4 - tScroll * 0.68 + 1.7);
+        float cloudMask = mix(cloudA, cloudB, 0.36);
+        float shaft = pow(0.5 + 0.5 * sin(across * 11.5 + diag * 1.4 - tScroll * 0.22), 2.2);
+        float winProx = smoothstep(0.05, 0.92, vScreenUv.x * 0.68 + (1.0 - vScreenUv.y) * 0.52);
+        float lightBand = clamp((cloudMask * 0.68 + shaft * 0.48) * (0.48 + 0.52 * winProx), 0.0, 1.0);
+        float caustic = 0.0;
+        if (uGoboParams.y > 0.01) {
+          float c1 = sin(vScreenUv.x * 38.0 + sin(vScreenUv.y * 22.0 - uTime * 2.1) * 1.8);
+          float c2 = sin(vScreenUv.y * 46.0 - uTime * 2.8 + sin(vScreenUv.x * 26.0 + uTime * 0.9) * 1.4);
+          caustic = pow(max(0.0, (c1 * c2) * 0.5 + 0.5), 4.0) * uGoboParams.y * winProx;
+        }
+        float cloudDip = (1.0 - lightBand) * uGoboParams.z * uGoboAmt;
+        rgb *= (1.0 - clamp(cloudDip, 0.0, 0.24));
+        float goboShoulder = 1.0 - smoothstep(0.76, 0.99, luma) * 0.52;
+        rgb = min(rgb + uGoboTint * ((lightBand * 0.15 + caustic * 0.20) * uGoboAmt * goboShoulder), vec3(1.16));
+      }
+      if (uRimLightStr > 0.005) {
+        // Multi-source directional 2.5D alpha-edge rim lighting (Window Sky + Laptop Audio Glow + Halo)
+        float rL = texture2D(uTex, clamp(uv - vec2(uRimStep.x, 0.0), 0.0, 1.0)).a;
+        float rR = texture2D(uTex, clamp(uv + vec2(uRimStep.x, 0.0), 0.0, 1.0)).a;
+        float rU = texture2D(uTex, clamp(uv - vec2(0.0, uRimStep.y), 0.0, 1.0)).a;
+        float rD = texture2D(uTex, clamp(uv + vec2(0.0, uRimStep.y), 0.0, 1.0)).a;
+        vec2 edgeGrad = vec2(rL - rR, rU - rD);
+        float gradLen = length(edgeGrad);
+        float minAlpha = min(min(rL, rR), min(rU, rD));
+        float rimBand = smoothstep(0.05, 0.56, clamp(c.a - minAlpha, 0.0, 1.0)) * smoothstep(0.14, 0.54, c.a);
+        float edgeConf = smoothstep(0.035, 0.36, gradLen);
+        vec2 nOut = gradLen > 0.015 ? (edgeGrad / gradLen) : vec2(0.0);
+        float wWin  = pow(clamp((dot(nOut, vec2(0.78, -0.62)) + 0.18) / 1.18, 0.0, 1.0), 1.45);
+        float wLap  = pow(clamp((dot(nOut, vec2(0.16,  0.98)) + 0.16) / 1.16, 0.0, 1.0), 1.40);
+        float wHalo = pow(clamp((dot(nOut, uRimHaloDir)       + 0.20) / 1.20, 0.0, 1.0), 1.50);
+        vec3 rimAdd = (uRimWinCol * wWin + uRimLapCol * wLap + uRimHaloCol * wHalo) * (rimBand * edgeConf * uRimLightStr);
+        float rimShoulder = 1.0 - smoothstep(0.74, 0.98, luma) * 0.48;
+        rgb = min(rgb + rimAdd * rimShoulder, vec3(1.16));
+      }
       if (uHover > 0.005) {
         float rimFactor = 0.075;
         if (uNoRimEdge < 0.5) {
@@ -6374,6 +6707,17 @@ lines:
   const locLyricNeon  = gl.getUniformLocation(prog, 'uLyricNeon');
   const locSkyTint    = gl.getUniformLocation(prog, 'uSkyTint');
   const locStarVis    = gl.getUniformLocation(prog, 'uStarVis');
+  const locDofRad     = gl.getUniformLocation(prog, 'uDofRad');
+  const locDofBokeh   = gl.getUniformLocation(prog, 'uDofBokeh');
+  const locRimLightStr = gl.getUniformLocation(prog, 'uRimLightStr');
+  const locRimWinCol   = gl.getUniformLocation(prog, 'uRimWinCol');
+  const locRimLapCol   = gl.getUniformLocation(prog, 'uRimLapCol');
+  const locRimHaloCol  = gl.getUniformLocation(prog, 'uRimHaloCol');
+  const locRimHaloDir  = gl.getUniformLocation(prog, 'uRimHaloDir');
+  const locRimStep     = gl.getUniformLocation(prog, 'uRimStep');
+  const locGoboAmt     = gl.getUniformLocation(prog, 'uGoboAmt');
+  const locGoboTint    = gl.getUniformLocation(prog, 'uGoboTint');
+  const locGoboParams  = gl.getUniformLocation(prog, 'uGoboParams');
   gl.uniform1f(locAlpha, 1.0);
   gl.uniform1f(locNoRimEdge, 0.0);
   gl.uniform1f(locEyeShimmer, 0.0);
@@ -6382,6 +6726,17 @@ lines:
   gl.uniform1f(locLyricNeon, 0.0);
   gl.uniform3f(locSkyTint, 0.52, 0.68, 1.04);
   gl.uniform1f(locStarVis, 0.85);
+  gl.uniform2f(locDofRad, 0.0, 0.0);
+  gl.uniform1f(locDofBokeh, 0.0);
+  gl.uniform1f(locRimLightStr, 0.0);
+  gl.uniform3f(locRimWinCol, 0.0, 0.0, 0.0);
+  gl.uniform3f(locRimLapCol, 0.0, 0.0, 0.0);
+  gl.uniform3f(locRimHaloCol, 0.0, 0.0, 0.0);
+  gl.uniform2f(locRimHaloDir, 0.0, -1.0);
+  gl.uniform2f(locRimStep, 0.002, 0.002);
+  gl.uniform1f(locGoboAmt, 0.0);
+  gl.uniform3f(locGoboTint, 0.7, 0.8, 1.0);
+  gl.uniform4f(locGoboParams, 0.0, 0.0, 0.12, 1.0);
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -6525,6 +6880,10 @@ lines:
     gl.uniform1f(locEyeShimmer, 0.0);
     gl.uniform1f(locEyeGlow, 0.0);
     gl.uniform1f(locWindowSky, 0.0);
+    gl.uniform2f(locDofRad, 0.0, 0.0);
+    gl.uniform1f(locDofBokeh, 0.0);
+    gl.uniform1f(locRimLightStr, 0.0);
+    gl.uniform1f(locGoboAmt, 0.0);
 
     // Optional wide additive neon bloom halo behind towering Slot 0 background lyrics
     if (neonBloom > 0.005 && edgeOnly <= 0.005) {
@@ -6716,6 +7075,10 @@ lines:
     gl.uniform1f(locEyeGlow, 0.0);
     gl.uniform1f(locWindowSky, 0.0);
     gl.uniform1f(locLyricNeon, 0.0);
+    gl.uniform2f(locDofRad, 0.0, 0.0);
+    gl.uniform1f(locDofBokeh, 0.0);
+    gl.uniform1f(locRimLightStr, 0.0);
+    gl.uniform1f(locGoboAmt, 0.0);
     gl.uniform1f(locGlow, 0.0);
     gl.uniform1f(locEdgeOnly, 0.0);
     gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
@@ -6949,6 +7312,203 @@ lines:
     gl.uniform1f(locEyeGlow, 0.0);
     gl.uniform1f(locWindowSky, 0.0);
     gl.uniform1f(locLyricNeon, 0.0);
+    if (lastOpticalDof && lastOpticalDof.enabled && lastOpticalDof.bg && lastOpticalDof.bg.screenRadius > 0.0001) {
+      const [wRadU, wRadV] = computeLayerDofUvRadius(lastOpticalDof.bg.screenRadius, [0.58, 0.0, 1.0, 0.67], scale, ASPECT);
+      gl.uniform2f(locDofRad, wRadU, wRadV);
+      gl.uniform1f(locDofBokeh, lastOpticalDof.bg.bokehBoost);
+    } else {
+      gl.uniform2f(locDofRad, 0.0, 0.0);
+      gl.uniform1f(locDofBokeh, 0.0);
+    }
+    gl.uniform1f(locRimLightStr, 0.0);
+    gl.uniform1f(locGoboAmt, 0.0);
+    gl.uniform1f(locGlow, 0.0);
+    gl.uniform1f(locEdgeOnly, 0.0);
+    gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+  }
+
+  // Dedicated 3-Tier Depth-Interleaved WebGL2 Atmosphere Planes (back behind all chars, mid between Shiro/Rei & Cinnamley, front in front of props)
+  const ATMOS_TEX_W = IS_SOFTWARE_GL ? 426 : 640;
+  const ATMOS_TEX_H = IS_SOFTWARE_GL ? 240 : 360;
+  const depthAtmosPlanes = ['back', 'mid', 'front'].map((tierId) => {
+    const cvs = document.createElement('canvas');
+    cvs.width = ATMOS_TEX_W;
+    cvs.height = ATMOS_TEX_H;
+    const ctx2d = cvs.getContext('2d');
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cvs);
+    return { tierId, cvs, ctx: ctx2d, tex };
+  });
+
+  function renderDepthAtmosTextures(atmosState, atmosSnap, tSec) {
+    if (!atmosSnap || !atmosSnap.enabled) return;
+    const W = ATMOS_TEX_W, H = ATMOS_TEX_H;
+    const tint = atmosSnap.rayTint || [0.68, 0.80, 1.0];
+    const rC = Math.round(Math.min(255, tint[0] * 245));
+    const gC = Math.round(Math.min(255, tint[1] * 245));
+    const bC = Math.round(Math.min(255, tint[2] * 255));
+    const weather = atmosSnap.weatherMode || 'clear';
+    const str = atmosSnap.strength;
+    const isNight = atmosSnap.nightFactor > 0.55;
+
+    for (let ti = 0; ti < depthAtmosPlanes.length; ti++) {
+      const plane = depthAtmosPlanes[ti];
+      const ctx2d = plane.ctx;
+      ctx2d.clearRect(0, 0, W, H);
+
+      // Tier 0 (back): Volumetric Diagonal Window God-Rays behind all 3 Kemono characters
+      if (ti === 0 && atmosSnap.rayAlpha > 0.004) {
+        const ra = atmosSnap.rayAlpha;
+        ctx2d.save();
+        const beamConfigs = [
+          { x0: W * 0.84, y0: H * 0.04, x1: W * 0.14, y1: H * 0.88, spread: W * 0.14, ph: 0.0 },
+          { x0: W * 0.94, y0: H * 0.16, x1: W * 0.34, y1: H * 0.98, spread: W * 0.17, ph: 1.9 },
+          { x0: W * 0.72, y0: -H * 0.02, x1: W * 0.02, y1: H * 0.68, spread: W * 0.12, ph: 3.7 }
+        ];
+        for (let bi = 0; bi < beamConfigs.length; bi++) {
+          const bc = beamConfigs[bi];
+          const pulse = 0.74 + 0.26 * Math.sin(tSec * (0.42 + bi * 0.14) + bc.ph);
+          const sway = Math.sin(tSec * 0.25 + bc.ph) * W * 0.028;
+          const beamA = Math.min(0.24, ra * pulse * (bi === 1 ? 0.92 : 0.76));
+          const grad = ctx2d.createLinearGradient(bc.x0 + sway * 0.3, bc.y0, bc.x1 + sway, bc.y1);
+          grad.addColorStop(0.0, `rgba(${rC}, ${gC}, ${bC}, ${(beamA * 1.15).toFixed(3)})`);
+          grad.addColorStop(0.42, `rgba(${rC}, ${gC}, ${bC}, ${(beamA * 0.55).toFixed(3)})`);
+          grad.addColorStop(1.0, `rgba(${rC}, ${gC}, ${bC}, 0)`);
+          ctx2d.fillStyle = grad;
+          ctx2d.beginPath();
+          ctx2d.moveTo(bc.x0 - bc.spread * 0.35 + sway * 0.3, bc.y0);
+          ctx2d.lineTo(bc.x0 + bc.spread * 0.45 + sway * 0.3, bc.y0 + H * 0.06);
+          ctx2d.lineTo(bc.x1 + bc.spread * 1.15 + sway, bc.y1);
+          ctx2d.lineTo(bc.x1 - bc.spread * 0.85 + sway, bc.y1);
+          ctx2d.closePath();
+          ctx2d.fill();
+        }
+        ctx2d.restore();
+      }
+
+      // Draw depth-sorted floating particles belonging strictly to this depth tier
+      const maxCount = atmosSnap.activeCounts[ti] || 0;
+      let drawn = 0;
+      for (let i = 0; i < atmosState.particles.length && drawn < maxCount; i++) {
+        const p = atmosState.particles[i];
+        if (p.tier !== ti) continue;
+        drawn++;
+        const px = p.x * W;
+        const py = p.y * H;
+        const twinkle = 0.62 + 0.38 * Math.sin(tSec * (1.3 + p.speed * 0.8) + p.phase);
+        const tierBoost = ti === 2 ? 0.72 : (ti === 1 ? 0.95 : 0.78);
+        const alpha = Math.min(0.88, p.alpha * twinkle * tierBoost * Math.min(1.35, str));
+        if (alpha < 0.02) continue;
+
+        const baseR = p.size * (W / 640) * (ti === 2 ? 1.85 : (ti === 1 ? 1.12 : 0.82));
+
+        if (weather === 'sakura' && p.kind === 1) {
+          const flip = 0.38 + 0.62 * Math.abs(Math.cos(tSec * 1.5 + p.phase));
+          ctx2d.save();
+          ctx2d.translate(px, py);
+          ctx2d.rotate(p.rot);
+          ctx2d.scale(1, flip);
+          const pg = ctx2d.createRadialGradient(-baseR * 0.2, -baseR * 0.1, 0, 0, 0, baseR * 1.35);
+          pg.addColorStop(0, `rgba(255, 242, 248, ${alpha.toFixed(3)})`);
+          pg.addColorStop(0.58, `rgba(251, 182, 218, ${(alpha * 0.84).toFixed(3)})`);
+          pg.addColorStop(1, `rgba(244, 114, 182, 0)`);
+          ctx2d.fillStyle = pg;
+          ctx2d.beginPath();
+          ctx2d.ellipse(0, 0, baseR * 1.25, baseR * 0.68, 0, 0, Math.PI * 2);
+          ctx2d.fill();
+          ctx2d.restore();
+        } else if (weather === 'snow' && p.kind === 1) {
+          const sg = ctx2d.createRadialGradient(px, py, 0, px, py, baseR * 1.35);
+          sg.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+          sg.addColorStop(0.5, `rgba(219, 234, 254, ${(alpha * 0.56).toFixed(3)})`);
+          sg.addColorStop(1, `rgba(191, 219, 254, 0)`);
+          ctx2d.fillStyle = sg;
+          ctx2d.beginPath();
+          ctx2d.arc(px, py, baseR * 1.35, 0, Math.PI * 2);
+          ctx2d.fill();
+        } else {
+          // Luminous warm firefly/sun-mote or cool moonlit dust bokeh orb
+          const isWarmOrb = (p.kind === 2) || (!isNight && weather === 'clear' && p.kind === 1);
+          const orR = isWarmOrb ? Math.min(255, Math.round(rC * 0.65 + 95)) : Math.min(255, Math.round(rC * 0.72 + 72));
+          const orG = isWarmOrb ? Math.min(255, Math.round(gC * 0.68 + 82)) : Math.min(255, Math.round(gC * 0.78 + 64));
+          const orB = isWarmOrb ? Math.min(255, Math.round(bC * 0.52 + 88)) : 255;
+          const rad = baseR * (ti === 2 ? 1.55 : 1.22);
+          const mg = ctx2d.createRadialGradient(px, py, 0, px, py, rad);
+          mg.addColorStop(0, `rgba(255, 252, 255, ${(alpha * 0.92).toFixed(3)})`);
+          mg.addColorStop(0.36, `rgba(${orR}, ${orG}, ${orB}, ${(alpha * 0.62).toFixed(3)})`);
+          mg.addColorStop(1, `rgba(${orR}, ${orG}, ${orB}, 0)`);
+          ctx2d.fillStyle = mg;
+          ctx2d.beginPath();
+          ctx2d.arc(px, py, rad, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+      }
+    }
+  }
+
+  function drawDepthAtmosPlane(tierIdx, offX, offY, scale, timeSec) {
+    if (!lastDepthAtmos || !lastDepthAtmos.enabled) return;
+    const plane = depthAtmosPlanes[tierIdx];
+    if (!plane) return;
+
+    const prevStencil = stencilPassActive;
+    if (prevStencil) {
+      gl.stencilMask(0x00);
+      gl.stencilFunc(gl.ALWAYS, 0, 0xFF);
+    }
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, plane.tex);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, plane.cvs);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, lyricPosBuf);
+    gl.enableVertexAttribArray(locPos);
+    gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, lyricUvBuf);
+    gl.enableVertexAttribArray(locUv);
+    gl.vertexAttribPointer(locUv, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lyricIdxBuf);
+
+    const tierZ = ATMOS_DEPTH_TIERS[tierIdx].opticalZ;
+    const planeDof = (lastOpticalDof && lastOpticalDof.enabled)
+      ? computeLayerOpticalDof(tierZ, lastOpticalDof.focalZ, lastOpticalDof.effStrength, {
+          enabled: true,
+          tol: lastOpticalDof.tol,
+          isSoftwareGl: IS_SOFTWARE_GL
+        })
+      : { screenRadius: 0, bokehBoost: 0 };
+    const [aRadU, aRadV] = planeDof.screenRadius > 0.0001
+      ? computeLayerDofUvRadius(planeDof.screenRadius, [0, 0, 1, 1], scale, ASPECT)
+      : [0, 0];
+
+    gl.uniform2f(locOff, offX, offY);
+    gl.uniform1f(locScale, scale);
+    gl.uniform1f(locShA, 0.0);
+    gl.uniform2f(locShB, 0.0, 0.0);
+    gl.uniform1f(locHover, 0.0);
+    gl.uniform1f(locDim, 0.0);
+    gl.uniform3f(locRim, 1.0, 1.0, 1.0);
+    gl.uniform2f(locTexel, 1.0 / ATMOS_TEX_W, 1.0 / ATMOS_TEX_H);
+    gl.uniform1f(locGlitch, 0.0);
+    gl.uniform1f(locTime, timeSec);
+    gl.uniform1f(locBgPulse, 0.0);
+    gl.uniform1f(locAlpha, 1.0);
+    gl.uniform1f(locNoRimEdge, 1.0);
+    gl.uniform1f(locEyeShimmer, 0.0);
+    gl.uniform1f(locEyeGlow, 0.0);
+    gl.uniform1f(locWindowSky, 0.0);
+    gl.uniform1f(locLyricNeon, 0.0);
+    gl.uniform2f(locDofRad, aRadU, aRadV);
+    gl.uniform1f(locDofBokeh, planeDof.bokehBoost);
+    gl.uniform1f(locRimLightStr, 0.0);
+    gl.uniform1f(locGoboAmt, 0.0);
     gl.uniform1f(locGlow, 0.0);
     gl.uniform1f(locEdgeOnly, 0.0);
     gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
@@ -6965,14 +7525,6 @@ lines:
       gl_Position = vec4(aQuad, 0.0, 1.0);
     }
   `;
-
-  const IS_SOFTWARE_GL = (() => {
-    try {
-      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-      const r = String((dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || '');
-      return /swiftshader|llvmpipe|software|angle.*google/i.test(r);
-    } catch (_) { return false; }
-  })();
 
   const POST_FS = `
     precision highp float;
@@ -7022,6 +7574,7 @@ lines:
     uniform vec2  uCineWeave;
     uniform float uCineEdge;
     uniform float uRackFocus;
+    uniform float uPerLayerDof;
     varying vec2 vUv;
 
     float hash12(vec2 p) {
@@ -7118,17 +7671,19 @@ lines:
       float effDof = max(uFocus, max(uCineDof * 0.85, uRackFocus * 0.72));
       if (effDof > 0.01) {
         float dofDist = smoothstep(0.24, 0.78, length((uv - effFocusPt) * vec2(aspect * 0.72, 1.0)));
-        float blurRad = dofDist * effDof * 0.0046;
-        if (blurRad > 0.0003) {
-          vec2 bX = vec2(blurRad / max(1.0, aspect), 0.0);
-          vec2 bY = vec2(0.0, blurRad);
-          vec3 bokeh = (
-            texture2D(uScene, clamp(uv + bX + bY * 0.55, 0.0, 1.0)).rgb +
-            texture2D(uScene, clamp(uv - bX + bY * 0.55, 0.0, 1.0)).rgb +
-            texture2D(uScene, clamp(uv + bX * 0.55 - bY, 0.0, 1.0)).rgb +
-            texture2D(uScene, clamp(uv - bX * 0.55 - bY, 0.0, 1.0)).rgb
-          ) * 0.25;
-          col = mix(col, bokeh, clamp(dofDist * effDof * 0.68, 0.0, 0.68));
+        if (uPerLayerDof < 0.5) {
+          float blurRad = dofDist * effDof * 0.0046;
+          if (blurRad > 0.0003) {
+            vec2 bX = vec2(blurRad / max(1.0, aspect), 0.0);
+            vec2 bY = vec2(0.0, blurRad);
+            vec3 bokeh = (
+              texture2D(uScene, clamp(uv + bX + bY * 0.55, 0.0, 1.0)).rgb +
+              texture2D(uScene, clamp(uv - bX + bY * 0.55, 0.0, 1.0)).rgb +
+              texture2D(uScene, clamp(uv + bX * 0.55 - bY, 0.0, 1.0)).rgb +
+              texture2D(uScene, clamp(uv - bX * 0.55 - bY, 0.0, 1.0)).rgb
+            ) * 0.25;
+            col = mix(col, bokeh, clamp(dofDist * effDof * 0.68, 0.0, 0.68));
+          }
         }
         if (uFocus > 0.01 && uIntroFlash > 0.005) {
           col += vec3(0.09, 0.11, 0.18) * uIntroFlash * (1.0 - dofDist * 0.55);
@@ -7374,7 +7929,8 @@ lines:
   const pLocCineSat    = gl.getUniformLocation(postProg, 'uCineSat');
   const pLocCineWeave  = gl.getUniformLocation(postProg, 'uCineWeave');
   const pLocCineEdge   = gl.getUniformLocation(postProg, 'uCineEdge');
-  const pLocRackFocus  = gl.getUniformLocation(postProg, 'uRackFocus');
+  const pLocRackFocus    = gl.getUniformLocation(postProg, 'uRackFocus');
+  const pLocPerLayerDof  = gl.getUniformLocation(postProg, 'uPerLayerDof');
 
   const quadBuf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -8126,6 +8682,10 @@ lines:
     fxSketch:          { type: 'number', min: 0, max: 1 },
     fxMotionBlur:      { type: 'number', min: 0, max: 2 },
     fxCinematic:       { type: 'number', min: 0, max: 2 },
+    fxDof:             { type: 'number', min: 0, max: 2 },
+    fxRimLight:        { type: 'number', min: 0, max: 2 },
+    fxDepthAtmos:      { type: 'number', min: 0, max: 2 },
+    dofFocusMode:      { type: 'enum', values: ['auto', 'bg', 'chars', 'hero', 'fg'] },
     cinemaLook:        { type: 'enum', values: ['anime', 'kodak', 'fuji', 'noir'] },
     verseEnv:          { type: 'boolean' },
     ambientEnabled:    { type: 'boolean' },
@@ -8167,7 +8727,7 @@ lines:
       v: 1,
       cfg: outCfg,
       layerVisible: cleanLayers,
-      activeBuiltinTrackId: typeof extras.activeBuiltinTrackId === 'string' ? extras.activeBuiltinTrackId : 'naive',
+      activeBuiltinTrackId: typeof extras.activeBuiltinTrackId === 'string' ? extras.activeBuiltinTrackId : 'livelearn',
       activeMotionPreset: typeof extras.activeMotionPreset === 'string' ? extras.activeMotionPreset : 'balanced',
       activeFxPreset: typeof extras.activeFxPreset === 'string' ? extras.activeFxPreset : 'night',
       trackOffsets: cleanOffsets
@@ -11169,6 +11729,568 @@ lines:
     };
   }
 
+  // =========================================================================
+  // 6M. TRUE 4-TIER PER-LAYER OPTICAL DEPTH OF FIELD (50mm f/1.4 FOCUS PULL)
+  // =========================================================================
+  const DOF_FOCUS_MODES = ['auto', 'bg', 'chars', 'hero', 'fg'];
+  const DOF_TIER_PRESETS = {
+    bg:    { id: 'bg',    label: 'Nền phòng', z: 0.16, tol: 0.055, apertureBias: 1.08 },
+    chars: { id: 'chars', label: 'Nhân vật',  z: 0.86, tol: 0.145, apertureBias: 0.94 },
+    hero:  { id: 'hero',  label: 'Cinnamley', z: 1.00, tol: 0.036, apertureBias: 1.18 },
+    fg:    { id: 'fg',    label: 'Tiền cảnh', z: 1.14, tol: 0.068, apertureBias: 1.22 }
+  };
+
+  function getLayerOpticalDepth(layerId) {
+    if (!layerId || typeof layerId !== 'string') return 0.86;
+    if (layerId === 'bg_room' || layerId === 'window_weather') return 0.12;
+    if (layerId === 'bg_vines') return 0.34;
+    if (layerId.startsWith('left_')) return 0.72;
+    if (layerId.startsWith('right_')) return 0.78;
+    if (layerId === 'center_halo') return 0.98;
+    if (layerId.startsWith('center_')) return 1.00;
+    if (layerId === 'fg_duvet') return 1.08;
+    if (layerId === 'fg_headphones' || layerId === 'fg_laptop') return 1.15;
+    return 0.86;
+  }
+
+  function createOpticalDofState() {
+    return {
+      focalZ: 0.86,
+      targetZ: 0.86,
+      tol: 0.145,
+      targetTol: 0.145,
+      apertureMult: 1.0,
+      targetApertureMult: 1.0,
+      activeTier: 'chars',
+      label: 'Nhân vật',
+      mode: 'auto',
+      rackPulse: 0
+    };
+  }
+
+  function resolveOpticalFocusTarget(mode, ctx = {}) {
+    const safeMode = DOF_FOCUS_MODES.includes(mode) ? mode : 'auto';
+    if (safeMode !== 'auto') {
+      const p = DOF_TIER_PRESETS[safeMode];
+      return { z: p.z, tol: p.tol, tier: p.id, label: p.label, apertureMult: p.apertureBias };
+    }
+
+    // Priority 1: Active character hold / hub focus pulls shallow f/1.4 portrait onto that character's plane
+    const holdChar = ctx.holdChar || null;
+    const holdProg = Math.max(0, Math.min(1, Number(ctx.holdProgress) || 0));
+    if (holdChar && holdProg > 0.06) {
+      const zMap = { left: 0.72, right: 0.78, center: 1.00 };
+      const lblMap = { left: 'Shiro', right: 'Rei', center: 'Cinnamley' };
+      return {
+        z: zMap[holdChar] ?? 0.86,
+        tol: 0.036,
+        tier: holdChar === 'center' ? 'hero' : 'chars',
+        label: lblMap[holdChar] || 'Nhân vật',
+        apertureMult: 1.04 + holdProg * 0.42
+      };
+    }
+
+    // Priority 2: Active Cinema Director close-up shot pulls optical focus to that subject plane
+    const shot = ctx.cinemaShot || 'wide';
+    const cineDof = Math.max(0, Math.min(1, Number(ctx.cinemaDof) || 0));
+    if (shot === 'portrait_left') {
+      return { z: 0.72, tol: 0.040, tier: 'chars', label: 'Shiro', apertureMult: 1.05 + cineDof * 0.48 };
+    }
+    if (shot === 'portrait_right') {
+      return { z: 0.78, tol: 0.040, tier: 'chars', label: 'Rei', apertureMult: 1.05 + cineDof * 0.48 };
+    }
+    if (shot === 'hero_center') {
+      return { z: 1.00, tol: 0.036, tier: 'hero', label: 'Cinnamley', apertureMult: 1.08 + cineDof * 0.50 };
+    }
+    if (shot === 'dutch_drift') {
+      return { z: 0.94, tol: 0.078, tier: 'hero', label: 'Góc nghiêng', apertureMult: 1.02 + cineDof * 0.35 };
+    }
+
+    // Priority 3: Gentle interactive cursor focus pull when hovering props, characters, or window
+    if (ctx.pointerFresh) {
+      if (ctx.hoverProp === 'headphones' || ctx.hoverProp === 'laptop') {
+        return { z: 1.14, tol: 0.068, tier: 'fg', label: 'Tiền cảnh', apertureMult: 1.14 };
+      }
+      if (ctx.hoverChar === 'left') {
+        return { z: 0.72, tol: 0.055, tier: 'chars', label: 'Shiro', apertureMult: 1.04 };
+      }
+      if (ctx.hoverChar === 'right') {
+        return { z: 0.78, tol: 0.055, tier: 'chars', label: 'Rei', apertureMult: 1.04 };
+      }
+      if (ctx.hoverChar === 'center') {
+        return { z: 1.00, tol: 0.050, tier: 'hero', label: 'Cinnamley', apertureMult: 1.06 };
+      }
+      if (ctx.hoverWindow) {
+        return { z: 0.16, tol: 0.055, tier: 'bg', label: 'Nền phòng', apertureMult: 1.04 };
+      }
+    }
+
+    // Default idle/wide: balanced 3-character focal plane (all 3 chars crisp, BG room + near FG duvet/props softly bokeh'd)
+    return { z: 0.86, tol: 0.145, tier: 'chars', label: 'Nhân vật', apertureMult: 0.94 };
+  }
+
+  function computeLayerOpticalDof(layerDepth, focalZ, strength, opts = {}) {
+    const enabled = opts.enabled !== false;
+    const rawStr = enabled ? Math.max(0, Math.min(2.4, Number(strength) || 0)) : 0;
+    if (rawStr <= 0.005) {
+      return { coc: 0, screenRadius: 0, bokehBoost: 0, shadowBlurAdd: 0 };
+    }
+    const tol = Math.max(0.01, Number(opts.tol ?? 0.045));
+    const dz = (Number(layerDepth) || 0.86) - (Number(focalZ) || 0.86);
+    const absDz = Math.abs(dz);
+    if (absDz <= tol) {
+      return { coc: 0, screenRadius: 0, bokehBoost: 0, shadowBlurAdd: 0 };
+    }
+    // Thin-lens asymmetric Circle of Confusion: near-field layers (closer than focal plane) blur stronger like f/1.4 glass
+    const isNear = dz > 0;
+    const nearMult = isNear ? 1.62 : 1.0;
+    const excess = (absDz - tol) * nearMult;
+    const rawCoc = Math.min(1.0, Math.pow(excess * 1.18, 0.92));
+    const coc = Math.max(0, Math.min(1.0, rawCoc * Math.min(1.45, 0.55 + rawStr * 0.62)));
+    // Screen-height fraction radius capped safely so bokeh looks creamy without tearing silhouettes
+    const maxRad = opts.isSoftwareGl ? 0.0135 : 0.0175;
+    const screenRadius = Math.min(maxRad, coc * (0.0055 + rawStr * 0.0072));
+    const bokehBoost = coc * Math.min(1.4, 0.38 + rawStr * 0.56);
+    const shadowBlurAdd = coc * 0.010 * Math.min(1.5, rawStr);
+    return { coc, screenRadius, bokehBoost, shadowBlurAdd };
+  }
+
+  function computeLayerDofUvRadius(screenRadius, box, scale = 1.1, aspect = 16 / 9) {
+    const sr = Math.max(0, Number(screenRadius) || 0);
+    if (sr <= 0.0001 || !Array.isArray(box) || box.length < 4) return [0, 0];
+    const bw = Math.max(0.06, (box[2] - box[0]) * aspect);
+    const bh = Math.max(0.06, box[3] - box[1]);
+    const sc = Math.max(0.5, Number(scale) || 1.0);
+    // Aspect-corrected isotropic circular bokeh disc in local layer texture UV space, safely clamped for tiny layers
+    const radU = Math.min(0.11, sr / (bw * sc));
+    const radV = Math.min(0.11, sr / (bh * sc));
+    return [radU, radV];
+  }
+
+  function stepOpticalDofState(st, dt, ctx = {}) {
+    const d = Math.max(0.001, Math.min(0.1, Number(dt) || 0.016));
+    const enabled = Boolean(ctx.filtersMaster !== false) && Math.max(0, Number(ctx.fxDof) || 0) > 0.005;
+    const mode = DOF_FOCUS_MODES.includes(ctx.mode) ? ctx.mode : 'auto';
+    const tgt = resolveOpticalFocusTarget(mode, ctx);
+    const reducedMotion = Boolean(ctx.reducedMotion);
+
+    const prevTarget = st.targetZ ?? 0.86;
+    if (Math.abs(tgt.z - prevTarget) > 0.08) {
+      st.rackPulse = Math.max(st.rackPulse || 0, Math.min(1.0, Math.abs(tgt.z - prevTarget) * 1.15));
+    }
+    st.targetZ = tgt.z;
+    st.targetTol = tgt.tol;
+    st.targetApertureMult = tgt.apertureMult;
+    st.activeTier = tgt.tier;
+    st.label = tgt.label;
+    st.mode = mode;
+
+    const pullRate = reducedMotion ? 11.0 : 5.4;
+    const k = 1 - Math.exp(-d * pullRate);
+    st.focalZ += (st.targetZ - (st.focalZ ?? 0.86)) * k;
+    st.tol += (st.targetTol - (st.tol ?? 0.145)) * k;
+    st.apertureMult += (st.targetApertureMult - (st.apertureMult ?? 1.0)) * k;
+    st.rackPulse = Math.max(0, (st.rackPulse || 0) - d * 2.4);
+
+    const rackExtra = Math.max(0, Number(ctx.rackFocus) || 0) * 0.24 + Math.max(0, Number(ctx.drumMuteMix) || 0) * 0.18 + st.rackPulse * 0.14;
+    const baseDof = Math.max(0, Math.min(2.0, Number(ctx.fxDof) || 0));
+    const effStrength = enabled ? Math.min(2.35, baseDof * st.apertureMult * (1.0 + rackExtra)) : 0;
+
+    const commonOpts = { enabled, tol: st.tol, isSoftwareGl: Boolean(ctx.isSoftwareGl) };
+    const bgRes = computeLayerOpticalDof(0.12, st.focalZ, effStrength, commonOpts);
+    const vinesRes = computeLayerOpticalDof(0.34, st.focalZ, effStrength, commonOpts);
+    const leftRes = computeLayerOpticalDof(0.72, st.focalZ, effStrength, commonOpts);
+    const rightRes = computeLayerOpticalDof(0.78, st.focalZ, effStrength, commonOpts);
+    const centerRes = computeLayerOpticalDof(1.00, st.focalZ, effStrength, commonOpts);
+    const fgDuvetRes = computeLayerOpticalDof(1.08, st.focalZ, effStrength, commonOpts);
+    const fgPropRes = computeLayerOpticalDof(1.15, st.focalZ, effStrength, commonOpts);
+
+    return {
+      enabled,
+      mode,
+      activeTier: st.activeTier,
+      label: st.label,
+      focalZ: st.focalZ,
+      targetZ: st.targetZ,
+      tol: st.tol,
+      effStrength,
+      rackPulse: st.rackPulse,
+      bg: bgRes,
+      vines: vinesRes,
+      left: leftRes,
+      right: rightRes,
+      center: centerRes,
+      fgDuvet: fgDuvetRes,
+      fgProp: fgPropRes
+    };
+  }
+
+  // =========================================================================
+  // 6N. MULTI-SOURCE PER-LAYER 2.5D RIM LIGHTING ENGINE (3 PHYSICAL ROOM LIGHTS)
+  // =========================================================================
+  const RIM_LIGHT_DIRS = {
+    window:     [0.78, -0.62],
+    laptop:     [0.16,  0.98],
+    haloCenter: [0.00, -1.00],
+    haloLeft:   [0.68, -0.73],
+    haloRight:  [-0.68, -0.73]
+  };
+
+  const LAYER_RIM_PROFILES = {
+    bg_room:       { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 0.0 },
+    center_halo:   { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 0.0 },
+    left_iris:     { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 0.0 },
+    center_iris:   { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 0.0 },
+    right_iris:    { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 0.0 },
+    left_blink:    { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 0.0 },
+    center_blink:  { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 0.0 },
+    right_blink:   { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 0.0 },
+
+    bg_vines:      { enabled: true,  win: 0.96, lap: 0.08, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.6 },
+
+    left_tail:     { enabled: true,  win: 0.72, lap: 0.56, halo: 0.24, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 3.8 },
+    left_ear_L:    { enabled: true,  win: 0.76, lap: 0.24, halo: 0.44, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 3.4 },
+    left_ear_R:    { enabled: true,  win: 0.84, lap: 0.24, halo: 0.62, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 3.4 },
+    left_hoodie:   { enabled: true,  win: 0.62, lap: 0.84, halo: 0.30, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 3.6 },
+    left_head:     { enabled: true,  win: 0.48, lap: 0.38, halo: 0.34, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 2.8 },
+    left_bangs:    { enabled: true,  win: 0.76, lap: 0.32, halo: 0.52, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 3.2 },
+    left_plush:    { enabled: true,  win: 0.58, lap: 0.94, halo: 0.20, haloDir: RIM_LIGHT_DIRS.haloLeft,   thicknessPx: 3.6 },
+
+    right_tail:    { enabled: true,  win: 1.04, lap: 0.50, halo: 0.22, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 3.8 },
+    right_backhair:{ enabled: true,  win: 1.08, lap: 0.32, halo: 0.44, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 3.4 },
+    right_ear_L:   { enabled: true,  win: 1.12, lap: 0.24, halo: 0.56, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 3.6 },
+    right_ear_R:   { enabled: true,  win: 1.18, lap: 0.24, halo: 0.38, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 3.6 },
+    right_body:    { enabled: true,  win: 0.92, lap: 0.84, halo: 0.24, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 3.6 },
+    right_head:    { enabled: true,  win: 0.72, lap: 0.44, halo: 0.30, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 2.9 },
+    right_bangs:   { enabled: true,  win: 1.08, lap: 0.34, halo: 0.48, haloDir: RIM_LIGHT_DIRS.haloRight,  thicknessPx: 3.4 },
+
+    center_backhair:{ enabled: true, win: 0.86, lap: 0.30, halo: 0.92, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.3 },
+    center_ear_L:  { enabled: true,  win: 0.88, lap: 0.22, halo: 1.06, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.4 },
+    center_ear_R:  { enabled: true,  win: 0.96, lap: 0.22, halo: 1.06, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.4 },
+    center_body:   { enabled: true,  win: 0.64, lap: 0.78, halo: 0.38, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.4 },
+    center_head:   { enabled: true,  win: 0.56, lap: 0.42, halo: 0.64, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 2.8 },
+    center_bangs:  { enabled: true,  win: 0.86, lap: 0.34, halo: 0.98, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.2 },
+
+    fg_duvet:      { enabled: true,  win: 0.46, lap: 0.96, halo: 0.14, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 4.2 },
+    fg_headphones: { enabled: true,  win: 0.68, lap: 0.88, halo: 0.16, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.4 },
+    fg_laptop:     { enabled: true,  win: 0.52, lap: 0.44, halo: 0.10, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 3.0 }
+  };
+
+  function getLayerRimProfile(layerId) {
+    return LAYER_RIM_PROFILES[layerId] || {
+      enabled: false, win: 0, lap: 0, halo: 0, haloDir: RIM_LIGHT_DIRS.haloCenter, thicknessPx: 0
+    };
+  }
+
+  function computeRimDirectionalWeight(gx, gy, lx, ly, wrap = 0.18, exponent = 1.45) {
+    const len = Math.hypot(gx, gy);
+    if (len < 0.015) return 0;
+    const nx = gx / len;
+    const ny = gy / len;
+    const ndotl = (nx * lx + ny * ly + wrap) / (1 + wrap);
+    const clamped = Math.max(0, Math.min(1, ndotl));
+    return Math.pow(clamped, exponent);
+  }
+
+  function computeSceneRimLights(ctx = {}) {
+    const filtersMaster = ctx.filtersMaster !== false;
+    const rawStr = Math.max(0, Math.min(2.0, Number(ctx.fxRimLight) || 0));
+    if (!filtersMaster || rawStr <= 0.005) {
+      return {
+        enabled: false,
+        strength: 0,
+        winCol: [0, 0, 0],
+        lapCol: [0, 0, 0],
+        haloCol: [0, 0, 0],
+        winAmt: 0,
+        lapAmt: 0,
+        haloAmt: 0
+      };
+    }
+
+    const glow = Math.max(0.25, Math.min(2.0, ctx.glow == null ? 1.0 : Number(ctx.glow)));
+    const night = Math.max(0, Math.min(1, ctx.nightFactor == null ? 0.85 : Number(ctx.nightFactor)));
+    const rayTint = Array.isArray(ctx.rayTint) && ctx.rayTint.length >= 3 ? ctx.rayTint : [0.56, 0.72, 1.00];
+    const skyTint = Array.isArray(ctx.skyTint) && ctx.skyTint.length >= 3 ? ctx.skyTint : [0.52, 0.68, 1.04];
+    const lightning = Math.max(0, Math.min(1.5, Number(ctx.lightningFlash) || 0));
+    const bass = Math.max(0, Math.min(1.5, Number(ctx.bass) || 0));
+    const mid = Math.max(0, Math.min(1.5, Number(ctx.mid) || 0));
+    const vocal = Math.max(0, Math.min(1.5, Number(ctx.vocal) || 0));
+    const high = Math.max(0, Math.min(1.5, Number(ctx.high) || 0));
+    const kick = Math.max(0, Math.min(1.5, Number(ctx.kick) || 0));
+    const drop = Math.max(0, Math.min(1.5, Number(ctx.drop) || 0));
+    const bgLyricDim = Math.max(0, Math.min(1.0, Number(ctx.bgLyricDim) || 0));
+    const timeSec = Number(ctx.timeSec) || 0;
+
+    const glowScale = 0.64 + glow * 0.36;
+    const silBoost = 1.0 + bgLyricDim * 0.34;
+    const masterGain = rawStr * glowScale * silBoost;
+
+    // 1. Window Sky / Circadian / Verse Rim (upper-right)
+    const winAmt = Math.min(1.45, (0.46 + (1.0 - night) * 0.14 + high * 0.18 + drop * 0.14 + lightning * 0.55) * 0.92);
+    const winR = Math.min(1.18, (rayTint[0] * 0.62 + skyTint[0] * 0.38 + lightning * 0.42));
+    const winG = Math.min(1.18, (rayTint[1] * 0.62 + skyTint[1] * 0.38 + lightning * 0.46));
+    const winB = Math.min(1.22, (rayTint[2] * 0.62 + skyTint[2] * 0.38 + lightning * 0.54));
+
+    // 2. Foreground Laptop Audio-Reactive Rim (bottom-front neon cyan -> violet-magenta on drops/bass)
+    const musicLift = Math.min(0.88, bass * 0.34 + mid * 0.22 + vocal * 0.20 + kick * 0.26 + drop * 0.18);
+    const lapAmt = Math.min(1.38, (0.30 + night * 0.18 + musicLift * 0.68));
+    const neonShift = Math.min(1.0, bass * 0.45 + drop * 0.55 + vocal * 0.25);
+    const lapR = 0.46 + neonShift * 0.46;
+    const lapG = 0.78 - neonShift * 0.18 + mid * 0.08;
+    const lapB = 1.00;
+
+    // 3. Cinnamley Halo Rim (overhead pearl-lavender shimmer)
+    const haloWave = 0.94 + 0.06 * Math.sin(timeSec * 2.1);
+    const haloAmt = Math.min(1.35, (0.44 + night * 0.12 + vocal * 0.22 + high * 0.10) * haloWave);
+    const haloR = 0.84 + vocal * 0.08;
+    const haloG = 0.78 + high * 0.08;
+    const haloB = 1.00;
+
+    return {
+      enabled: true,
+      strength: Math.min(1.9, masterGain),
+      winCol:  [winR * winAmt,   winG * winAmt,   winB * winAmt],
+      lapCol:  [lapR * lapAmt,   lapG * lapAmt,   lapB * lapAmt],
+      haloCol: [haloR * haloAmt, haloG * haloAmt, haloB * haloAmt],
+      winAmt:  Math.min(1.5, winAmt * rawStr),
+      lapAmt:  Math.min(1.5, lapAmt * rawStr),
+      haloAmt: Math.min(1.5, haloAmt * rawStr)
+    };
+  }
+
+  function computeLayerRimUniforms(layerId, sceneRim, box, layerScale = 1.0, aspect = 16 / 9) {
+    const prof = getLayerRimProfile(layerId);
+    if (!prof.enabled || !sceneRim || !sceneRim.enabled || sceneRim.strength <= 0.005) {
+      return {
+        enabled: false,
+        str: 0,
+        winRgb: [0, 0, 0],
+        lapRgb: [0, 0, 0],
+        haloRgb: [0, 0, 0],
+        haloDir: prof.haloDir || RIM_LIGHT_DIRS.haloCenter,
+        stepUv: [0.002, 0.002]
+      };
+    }
+
+    const sc = Math.max(0.45, Number(layerScale) || 1.0);
+    const asp = Math.max(0.5, Number(aspect) || (16 / 9));
+    const bw = Math.max(0.06, box ? (box[2] - box[0]) : 1.0);
+    const bh = Math.max(0.06, box ? (box[3] - box[1]) : 1.0);
+    // Screen-consistent rim thickness normalized to 900px vertical reference
+    const screenHFrac = (prof.thicknessPx / 900.0);
+    const stepV = Math.max(0.0012, Math.min(0.018, screenHFrac / (bh * sc)));
+    const stepU = Math.max(0.0012, Math.min(0.018, (screenHFrac / asp) / (bw * sc)));
+
+    return {
+      enabled: true,
+      str: sceneRim.strength,
+      winRgb: [
+        Math.min(1.35, sceneRim.winCol[0] * prof.win),
+        Math.min(1.35, sceneRim.winCol[1] * prof.win),
+        Math.min(1.35, sceneRim.winCol[2] * prof.win)
+      ],
+      lapRgb: [
+        Math.min(1.35, sceneRim.lapCol[0] * prof.lap),
+        Math.min(1.35, sceneRim.lapCol[1] * prof.lap),
+        Math.min(1.35, sceneRim.lapCol[2] * prof.lap)
+      ],
+      haloRgb: [
+        Math.min(1.35, sceneRim.haloCol[0] * prof.halo),
+        Math.min(1.35, sceneRim.haloCol[1] * prof.halo),
+        Math.min(1.35, sceneRim.haloCol[2] * prof.halo)
+      ],
+      haloDir: prof.haloDir,
+      stepUv: [stepU, stepV]
+    };
+  }
+
+  // =========================================================================
+  // 6O. DEPTH-INTERLEAVED 3D ROOM ATMOSPHERE & WINDOW CLOUD-SHADOW GOBO ENGINE
+  // =========================================================================
+  const ATMOS_DEPTH_TIERS = [
+    { id: 'back',  zPlane: 0.48, opticalZ: 0.36, count: 22 },
+    { id: 'mid',   zPlane: 0.85, opticalZ: 0.72, count: 20 },
+    { id: 'front', zPlane: 1.14, opticalZ: 1.06, count: 14 }
+  ];
+
+  const LAYER_GOBO_WEIGHTS = {
+    bg_room: 0.0,
+    center_halo: 0.0,
+    left_iris: 0.0, center_iris: 0.0, right_iris: 0.0,
+    left_blink: 0.0, center_blink: 0.0, right_blink: 0.0,
+    bg_vines: 0.86,
+    left_head: 0.44, center_head: 0.46, right_head: 0.50,
+    left_bangs: 0.82, center_bangs: 0.86, right_bangs: 0.96,
+    left_ear_L: 0.80, left_ear_R: 0.84,
+    center_ear_L: 0.88, center_ear_R: 0.92,
+    right_ear_L: 0.98, right_ear_R: 1.04,
+    left_hoodie: 0.90, left_plush: 0.86, left_tail: 0.82,
+    center_backhair: 0.88, center_body: 0.92,
+    right_backhair: 0.98, right_body: 0.98, right_tail: 0.94,
+    fg_duvet: 1.00, fg_headphones: 0.84, fg_laptop: 0.64
+  };
+
+  function getLayerGoboWeight(layerId) {
+    return Object.prototype.hasOwnProperty.call(LAYER_GOBO_WEIGHTS, layerId)
+      ? LAYER_GOBO_WEIGHTS[layerId]
+      : 0.0;
+  }
+
+  function evaluateWindowGoboAt(screenX, screenY, cloudScroll = 0, causticAmt = 0, shadowDepth = 0.14, timeSec = 0) {
+    const diag = screenX * 0.74 + screenY * 0.67;
+    const across = screenX * 0.67 - screenY * 0.74;
+    const cloudA = 0.5 + 0.5 * Math.sin(diag * 4.2 - cloudScroll * 0.42 + Math.sin(across * 3.1 + cloudScroll * 0.18) * 0.65);
+    const cloudB = 0.5 + 0.5 * Math.sin(diag * 7.8 + across * 2.4 - cloudScroll * 0.68 + 1.7);
+    const cloudMask = cloudA * 0.64 + cloudB * 0.36;
+    const shaft = Math.pow(0.5 + 0.5 * Math.sin(across * 11.5 + diag * 1.4 - cloudScroll * 0.22), 2.2);
+    const rawProx = (screenX * 0.68 + (1.0 - screenY) * 0.52 - 0.05) / 0.87;
+    const tProx = Math.max(0, Math.min(1, rawProx));
+    const winProx = tProx * tProx * (3 - 2 * tProx);
+    const lightBand = Math.max(0, Math.min(1, (cloudMask * 0.68 + shaft * 0.48) * (0.48 + 0.52 * winProx)));
+    let caustic = 0;
+    if (causticAmt > 0.01) {
+      const c1 = Math.sin(screenX * 38.0 + Math.sin(screenY * 22.0 - timeSec * 2.1) * 1.8);
+      const c2 = Math.sin(screenY * 46.0 - timeSec * 2.8 + Math.sin(screenX * 26.0 + timeSec * 0.9) * 1.4);
+      caustic = Math.pow(Math.max(0, (c1 * c2) * 0.5 + 0.5), 4.0) * causticAmt * winProx;
+    }
+    const cloudDip = Math.min(0.24, (1.0 - lightBand) * shadowDepth);
+    return { lightBand, winProx, caustic, cloudDip };
+  }
+
+  function createDepthAtmosState(seed = 1337) {
+    let s = (seed >>> 0) || 1337;
+    const rand = () => {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+    const particles = [];
+    for (let ti = 0; ti < ATMOS_DEPTH_TIERS.length; ti++) {
+      const count = ATMOS_DEPTH_TIERS[ti].count;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          tier: ti,
+          x: rand(),
+          y: rand(),
+          vx: -0.014 - rand() * 0.022 * (0.7 + ti * 0.45),
+          vy: (rand() - 0.46) * 0.016,
+          size: 2.2 + rand() * 3.8,
+          alpha: 0.24 + rand() * 0.46,
+          phase: rand() * Math.PI * 2,
+          speed: 0.65 + rand() * 0.95,
+          rot: rand() * Math.PI * 2,
+          vrot: (rand() - 0.5) * 1.4,
+          kind: (i % 3)
+        });
+      }
+    }
+    return { cloudScroll: 0, particles };
+  }
+
+  function stepDepthAtmosState(st, dt, ctx = {}) {
+    const safeDt = Math.max(0.001, Math.min(0.1, Number(dt) || 0.016));
+    const filtersMaster = ctx.filtersMaster !== false;
+    const rawStr = Math.max(0, Math.min(2.0, Number(ctx.fxDepthAtmos) || 0));
+    const particlesOn = ctx.particles !== false;
+    if (!filtersMaster || rawStr <= 0.005) {
+      return {
+        enabled: false,
+        strength: 0,
+        weatherMode: ctx.weatherMode || 'clear',
+        nightFactor: ctx.nightFactor == null ? 0.8 : Number(ctx.nightFactor),
+        rayTint: [0, 0, 0],
+        rayAlpha: 0,
+        activeCounts: [0, 0, 0],
+        totalActive: 0,
+        gobo: { enabled: false, amt: 0, tint: [0, 0, 0], cloudScroll: st ? st.cloudScroll : 0, causticAmt: 0, shadowDepth: 0 }
+      };
+    }
+
+    const weatherMode = String(ctx.weatherMode || 'clear');
+    const weatherInt = Math.max(0, Math.min(1.5, ctx.weatherIntensity == null ? 1.0 : Number(ctx.weatherIntensity)));
+    const night = Math.max(0, Math.min(1, ctx.nightFactor == null ? 0.85 : Number(ctx.nightFactor)));
+    const rayTint = Array.isArray(ctx.rayTint) && ctx.rayTint.length >= 3 ? ctx.rayTint : [0.62, 0.78, 1.0];
+    const skyTint = Array.isArray(ctx.skyTint) && ctx.skyTint.length >= 3 ? ctx.skyTint : [0.52, 0.68, 1.04];
+    const breezeX = Math.max(-1.5, Math.min(1.5, Number(ctx.breezeX) || 0));
+    const bass = Math.max(0, Math.min(1.5, Number(ctx.bass) || 0));
+    const vocal = Math.max(0, Math.min(1.5, Number(ctx.vocal) || 0));
+    const high = Math.max(0, Math.min(1.5, Number(ctx.high) || 0));
+    const bgLyricDim = Math.max(0, Math.min(1.0, Number(ctx.bgLyricDim) || 0));
+    const reduced = Boolean(ctx.reducedMotion);
+    const isSoftGl = Boolean(ctx.isSoftwareGl);
+
+    const motionScale = reduced ? 0.30 : 1.0;
+    const cloudSpeed = (weatherMode === 'rain' ? 1.55 : (weatherMode === 'sakura' ? 1.15 : 0.72)) * (0.75 + weatherInt * 0.35);
+    st.cloudScroll += safeDt * cloudSpeed * motionScale;
+
+    const countMul = (particlesOn ? 1.0 : 0.0) * (isSoftGl ? 0.62 : 1.0) * (reduced ? 0.55 : 1.0) * Math.min(1.0, 0.55 + rawStr * 0.45);
+    const activeCounts = ATMOS_DEPTH_TIERS.map((t) => Math.round(t.count * countMul));
+
+    // Advance 3-tier particles along unified room breeze + weather physics
+    const driftFall = weatherMode === 'snow' ? 0.042 : (weatherMode === 'sakura' ? 0.036 : (weatherMode === 'rain' ? 0.022 : -0.004));
+    const audioFloat = (vocal * 0.014 + bass * 0.010) * motionScale;
+    const tierDrawn = [0, 0, 0];
+    for (let i = 0; i < st.particles.length; i++) {
+      const p = st.particles[i];
+      const ti = p.tier;
+      if (tierDrawn[ti] >= activeCounts[ti]) continue;
+      tierDrawn[ti]++;
+      const depthSpd = 0.65 + ti * 0.42;
+      const windPush = (-0.012 + breezeX * 0.028) * depthSpd;
+      const flutter = Math.sin(st.cloudScroll * 1.4 + p.phase) * 0.008 * depthSpd;
+      p.x += (p.vx * 0.55 + windPush + flutter) * safeDt * motionScale;
+      p.y += (p.vy * 0.45 + driftFall * depthSpd * (0.65 + weatherInt * 0.35) - audioFloat * (ti === 0 ? 0.4 : 0.8)) * safeDt * motionScale;
+      p.rot += p.vrot * safeDt * motionScale;
+      if (p.x < -0.06) p.x += 1.12;
+      else if (p.x > 1.06) p.x -= 1.12;
+      if (p.y < -0.06) p.y += 1.12;
+      else if (p.y > 1.06) p.y -= 1.12;
+    }
+
+    const goboTint = [
+      Math.min(1.18, rayTint[0] * 0.68 + skyTint[0] * 0.32),
+      Math.min(1.18, rayTint[1] * 0.68 + skyTint[1] * 0.32),
+      Math.min(1.22, rayTint[2] * 0.68 + skyTint[2] * 0.32)
+    ];
+    const causticAmt = weatherMode === 'rain' ? Math.min(1.0, 0.52 + weatherInt * 0.42) : (weatherMode === 'sakura' ? 0.14 : 0.0);
+    const shadowDepth = weatherMode === 'rain' ? 0.18 : (weatherMode === 'clear' ? (0.11 + (1 - night) * 0.05) : 0.14);
+    const goboAmt = Math.min(1.6, rawStr * (0.72 + high * 0.12 + vocal * 0.08) * (1.0 - bgLyricDim * 0.45));
+    const rayAlpha = Math.min(0.24, (0.085 + (1 - night) * 0.045 + high * 0.028) * rawStr * (weatherMode === 'rain' ? 0.62 : 1.0) * (1.0 - bgLyricDim * 0.55));
+
+    return {
+      enabled: true,
+      strength: rawStr,
+      weatherMode,
+      nightFactor: night,
+      rayTint: goboTint,
+      rayAlpha,
+      activeCounts,
+      totalActive: activeCounts[0] + activeCounts[1] + activeCounts[2],
+      gobo: {
+        enabled: goboAmt > 0.005,
+        amt: goboAmt,
+        tint: goboTint,
+        cloudScroll: st.cloudScroll,
+        causticAmt,
+        shadowDepth
+      }
+    };
+  }
+
+  function computeLayerGoboUniforms(layerId, atmosSnap) {
+    const w = getLayerGoboWeight(layerId);
+    if (w <= 0.001 || !atmosSnap || !atmosSnap.enabled || !atmosSnap.gobo || !atmosSnap.gobo.enabled) {
+      return { enabled: false, amt: 0, tint: [0, 0, 0], params: [0, 0, 0, 1] };
+    }
+    const g = atmosSnap.gobo;
+    return {
+      enabled: true,
+      amt: Math.min(1.65, g.amt * w),
+      tint: g.tint,
+      params: [g.cloudScroll, g.causticAmt, g.shadowDepth, 1.0]
+    };
+  }
+
   function createProceduralAmbientEngine() {
     let ctx = null;
     let ready = false;
@@ -11910,6 +13032,17 @@ lines:
 
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.idxBuf);
 
+    const layerDof = (lastOpticalDof && lastOpticalDof.enabled)
+      ? computeLayerOpticalDof(getLayerOpticalDepth(id), lastOpticalDof.focalZ, lastOpticalDof.effStrength, {
+          enabled: true,
+          tol: lastOpticalDof.tol,
+          isSoftwareGl: IS_SOFTWARE_GL
+        })
+      : { coc: 0, screenRadius: 0, bokehBoost: 0, shadowBlurAdd: 0 };
+    const [dofRadU, dofRadV] = layerDof.screenRadius > 0.0001
+      ? computeLayerDofUvRadius(layerDof.screenRadius, m.def.box, finalScale, ASPECT)
+      : [0, 0];
+
     // 1. Dynamic Inter-Layer Soft Cast Shadow Pass (reuses exact deformed mesh!)
     const sh = SHADOW_PROFILES[id];
     if (sh && cfg.shadows && cfg.shadow > 0.01) {
@@ -11921,13 +13054,13 @@ lines:
       const shOffX = drawOffX + (sh.dx + shadowShiftX) * soft;
       const shOffY = drawOffY + (sh.dy + shadowShiftY) * soft;
       const shAlpha = Math.min(0.82, sh.alpha * cfg.shadow);
-      const bx = sh.blur * soft;
-      const by = sh.blur * soft * ((m.def.box[2] - m.def.box[0]) / Math.max(0.05, m.def.box[3] - m.def.box[1])) * ASPECT * 0.55;
+      const bx = sh.blur * soft + layerDof.shadowBlurAdd;
+      const by = (sh.blur * soft + layerDof.shadowBlurAdd) * ((m.def.box[2] - m.def.box[0]) / Math.max(0.05, m.def.box[3] - m.def.box[1])) * ASPECT * 0.55;
       gl.uniform2f(locOff, shOffX, shOffY);
       gl.uniform1f(locScale, finalScale);
       gl.uniform1f(locGlow, 0.0);
       gl.uniform1f(locShA, shAlpha);
-      gl.uniform2f(locShB, bx, Math.min(0.055, by));
+      gl.uniform2f(locShB, bx, Math.min(0.068, by));
       gl.uniform1f(locGlitch, 0.0);
       gl.uniform1f(locTime, timeSec);
       gl.uniform1f(locBgPulse, 0.0);
@@ -11938,6 +13071,10 @@ lines:
       gl.uniform1f(locEyeGlow, 0.0);
       gl.uniform1f(locWindowSky, 0.0);
       gl.uniform1f(locLyricNeon, 0.0);
+      gl.uniform2f(locDofRad, 0.0, 0.0);
+      gl.uniform1f(locDofBokeh, 0.0);
+      gl.uniform1f(locRimLightStr, 0.0);
+      gl.uniform1f(locGoboAmt, 0.0);
       gl.drawElements(gl.TRIANGLES, m.indices.length, gl.UNSIGNED_SHORT, 0);
     }
 
@@ -11952,7 +13089,9 @@ lines:
       }
     }
 
-    // 2. Crisp Artwork Pass (with silhouette rim highlight on hover; seamless alpha, catchlight & BG-lyric eye glow)
+    // 2. Crisp Artwork Pass (with silhouette rim highlight on hover; seamless alpha, catchlight, BG-lyric eye glow, 4-tier optical DOF, 3-source 2.5D Rim Lighting & Window Cloud-Shadow Gobo)
+    const layerRim = computeLayerRimUniforms(id, lastSceneRim, m.def.box, finalScale, ASPECT);
+    const layerGobo = computeLayerGoboUniforms(id, lastDepthAtmos);
     gl.uniform2f(locOff, drawOffX, drawOffY);
     gl.uniform1f(locScale, finalScale);
     gl.uniform1f(locGlow, glowBoost);
@@ -11972,6 +13111,21 @@ lines:
     gl.uniform1f(locEyeGlow, eyeGlowAmt);
     gl.uniform1f(locWindowSky, windowSkyAmt);
     gl.uniform1f(locLyricNeon, 0.0);
+    gl.uniform2f(locDofRad, dofRadU, dofRadV);
+    gl.uniform1f(locDofBokeh, layerDof.bokehBoost);
+    gl.uniform1f(locRimLightStr, layerRim.enabled ? layerRim.str : 0.0);
+    if (layerRim.enabled) {
+      gl.uniform3f(locRimWinCol, layerRim.winRgb[0], layerRim.winRgb[1], layerRim.winRgb[2]);
+      gl.uniform3f(locRimLapCol, layerRim.lapRgb[0], layerRim.lapRgb[1], layerRim.lapRgb[2]);
+      gl.uniform3f(locRimHaloCol, layerRim.haloRgb[0], layerRim.haloRgb[1], layerRim.haloRgb[2]);
+      gl.uniform2f(locRimHaloDir, layerRim.haloDir[0], layerRim.haloDir[1]);
+      gl.uniform2f(locRimStep, layerRim.stepUv[0], layerRim.stepUv[1]);
+    }
+    gl.uniform1f(locGoboAmt, layerGobo.enabled ? layerGobo.amt : 0.0);
+    if (layerGobo.enabled) {
+      gl.uniform3f(locGoboTint, layerGobo.tint[0], layerGobo.tint[1], layerGobo.tint[2]);
+      gl.uniform4f(locGoboParams, layerGobo.params[0], layerGobo.params[1], layerGobo.params[2], layerGobo.params[3]);
+    }
     gl.drawElements(gl.TRIANGLES, m.indices.length, gl.UNSIGNED_SHORT, 0);
   }
 
@@ -12096,6 +13250,12 @@ lines:
   let effectiveWeatherIntensity = cfg.weatherIntensity;
   let effectiveCinemaLook = cfg.cinemaLook;
   let lastCineParams = computeCinematicPipelineParams(cfg.fxCinematic, { filtersMaster: cfg.filtersMaster, cinemaScope: cfg.cinemaScope });
+  const opticalDofState = createOpticalDofState();
+  let lastOpticalDof = stepOpticalDofState(opticalDofState, 0.016, { filtersMaster: cfg.filtersMaster, fxDof: cfg.fxDof, mode: cfg.dofFocusMode, isSoftwareGl: IS_SOFTWARE_GL });
+  let lastSceneRim = computeSceneRimLights({ filtersMaster: cfg.filtersMaster, fxRimLight: cfg.fxRimLight, glow: cfg.glow });
+  const depthAtmosState = createDepthAtmosState(2026);
+  let lastDepthAtmos = stepDepthAtmosState(depthAtmosState, 0.016, { filtersMaster: cfg.filtersMaster, fxDepthAtmos: cfg.fxDepthAtmos, particles: cfg.particles, isSoftwareGl: IS_SOFTWARE_GL });
+  const pointerDofHover = { prop: null, char: null, win: false };
   let lastDropFx = computeDropShowVisuals(directorState, audioState, 0, 0, false, 1.0);
   const windowWeatherState = createWindowWeatherState();
   let lastWeatherFx = { weatherDim: 0, lightningFlash: 0, weatherLabel: 'Quang đãng' };
@@ -13048,6 +14208,9 @@ lines:
       const overProp = (overStage && !activeHandle) ? hitTestForegroundProp(u, v) : null;
       const overChar = (overStage && !activeHandle && !overProp) ? hitTestCharacter(u, v) : null;
       const overWin  = (overStage && !activeHandle && !overProp && !overChar) ? resolveWindowPropTap(u, v) : null;
+      pointerDofHover.prop = overProp;
+      pointerDofHover.char = overChar;
+      pointerDofHover.win = Boolean(overWin);
       if (!cfg.showBones) {
         fxCanvas.style.cursor = (overChar || overProp || overWin) ? 'pointer' : 'default';
       }
@@ -13145,6 +14308,9 @@ lines:
 
   fxCanvas.addEventListener('pointerleave', () => {
     if (!holdState.active) hoverState.active = null;
+    pointerDofHover.prop = null;
+    pointerDofHover.char = null;
+    pointerDofHover.win = false;
   });
 
   window.addEventListener('pointerup', releaseCharacterHold);
@@ -13157,7 +14323,7 @@ lines:
   function resize() {
     const vp = document.getElementById('viewport');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const glScale = IS_SOFTWARE_GL ? 0.62 : dpr;
+    const glScale = IS_SOFTWARE_GL ? 0.48 : dpr;
     const w = Math.max(320, Math.round(vp.clientWidth * dpr));
     const h = Math.max(180, Math.round(vp.clientHeight * dpr));
     const gw = Math.max(320, Math.round(vp.clientWidth * glScale));
@@ -13581,6 +14747,24 @@ lines:
       cinemaLook: effectiveCinemaLook || cfg.cinemaLook,
       reducedMotion: prefersReducedMotion
     });
+    const pointerFreshForDof = ((performance.now() / 1000) - lastPointerMoveSec) < 4.5;
+    lastOpticalDof = stepOpticalDofState(opticalDofState, dt, {
+      filtersMaster: cfg.filtersMaster,
+      fxDof: cfg.fxDof,
+      mode: cfg.dofFocusMode,
+      holdChar: holdState.lastChar,
+      holdProgress: holdState.progress,
+      cinemaShot: cineFx.shot,
+      cinemaDof: cineFx.dof,
+      rackFocus: lastCineParams.rackFocus || 0,
+      drumMuteMix: directorState.drumMuteMix || 0,
+      pointerFresh: pointerFreshForDof,
+      hoverProp: pointerDofHover.prop,
+      hoverChar: pointerDofHover.char,
+      hoverWindow: pointerDofHover.win,
+      reducedMotion: prefersReducedMotion,
+      isSoftwareGl: IS_SOFTWARE_GL
+    });
     if (vpNode) {
       vpNode.dataset.motionBlur = (cfg.filtersMaster ? Number(cfg.fxMotionBlur || 0) : 0).toFixed(2);
       vpNode.dataset.motionBlurMag = lastMotionBlur.mag.toFixed(3);
@@ -13588,6 +14772,13 @@ lines:
       vpNode.dataset.cinemaLook = lastCineParams.lookId || 'anime';
       vpNode.dataset.cinemaBokeh = lastCineParams.bokehAlpha.toFixed(3);
       vpNode.dataset.cinemaShaft = lastCineParams.shaftAlpha.toFixed(3);
+      vpNode.dataset.dofStrength = (lastOpticalDof.enabled ? Number(cfg.fxDof || 0) : 0).toFixed(2);
+      vpNode.dataset.dofMode = lastOpticalDof.mode;
+      vpNode.dataset.dofTier = lastOpticalDof.activeTier;
+      vpNode.dataset.dofFocalZ = lastOpticalDof.focalZ.toFixed(3);
+      vpNode.dataset.dofCocBg = lastOpticalDof.bg.coc.toFixed(3);
+      vpNode.dataset.dofCocChars = Math.max(lastOpticalDof.left.coc, lastOpticalDof.center.coc, lastOpticalDof.right.coc).toFixed(3);
+      vpNode.dataset.dofCocFg = lastOpticalDof.fgProp.coc.toFixed(3);
       vpNode.dataset.trackIntroActive = lastTrackIntro.active ? 'true' : 'false';
       vpNode.dataset.verseEnv = lastVerseEnv && lastVerseEnv.env ? lastVerseEnv.env.id : 'starlight_clear';
       vpNode.dataset.verseNumber = String(lastVerseEnv ? lastVerseEnv.verseNumber : 1);
@@ -13701,9 +14892,54 @@ lines:
         reducedMotion: prefersReducedMotion
       });
       smoothAtmos.weatherDim += (lastWeatherFx.weatherDim - smoothAtmos.weatherDim) * (1 - Math.exp(-dt * 4.5));
+      lastSceneRim = computeSceneRimLights({
+        filtersMaster: cfg.filtersMaster,
+        fxRimLight: cfg.fxRimLight,
+        glow: cfg.glow,
+        nightFactor: smoothAtmos.nightFactor,
+        rayTint: smoothAtmos.rayTint,
+        skyTint: smoothAtmos.skyTint,
+        lightningFlash: lastWeatherFx.lightningFlash || 0,
+        bass,
+        mid,
+        vocal,
+        high,
+        kick: fxKick,
+        drop,
+        bgLyricDim,
+        timeSec: t
+      });
+      lastDepthAtmos = stepDepthAtmosState(depthAtmosState, dt, {
+        filtersMaster: cfg.filtersMaster,
+        fxDepthAtmos: cfg.fxDepthAtmos,
+        particles: cfg.particles,
+        weatherMode: effectiveWeatherMode,
+        weatherIntensity: effectiveWeatherIntensity,
+        nightFactor: smoothAtmos.nightFactor,
+        rayTint: smoothAtmos.rayTint,
+        skyTint: smoothAtmos.skyTint,
+        breezeX: roomBreeze.waveAt(0.55),
+        bass,
+        vocal,
+        high,
+        bgLyricDim,
+        reducedMotion: prefersReducedMotion,
+        isSoftwareGl: IS_SOFTWARE_GL
+      });
+      if (lastDepthAtmos.enabled) {
+        renderDepthAtmosTextures(depthAtmosState, lastDepthAtmos, t);
+      }
       if (vpNode) {
         vpNode.dataset.timePhase = effectiveAtmosTarget.phase;
         vpNode.dataset.weatherMode = effectiveWeatherMode;
+        vpNode.dataset.rimStrength = (lastSceneRim.enabled ? Number(cfg.fxRimLight || 0) : 0).toFixed(2);
+        vpNode.dataset.rimWin = lastSceneRim.winAmt.toFixed(3);
+        vpNode.dataset.rimLap = lastSceneRim.lapAmt.toFixed(3);
+        vpNode.dataset.rimHalo = lastSceneRim.haloAmt.toFixed(3);
+        vpNode.dataset.depthAtmos = (lastDepthAtmos.enabled ? Number(cfg.fxDepthAtmos || 0) : 0).toFixed(2);
+        vpNode.dataset.goboAmt = lastDepthAtmos.gobo.amt.toFixed(3);
+        vpNode.dataset.goboCaustic = lastDepthAtmos.gobo.causticAmt.toFixed(3);
+        vpNode.dataset.atmosParticles = String(lastDepthAtmos.totalActive);
       }
 
       gl.uniform3f(locSkyTint, smoothAtmos.skyTint[0], smoothAtmos.skyTint[1], smoothAtmos.skyTint[2]);
@@ -13740,6 +14976,9 @@ lines:
         const du = (breezeWave + leafFlutter) * hang + gJitter;
         return [u + du, v + Math.cos(t * 1.05 + u * 6.0) * 0.0022 * hang + Math.abs(du) * 0.18];
       }, zOffX(0.34), zOffY(0.34), zScale(0.34) + Math.max(0, bgPulse * 0.018), (0.18 + high * 0.55 + bass * 0.22 + dropFx.roomBacklightBoost * 0.35) * cfg.glow * BF, 0, 0, bgGlitchAmt * 0.85, t, Math.max(0, bgPulse * 0.6));
+
+      // Depth-Interleaved Atmosphere Tier 0 (BACK: Volumetric Window God-Rays & Far Motes strictly BEHIND all 3 characters!)
+      drawDepthAtmosPlane(0, zOffX(0.48), zOffY(0.48), zScale(0.48), t);
 
       // Step 3-character social chemistry (companion glances, affection warmth & sympathetic ear perks)
       const activePetLvl = (holdState.active && eyeLifeState[holdState.active]) ? eyeLifeState[holdState.active].petLevel : 0;
@@ -13976,6 +15215,9 @@ lines:
         drawSubLyricDepthLayer(zOffX(0.86), zOffY(0.86), zScale(0.86), bgGlitchAmt * 0.16, t);
       }
 
+      // Depth-Interleaved Atmosphere Tier 1 (MID: Floating Dust/Fireflies/Petals IN FRONT OF Shiro & Rei, OCCLUDED BEHIND Cinnamley!)
+      drawDepthAtmosPlane(1, zOffX(0.85), zOffY(0.85), zScale(0.85), t);
+
       // ---- CENTER ANGEL (9 SEPARATED LAYERS locked to unified plane 1.00 so head stays tucked in collar) ----
       const cBodyRise = -cBreath * 0.0095 - hC * 0.005;
       const zC = 1.00;
@@ -14113,7 +15355,8 @@ lines:
         return [ru, rv + bounce];
       }, zOffX(1.12), zOffY(1.12), zScale(1.12), (0.14 + high * 0.44 + mid * 0.18 + (propFx.laptopSweep >= 0 ? 0.35 : 0)) * cfg.glow * BF);
 
-
+      // Depth-Interleaved Atmosphere Tier 2 (FRONT: Close-Camera Shallow-DOF Bokeh Motes & Petals in front of Foreground Props)
+      drawDepthAtmosPlane(2, zOffX(1.14), zOffY(1.14), zScale(1.14), t);
     }
 
     // PASS 2: Full-Screen Audio-Reactive GLSL Post-Processing Filters (6 Pro Layers + Drop Show + Focus Vignette)
@@ -14189,6 +15432,7 @@ lines:
       gl.uniform2f(pLocCineWeave, wAmp * Math.sin(t * 1.9 + 0.7), wAmp * Math.cos(t * 2.5 + 1.4));
       gl.uniform1f(pLocCineEdge, lastCineParams.edgeFringe || 0);
       gl.uniform1f(pLocRackFocus, IS_SOFTWARE_GL ? 0.0 : (lastCineParams.rackFocus || 0));
+      gl.uniform1f(pLocPerLayerDof, (lastOpticalDof && lastOpticalDof.enabled) ? 1.0 : 0.0);
       if (locUv >= 0 && locUv !== pLocQuad) gl.disableVertexAttribArray(locUv);
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
       gl.enableVertexAttribArray(pLocQuad);
@@ -14200,7 +15444,7 @@ lines:
 
     if (++meterFrame % 3 === 0) updateMetersUI();
     if (IS_SOFTWARE_GL) {
-      setTimeout(() => requestAnimationFrame(tick), 240);
+      setTimeout(() => requestAnimationFrame(tick), 380);
     }
   }
 
@@ -14730,6 +15974,7 @@ lines:
       cinemaScope: true,
       cinemaShotMode: 'auto',
       cinemaLook: 'anime',
+      dofFocusMode: 'auto',
       verseEnv: true,
       triggerSens: 1.0,
       trigSub: true,
@@ -14740,6 +15985,7 @@ lines:
     setTimeMode('auto', { silent: true });
     setWeatherMode('clear', { silent: true });
     setCinemaLook('anime', { silent: true });
+    setDofFocusMode('auto', { silent: true });
     setVerseEnv(true, { silent: true });
     resetVerseEnvironmentState(verseEnvState, 0, false);
     syncVerseEnvUI();
@@ -14933,7 +16179,7 @@ lines:
     syncBuiltinTrackButtons();
     updateMetersUI();
     saveUserSettingsNow();
-    const seedMap = { naive: 0, pupstar: 1, spellcaster: 2 };
+    const seedMap = { naive: 0, pupstar: 1, spellcaster: 2, livelearn: 3 };
     const trackSeed = (bt.id in seedMap) ? seedMap[bt.id] : 0;
     analyzeTrackStructureOffline(bt.src, bt.src, trackSeed);
     if (!opts.silent) {
@@ -14983,13 +16229,17 @@ lines:
     audioEl.src = customObjectUrl;
     hasCustomAudio = true;
     syncBuiltinTrackButtons();
-    const cleanTitle = file.name.replace(/\.[^.]+$/, '');
+    const cleanTitle = cleanUploadedAudioFilename(file.name) || file.name.replace(/\.[^.]+$/, '');
+    const matchedBuiltin = matchBuiltinTrackByTitle(file.name);
+    const displayTitle = matchedBuiltin ? matchedBuiltin.fullTitle : cleanTitle;
     const fileKey = `file:${file.name}:${file.size}:${file.lastModified}`;
-    trackTitle.textContent = cleanTitle;
+    trackTitle.textContent = displayTitle;
     activeTrackCover = { key: fileKey, url: '', source: 'fallback' };
-    syncNowPlayingTrack(cleanTitle);
-    const meta = parseTrackMetadata(cleanTitle);
-    resetVerseEnvironmentState(verseEnvState, 0, Boolean(cfg.verseEnv));
+    syncNowPlayingTrack(displayTitle);
+    const meta = parseTrackMetadata(displayTitle);
+    const matchedSeedMap = { naive: 0, pupstar: 1, spellcaster: 2, livelearn: 3 };
+    const matchedSeed = matchedBuiltin && (matchedBuiltin.id in matchedSeedMap) ? matchedSeedMap[matchedBuiltin.id] : 0;
+    resetVerseEnvironmentState(verseEnvState, matchedSeed, Boolean(cfg.verseEnv));
     if (typeof syncVerseEnvUI === 'function') syncVerseEnvUI();
     triggerTrackChangeIntroNow({
       title: meta.title,
@@ -14998,13 +16248,17 @@ lines:
       coverUrl: ''
     });
     loadEmbeddedCoverForTrack(fileKey, file);
-    analyzeTrackStructureOffline(fileKey, file, 0);
-    applySavedOffsetForTrack(cleanTitle);
+    analyzeTrackStructureOffline(fileKey, file, matchedSeed);
+    applySavedOffsetForTrack(displayTitle);
     const lrcIn = document.getElementById('lrcQueryInput');
-    if (lrcIn) lrcIn.value = cleanTitle;
-    // Immediately clear sample test lyrics so built-in lyrics NEVER overlap the user's song!
-    const reqToken = clearLyricsForTrackChange(`Đang tìm lyric cho "${cleanTitle}"...`);
-    searchLrclib(cleanTitle, true, reqToken);
+    if (lrcIn) lrcIn.value = displayTitle;
+    if (matchedBuiltin) {
+      loadLrcText(matchedBuiltin.lyrics, `Tự đồng bộ lyric từng chữ: ${matchedBuiltin.fullTitle}`, 'sample');
+    } else {
+      // Immediately clear sample test lyrics so built-in lyrics NEVER overlap the user's song!
+      const reqToken = clearLyricsForTrackChange(`Đang tìm lyric cho "${cleanTitle}"...`);
+      searchLrclib(cleanTitle, true, reqToken);
+    }
     ensureAudioContext();
     try { await audioEl.play(); setPlayUI(true); showToast('Đã nạp nhạc: ' + trackTitle.textContent); }
     catch (_) { setPlayUI(false); }
@@ -15177,6 +16431,9 @@ lines:
       triggerNextVerseEnv();
     } else if (k === 'a' || k === 'A') {
       setAmbientEnabled(!cfg.ambientEnabled);
+    } else if (k === 'f' || k === 'F') {
+      const nextF = cycleEnumOption(DOF_FOCUS_MODES, cfg.dofFocusMode);
+      setDofFocusMode(nextF);
     }
   });
 
@@ -15207,6 +16464,9 @@ lines:
     ['slFxGrain',    'valFxGrain',    'fxGrain',    v => v.toFixed(2)],
     ['slFxMotionBlur', 'valFxMotionBlur', 'fxMotionBlur', v => v.toFixed(2)],
     ['slFxCinematic',  'valFxCinematic',  'fxCinematic',  v => v.toFixed(2)],
+    ['slFxDof',        'valFxDof',        'fxDof',        v => v.toFixed(2)],
+    ['slFxRimLight',   'valFxRimLight',   'fxRimLight',   v => v.toFixed(2)],
+    ['slFxDepthAtmos', 'valFxDepthAtmos', 'fxDepthAtmos', v => v.toFixed(2)],
     ['slFxSketch',   'valFxSketch',   'fxSketch',   v => Math.round(v * 100) + '%'],
     // Dedicated Wallpaper Engine Character Hub sliders (bidirectionally synced)
     ['hubSlWeather',    'hubValWeather',    'weatherIntensity', v => Math.round(v * 100) + '%'],
@@ -15216,6 +16476,9 @@ lines:
     ['hubSlGrade',      'hubValGrade',      'fxGrade',   v => v.toFixed(2)],
     ['hubSlMotionBlur', 'hubValMotionBlur', 'fxMotionBlur', v => v.toFixed(2)],
     ['hubSlCinematic',  'hubValCinematic',  'fxCinematic',  v => v.toFixed(2)],
+    ['hubSlDof',        'hubValDof',        'fxDof',        v => v.toFixed(2)],
+    ['hubSlRimLight',   'hubValRimLight',   'fxRimLight',   v => v.toFixed(2)],
+    ['hubSlDepthAtmos', 'hubValDepthAtmos', 'fxDepthAtmos', v => v.toFixed(2)],
     ['hubSlDropShow',   'hubValDropShow',   'dropShowIntensity', v => Math.round(v * 100) + '%'],
     ['hubSlSketch',     'hubValSketch',     'fxSketch',  v => Math.round(v * 100) + '%'],
     ['hubSlParallax',   'hubValParallax',   'parallax',  v => v.toFixed(2)],
@@ -15519,6 +16782,7 @@ lines:
   const timeModeBtns = Array.from(document.querySelectorAll('#hubTimeModeRow button, #studioTimeModeRow button'));
   const weatherModeBtns = Array.from(document.querySelectorAll('#hubWeatherModeRow button, #studioWeatherModeRow button'));
   const cinemaLookBtns = Array.from(document.querySelectorAll('#hubCinemaLookRow button, #studioCinemaLookRow button'));
+  const dofFocusBtns = Array.from(document.querySelectorAll('#hubDofFocusRow button, #studioDofFocusRow button'));
 
   function syncAmbientClockVisibility() {
     if (!ambientClockEl) return;
@@ -15606,6 +16870,7 @@ lines:
     timeModeBtns.forEach(b => b.classList.toggle('active', b.dataset.timemode === cfg.timeMode));
     weatherModeBtns.forEach(b => b.classList.toggle('active', b.dataset.weathermode === cfg.weatherMode));
     cinemaLookBtns.forEach(b => b.classList.toggle('active', b.dataset.cinemalook === cfg.cinemaLook));
+    dofFocusBtns.forEach(b => b.classList.toggle('active', b.dataset.doffocus === cfg.dofFocusMode));
   }
 
   function setTimeMode(mode, opts = {}) {
@@ -15673,6 +16938,19 @@ lines:
     scheduleSettingsSave();
   }
 
+  function setDofFocusMode(mode, opts = {}) {
+    if (!DOF_FOCUS_MODES.includes(mode)) return;
+    cfg.dofFocusMode = mode;
+    const vpEl = document.getElementById('viewport');
+    if (vpEl) vpEl.dataset.dofMode = mode;
+    syncAtmosphereButtons();
+    scheduleSettingsSave();
+    if (!opts.silent) {
+      const lbls = { auto: 'Tự động theo góc máy', bg: 'Nền phòng & cửa sổ', chars: 'Cả 3 nhân vật', hero: 'Cận Cinnamley (f/1.4)', fg: 'Tiền cảnh (Chăn & Laptop)' };
+      showToast('Tiêu cự 4 tầng: ' + (lbls[mode] || mode));
+    }
+  }
+
   if (ambientClockEl) {
     ambientClockEl.addEventListener('click', () => {
       setActiveHub(activeHubId === 'gemini' ? null : 'gemini');
@@ -15682,6 +16960,7 @@ lines:
   timeModeBtns.forEach(btn => btn.addEventListener('click', () => setTimeMode(btn.dataset.timemode)));
   weatherModeBtns.forEach(btn => btn.addEventListener('click', () => setWeatherMode(btn.dataset.weathermode)));
   cinemaLookBtns.forEach(btn => btn.addEventListener('click', () => setCinemaLook(btn.dataset.cinemalook)));
+  dofFocusBtns.forEach(btn => btn.addEventListener('click', () => setDofFocusMode(btn.dataset.doffocus)));
 
   // Night Theme Toggle (Dock button + Drawer switch + Gemini Hub)
   function setNightTheme(val, fromUser = false) {
@@ -15815,6 +17094,7 @@ lines:
         setTimeMode(cfg.timeMode, { silent: true });
         setWeatherMode(cfg.weatherMode, { silent: true });
         setCinemaLook(cfg.cinemaLook || 'anime', { silent: true });
+        setDofFocusMode(cfg.dofFocusMode || 'auto', { silent: true });
         setVerseEnv(cfg.verseEnv !== false, { silent: true });
         setShowCornerClock(cfg.showCornerClock);
         setFiltersMaster(cfg.filtersMaster);
@@ -16018,6 +17298,7 @@ lines:
   setTimeMode(cfg.timeMode, { silent: true });
   setWeatherMode(cfg.weatherMode, { silent: true });
   setCinemaLook(cfg.cinemaLook || 'anime', { silent: true });
+  setDofFocusMode(cfg.dofFocusMode || 'auto', { silent: true });
   setVerseEnv(cfg.verseEnv !== false, { silent: true });
   setShowCornerClock(cfg.showCornerClock);
   setFiltersMaster(cfg.filtersMaster);
