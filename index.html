@@ -1847,7 +1847,7 @@
   <div class="focus-scrim" id="focusScrim" aria-hidden="true"></div>
 
   <nav class="solo-return-pill" id="soloReturnPill" aria-label="Chuyển cảnh nhân vật">
-    <img class="solo-return-avatar" id="soloReturnAvatar" src="assets/cin/cin_avatar.webp" alt="" aria-hidden="true" />
+    <img class="solo-return-avatar" id="soloReturnAvatar" src="assets/shiro/shiro_avatar.webp" alt="" aria-hidden="true" />
     <div class="solo-return-info" aria-hidden="true">
       <span class="solo-return-title" id="soloReturnTitle">Phòng chính</span>
     </div>
@@ -1855,11 +1855,10 @@
     <span class="solo-bar-divider" aria-hidden="true"></span>
     <div class="solo-char-switcher" role="group" aria-label="Chọn nhân vật riêng">
       <button type="button" class="solo-char-chip" data-solo-switch="left" title="Shiro · Mưa Đêm & Đèn Sao (← / →)"><img src="assets/shiro/shiro_avatar.webp" alt="Shiro" />Shiro</button>
-      <button type="button" class="solo-char-chip" data-solo-switch="center" title="Cin · Thiên Sứ Cyber (← / →)"><img src="assets/cin/cin_avatar.webp" alt="Cin" />Cin</button>
       <button type="button" class="solo-char-chip" data-solo-switch="right" title="Rei · Ánh Trăng & Chuông Gió (← / →)"><img src="assets/rei/rei_avatar.webp" alt="Rei" />Rei</button>
     </div>
     <span class="solo-bar-divider solo-only" aria-hidden="true"></span>
-    <button type="button" class="solo-mode-btn" id="soloSideXBtn" title="Chuyển chế độ không khí riêng">Side X</button>
+    <button type="button" class="solo-mode-btn" id="soloSideXBtn" title="Chuyển chế độ không khí riêng">Đèn Sao</button>
   </nav>
 
   <button type="button" id="ambientClock" class="ambient-clock" title="Nhấn để chỉnh thời gian và thời tiết cửa sổ" aria-label="Đồng hồ và khí quyển phòng">
@@ -6925,27 +6924,16 @@ lines:
 
   // =========================================================================
   // 1B. DEDICATED SOLO CHARACTER SCENES (Double-click character to enter)
-  //     Extensible registry: Cin active now; Shiro & Rei ready for future assets
+  //     Extensible registry: Shiro & Rei active; Cin solo slot left empty for new assets
   // =========================================================================
   const SOLO_CHARACTER_SCENES = {
     center: {
       id: 'cin',
       name: 'Cin',
-      subtitle: 'Nhân vật riêng',
-      avatar: 'assets/cin/cin_avatar.webp',
-      enabled: true,
-      layers: [
-        { id: 'solo_cin_bg',         label: 'Cin Solo — Nền phòng Neon',   tag: 'BG',     gx: 20, gy: 14, box: [0.00000, 0.00000, 1.00000, 1.00000], src: 'assets/cin/layer_cin_bg.webp' },
-        { id: 'solo_cin_signature',  label: 'Cin Solo — Chữ ký Neon',      tag: 'NEON',   gx: 14, gy: 12, box: [0.785, 0.16444, 0.965, 0.38], src: 'assets/cin/layer_cin_signature.webp' },
-        { id: 'solo_cin_wings_hair', label: 'Cin Solo — Cánh & Tóc sau',   tag: 'HAIR',   gx: 44, gy: 32, box: [0.0, 0.03778, 1.0, 1.0], src: 'assets/cin/layer_cin_wings_hair.webp' },
-        { id: 'solo_cin_halo',       label: 'Cin Solo — Vòng hào quang',   tag: 'HALO',   gx: 26, gy: 14, box: [0.1375, 0.0, 0.83562, 0.43889], src: 'assets/cin/layer_cin_halo.webp' },
-        { id: 'solo_cin_body',       label: 'Cin Solo — Thân áo & Cổ lông', tag: 'BODY',  gx: 32, gy: 22, box: [0.15313, 0.47889, 0.90875, 1.0], src: 'assets/cin/layer_cin_body.webp' },
-        { id: 'solo_cin_head',       label: 'Cin Solo — Đầu, Tai & Tai nghe', tag: 'HEAD', gx: 48, gy: 42, box: [0.2025, 0.0, 0.8275, 0.89667], src: 'assets/cin/layer_cin_head.webp' },
-        { id: 'solo_cin_x_glitch',   label: 'Cin Solo — Mắt Glitch Side X', tag: 'GLITCH', gx: 18, gy: 14, box: [0.505, 0.36, 0.635, 0.46778], src: 'assets/cin/layer_cin_x_glitch.webp' },
-        { id: 'solo_cin_blink',      label: 'Cin Solo — Mí mắt nhắm',      tag: 'BLINK',  gx: 24, gy: 16, box: [0.375, 0.35, 0.625, 0.54444], src: 'assets/cin/layer_cin_blink.webp' },
-        { id: 'solo_cin_bangs',      label: 'Cin Solo — Tóc mái & Kẹp X',  tag: 'HAIR',   gx: 26, gy: 20, box: [0.26125, 0.13889, 0.7025, 0.65778], src: 'assets/cin/layer_cin_bangs.webp' },
-        { id: 'solo_cin_plush',      label: 'Cin Solo — Gấu Cinnamoroll',  tag: 'PLUSH',  gx: 24, gy: 16, box: [0.18188, 0.69, 0.64375, 1.0], src: 'assets/cin/layer_cin_plush.webp' }
-      ]
+      subtitle: 'Đang làm mới asset',
+      avatar: '',
+      enabled: false,
+      layers: []
     },
     left: {
       id: 'shiro',
@@ -7390,35 +7378,7 @@ lines:
     });
   }
 
-  // Dedicated Cin Solo interactive springs, Side X overdrive state & 2D cyber-pixel VFX pool
-  const soloCinFx = {
-    sideX: false,
-    sideXMix: 0,
-    plushBounce: 0,
-    plushVel: 0,
-    haloPulse: 0,
-    hpPulse: 0,
-    xGlitchPulse: 0,
-    sigPulse: 0,
-    gazeX: 0,
-    gazeY: 0,
-    saccadeX: 0,
-    saccadeY: 0,
-    saccadeTimer: 1.4,
-    liveEyes: [[0.435, 0.485], [0.556, 0.415]],
-    motes: Array.from({ length: 38 }, (_, i) => ({
-      u: (i * 0.6180339) % 1.0,
-      v: (i * 0.3819660) % 1.0,
-      size: 2.0 + (i % 5) * 1.15,
-      speed: 0.016 + (i % 7) * 0.0045,
-      drift: (i % 2 === 0 ? 1 : -1) * (0.004 + (i % 4) * 0.002),
-      phase: i * 1.13,
-      kind: i % 3 === 0 ? 'star' : 'pixel',
-      col: i % 4 === 0 ? '125, 211, 252' : (i % 4 === 1 ? '216, 180, 254' : (i % 4 === 2 ? '192, 132, 252' : '245, 208, 254'))
-    })),
-    rings: [],
-    bursts: []
-  };
+  // Cin Solo FX slot intentionally left empty — ready for new custom assets
 
   // Dedicated Rei Solo interactive springs, Moonlight mode & sakura/butterfly VFX pool
   const soloReiFx = {
@@ -7663,10 +7623,6 @@ lines:
       soloSideXBtn.textContent = 'Đèn Sao';
       soloSideXBtn.title = 'Bật/tắt chế độ Ánh Đèn Sao ấm áp';
       soloSideXBtn.classList.toggle('active', soloShiroFx.starlightBoost);
-    } else {
-      soloSideXBtn.textContent = 'Side X';
-      soloSideXBtn.title = 'Bật/tắt chế độ Side X Overdrive';
-      soloSideXBtn.classList.toggle('active', soloCinFx.sideX);
     }
   }
 
@@ -7696,86 +7652,11 @@ lines:
         if (typeof showToast === 'function') {
           showToast(soloShiroFx.starlightBoost ? 'Shiro · Đã bật chế độ Đèn Sao ấm áp' : 'Shiro · Chế độ Phòng Mưa dịu mắt');
         }
-        return;
-      }
-      soloCinFx.sideX = !soloCinFx.sideX;
-      soloSideXBtn.classList.toggle('active', soloCinFx.sideX);
-      soloCinFx.xGlitchPulse = 1.0;
-      soloState.transitionFlash = Math.max(soloState.transitionFlash, 0.55);
-      spawnSoloCinRing(0.556, 0.415, soloCinFx.sideX ? '192, 132, 252' : '125, 211, 252', 0.24);
-      spawnSoloCinBurst(0.556, 0.415, soloCinFx.sideX ? 'pixel' : 'star', 14);
-      if (typeof showToast === 'function') {
-        showToast(soloCinFx.sideX ? 'Cin · Đã bật Side X Overdrive' : 'Cin · Chế độ Neon Dream dịu mắt');
       }
     });
   }
 
-  function spawnSoloCinRing(u, v, col, maxR = 0.18) {
-    if (soloCinFx.rings.length > 10) soloCinFx.rings.shift();
-    soloCinFx.rings.push({ u, v, r: 0.012, maxR, alpha: 0.92, col });
-  }
-
-  function spawnSoloCinBurst(u, v, kind = 'star', count = 10) {
-    for (let i = 0; i < count; i++) {
-      if (soloCinFx.bursts.length > 64) soloCinFx.bursts.shift();
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-      const spd = 0.045 + Math.random() * 0.095;
-      soloCinFx.bursts.push({
-        u, v,
-        vx: Math.cos(ang) * spd * 0.65,
-        vy: Math.sin(ang) * spd - 0.035,
-        life: 1.0,
-        decay: 0.85 + Math.random() * 0.55,
-        size: 3.0 + Math.random() * 3.8,
-        kind,
-        col: kind === 'heart' ? '186, 230, 253' : (kind === 'pixel' ? '192, 132, 252' : '233, 213, 255')
-      });
-    }
-  }
-
-  function hitTestSoloCinHotspot(u, v) {
-    if (u >= 0.785 && u <= 0.965 && v >= 0.165 && v <= 0.380) return 'signature';
-    if (u >= 0.250 && u <= 0.810 && v >= 0.000 && v <= 0.185) return 'halo';
-    if (u >= 0.505 && u <= 0.628 && v >= 0.360 && v <= 0.468) return 'x_eye';
-    if (u >= 0.615 && u <= 0.752 && v >= 0.255 && v <= 0.562) return 'headphones';
-    if (u >= 0.185 && u <= 0.610 && v >= 0.725 && v <= 0.995) return 'plush';
-    return null;
-  }
-
-  function triggerSoloCinHotspot(part) {
-    if (part === 'plush') {
-      soloCinFx.plushVel += 1.45;
-      spawnSoloCinRing(0.415, 0.875, '186, 230, 253', 0.16);
-      spawnSoloCinBurst(0.415, 0.840, 'heart', 10);
-      return true;
-    }
-    if (part === 'halo') {
-      soloCinFx.haloPulse = 1.0;
-      spawnSoloCinRing(0.525, 0.085, '233, 213, 255', 0.26);
-      spawnSoloCinBurst(0.525, 0.090, 'star', 12);
-      return true;
-    }
-    if (part === 'headphones') {
-      soloCinFx.hpPulse = 1.0;
-      spawnSoloCinRing(0.698, 0.475, '168, 85, 247', 0.19);
-      spawnSoloCinRing(0.698, 0.475, '125, 211, 252', 0.13);
-      spawnSoloCinBurst(0.698, 0.475, 'pixel', 8);
-      return true;
-    }
-    if (part === 'x_eye') {
-      soloCinFx.xGlitchPulse = 1.0;
-      spawnSoloCinRing(0.556, 0.415, '192, 132, 252', 0.15);
-      spawnSoloCinBurst(0.556, 0.415, 'pixel', 12);
-      return true;
-    }
-    if (part === 'signature') {
-      soloCinFx.sigPulse = 1.0;
-      spawnSoloCinRing(0.875, 0.275, '216, 180, 254', 0.14);
-      spawnSoloCinBurst(0.875, 0.275, 'star', 10);
-      return true;
-    }
-    return false;
-  }
+  // Cin Solo interactive hotspots & bursts intentionally left empty — ready for new custom assets
 
   // Dedicated WebGL Depth-Plane Mesh for Zero-Shadow Editorial Lyrics (occluded by Cin/Shiro/Rei!)
   const lyricTex = gl.createTexture();
@@ -14356,170 +14237,7 @@ lines:
     reducedMotionMq.addEventListener('change', (e) => { prefersReducedMotion = Boolean(e.matches); });
   }
 
-  function renderSoloCinOverlayFX(W, H, t, dt, bass, vocal, high, drop) {
-    const sx = soloCinFx.sideXMix;
-    const glitchPower = Math.min(1.8, sx * 0.95 + soloCinFx.xGlitchPulse * 1.15 + drop * 0.55 + high * 0.35);
-    const holdBoost = holdState.vals.center || 0;
-
-    fxCtx.save();
-    fxCtx.globalCompositeOperation = 'screen';
-
-    // 1. Floating cyber-pixel motes & 4-point anime stars
-    const speedMult = 1.0 + sx * 1.15 + drop * 0.65 + holdBoost * 0.45;
-    for (let i = 0; i < soloCinFx.motes.length; i++) {
-      const m = soloCinFx.motes[i];
-      m.v -= m.speed * speedMult * dt;
-      m.u += (m.drift + Math.sin(t * 1.2 + m.phase) * 0.004) * dt;
-      if (m.v < -0.04) { m.v = 1.04; m.u = (m.u + 0.37) % 1.0; }
-      if (m.u < -0.02) m.u = 1.02;
-      if (m.u > 1.02) m.u = -0.02;
-      const tw = 0.45 + 0.55 * Math.sin(t * (2.2 + sx * 2.0) + m.phase);
-      const alpha = (0.18 + 0.38 * tw + sx * 0.18 + holdBoost * 0.16) * cfg.glow;
-      const x = m.u * W;
-      const y = m.v * H;
-      const s = m.size * (W / 1280) * (1.0 + sx * 0.22);
-      fxCtx.fillStyle = `rgba(${m.col}, ${Math.min(0.92, alpha).toFixed(3)})`;
-      if (m.kind === 'star') {
-        fxCtx.beginPath();
-        fxCtx.moveTo(x, y - s * 2.0);
-        fxCtx.quadraticCurveTo(x, y, x + s * 2.0, y);
-        fxCtx.quadraticCurveTo(x, y, x, y + s * 2.0);
-        fxCtx.quadraticCurveTo(x, y, x - s * 2.0, y);
-        fxCtx.quadraticCurveTo(x, y, x, y - s * 2.0);
-        fxCtx.fill();
-      } else {
-        fxCtx.fillRect(x - s * 0.6, y - s * 0.6, s * 1.2, s * 1.2);
-      }
-    }
-
-    // 2. Soft Neon Eye-Aura Bloom + Slot-0/Drop Piercing Glowing Eyes (cyan left eye + violet X-glitch right eye, synced to real blink!)
-    const eyeVis = Math.max(0, (soloCinFx.lastIrisAlpha !== undefined ? soloCinFx.lastIrisAlpha : 1.0));
-    const cinEg = liveEyeGlowState.center;
-    const cinDramaticGlow = cinEg ? cinEg.auraAlpha : 0;
-    const cinAuraScale = cinEg ? cinEg.auraScale : 1.0;
-    if (eyeVis > 0.05 && cfg.glow > 0.05 && cinDramaticGlow > 0.02) {
-      const bm = meshes.solo_cin_head;
-      const ox = bm ? bm.lastOffX : 0, oy = bm ? bm.lastOffY : 0, sc = bm ? bm.lastScale : 1;
-      const drawEyeAura = (eu, ev, rgb, rad, str) => {
-        const [ex, ey] = uvToScreen(eu, ev, ox, oy, sc, W, H);
-        const R = Math.max(12, W * rad * sc * cinAuraScale);
-        if (!Number.isFinite(ex) || !Number.isFinite(ey) || !Number.isFinite(R) || R <= 2) return;
-        const g = fxCtx.createRadialGradient(ex, ey, 2, ex, ey, R);
-        g.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.84, str * 0.48).toFixed(3)})`);
-        g.addColorStop(0.32, `rgba(${rgb}, ${Math.min(0.76, str * 0.58).toFixed(3)})`);
-        g.addColorStop(1, `rgba(${rgb}, 0)`);
-        fxCtx.fillStyle = g;
-        fxCtx.beginPath();
-        fxCtx.arc(ex, ey, R, 0, Math.PI * 2);
-        fxCtx.fill();
-      };
-      const baseGlow = (cinDramaticGlow * 0.68) * eyeVis * cfg.glow;
-      const cinEyes = soloCinFx.liveEyes || [[0.435, 0.485], [0.556, 0.415]];
-      if (Number.isFinite(cinEyes[0]?.[0]) && Number.isFinite(cinEyes[0]?.[1])) {
-        drawEyeAura(cinEyes[0][0], cinEyes[0][1], '125, 211, 252', 0.036, baseGlow);
-      }
-      if (Number.isFinite(cinEyes[1]?.[0]) && Number.isFinite(cinEyes[1]?.[1])) {
-        drawEyeAura(cinEyes[1][0], cinEyes[1][1], '192, 132, 252', 0.042 + sx * 0.008, baseGlow * (1.1 + sx * 0.25));
-      }
-    }
-
-    // 2B. Orbiting Halo Starlight Glint & Rising Angel-Dust Motes locked to solo_cin_halo (matching Main Room's celestial halo polish!)
-    if (layerVisible.solo_cin_halo && cfg.glow > 0.05) {
-      const hm = meshes.solo_cin_halo;
-      const hox = hm ? hm.lastOffX : 0, hoy = hm ? hm.lastOffY : 0, hsc = hm ? hm.lastScale : 1;
-      const [halX, halY] = uvToScreen(0.515, 0.095 + (soloCinFx.lastHaloY || 0), hox, hoy, hsc, W, H);
-      const halTilt = -0.06 + (soloCinFx.lastHaloRot || 0);
-      const halAudio = vocal * 0.55 + high * 0.35 + drop * 0.45 + soloCinFx.haloPulse * 0.85;
-      const halR = W * (0.145 + Math.sin(t * 1.4) * 0.008 + halAudio * 0.018) * hsc;
-      const orbAng = t * 1.25 + audioState.beatPhase * 0.14;
-      const oxL = Math.cos(orbAng) * halR * 0.86;
-      const oyL = Math.sin(orbAng) * halR * 0.24;
-      const ct = Math.cos(halTilt), st = Math.sin(halTilt);
-      const gx = halX + oxL * ct - oyL * st;
-      const gy = halY + oxL * st + oyL * ct;
-      const glintR = W * (0.010 + 0.003 * Math.sin(t * 4.4) + halAudio * 0.005);
-      const gGlint = fxCtx.createRadialGradient(gx, gy, 0, gx, gy, glintR);
-      gGlint.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.94, (0.55 + halAudio * 0.36) * cfg.glow).toFixed(3)})`);
-      gGlint.addColorStop(0.45, `rgba(186, 230, 253, ${Math.min(0.64, (0.30 + halAudio * 0.25) * cfg.glow).toFixed(3)})`);
-      gGlint.addColorStop(1, 'rgba(186, 230, 253, 0)');
-      fxCtx.fillStyle = gGlint;
-      fxCtx.beginPath(); fxCtx.arc(gx, gy, glintR, 0, Math.PI * 2); fxCtx.fill();
-      for (let k = 0; k < 5; k++) {
-        const ph = (t * 0.34 + k * 0.20) % 1.0;
-        const du = Math.sin(k * 2.3 + t * 1.5) * 0.09;
-        const [ax, ay] = uvToScreen(0.515 + du, 0.10 - ph * 0.085, hox, hoy, hsc, W, H);
-        const alpha = Math.sin(ph * Math.PI) * 0.48 * Math.min(1.2, cfg.glow);
-        fxCtx.fillStyle = `rgba(224, 242, 254, ${alpha.toFixed(3)})`;
-        fxCtx.beginPath(); fxCtx.arc(ax, ay, (1.6 + (k % 2) * 0.8) * (W / 1400), 0, Math.PI * 2); fxCtx.fill();
-      }
-    }
-
-    // 3. Side-X Digital Pixel Glitch Micro-Bars near Cin's Right X-Eye
-    if (glitchPower > 0.42 && Math.sin(t * 29.0) > (0.55 - sx * 0.45 - soloCinFx.xGlitchPulse * 0.55)) {
-      const bars = sx > 0.5 || soloCinFx.xGlitchPulse > 0.25 ? 5 : 2;
-      for (let b = 0; b < bars; b++) {
-        const bx = (0.52 + ((Math.sin(t * 41.3 + b * 7.1) * 0.5 + 0.5) * 0.14)) * W;
-        const by = (0.37 + ((Math.cos(t * 37.7 + b * 5.3) * 0.5 + 0.5) * 0.09)) * H;
-        const bw = (18 + (b % 3) * 22) * (W / 1280);
-        const bh = (2.5 + (b % 2) * 3.0) * (H / 720);
-        fxCtx.fillStyle = b % 2 === 0
-          ? `rgba(192, 132, 252, ${Math.min(0.85, 0.35 + glitchPower * 0.28).toFixed(3)})`
-          : `rgba(125, 211, 252, ${Math.min(0.80, 0.30 + glitchPower * 0.25).toFixed(3)})`;
-        fxCtx.fillRect(bx, by, bw, bh);
-      }
-    }
-
-    // 4. Interactive Expanding Neon Shockwave Rings (halo / headphones / plush / X-eye / signature)
-    for (let i = soloCinFx.rings.length - 1; i >= 0; i--) {
-      const rg = soloCinFx.rings[i];
-      rg.r += (rg.maxR - rg.r) * (1 - Math.exp(-dt * 5.5)) + dt * 0.04;
-      rg.alpha -= dt * 1.45;
-      if (rg.alpha <= 0.01) { soloCinFx.rings.splice(i, 1); continue; }
-      const rx = rg.u * W, ry = rg.v * H, rad = rg.r * W;
-      fxCtx.strokeStyle = `rgba(${rg.col}, ${Math.max(0, rg.alpha).toFixed(3)})`;
-      fxCtx.lineWidth = Math.max(1.2, 3.0 * rg.alpha * (W / 1280));
-      fxCtx.beginPath();
-      fxCtx.arc(rx, ry, rad, 0, Math.PI * 2);
-      fxCtx.stroke();
-    }
-
-    // 5. Interactive Burst Particles (stars / pixel squares / pastel hearts)
-    for (let i = soloCinFx.bursts.length - 1; i >= 0; i--) {
-      const p = soloCinFx.bursts[i];
-      p.u += p.vx * dt;
-      p.v += p.vy * dt;
-      p.vy += 0.04 * dt;
-      p.life -= p.decay * dt;
-      if (p.life <= 0.01) { soloCinFx.bursts.splice(i, 1); continue; }
-      const x = p.u * W, y = p.v * H;
-      const s = p.size * (W / 1280) * (0.55 + 0.45 * p.life);
-      fxCtx.fillStyle = `rgba(${p.col}, ${Math.min(0.95, p.life).toFixed(3)})`;
-      if (p.kind === 'pixel') {
-        fxCtx.fillRect(x - s * 0.7, y - s * 0.7, s * 1.4, s * 1.4);
-      } else if (p.kind === 'heart') {
-        fxCtx.beginPath();
-        fxCtx.moveTo(x, y + s * 0.7);
-        fxCtx.bezierCurveTo(x - s * 1.4, y - s * 0.3, x - s * 0.8, y - s * 1.4, x, y - s * 0.45);
-        fxCtx.bezierCurveTo(x + s * 0.8, y - s * 1.4, x + s * 1.4, y - s * 0.3, x, y + s * 0.7);
-        fxCtx.fill();
-      } else {
-        fxCtx.beginPath();
-        fxCtx.moveTo(x, y - s * 1.6);
-        fxCtx.quadraticCurveTo(x, y, x + s * 1.6, y);
-        fxCtx.quadraticCurveTo(x, y, x, y + s * 1.6);
-        fxCtx.quadraticCurveTo(x, y, x - s * 1.6, y);
-        fxCtx.quadraticCurveTo(x, y, x, y - s * 1.6);
-        fxCtx.fill();
-      }
-    }
-
-    // 6. Gentle petting sparkles while holding on Cin
-    if (holdBoost > 0.25 && Math.random() < dt * 10.0) {
-      spawnSoloCinBurst(0.50 + (Math.random() - 0.5) * 0.26, 0.22 + Math.random() * 0.16, 'star', 1);
-    }
-
-    fxCtx.restore();
-  }
+  // Cin Solo 2D overlay FX intentionally left empty — ready for new custom assets
 
   function renderSoloReiOverlayFX(W, H, t, dt, bass, vocal, high, drop) {
     const mb = soloReiFx.moonMix;
@@ -14854,9 +14572,7 @@ lines:
     const dFx = lastDropFx;
 
     const isSoloView = Boolean(soloState.displayChar);
-    if (soloState.displayChar === 'center') {
-      renderSoloCinOverlayFX(W, H, t, dt, bass, vocal, high, drop);
-    } else if (soloState.displayChar === 'right') {
+    if (soloState.displayChar === 'right') {
       renderSoloReiOverlayFX(W, H, t, dt, bass, vocal, high, drop);
     } else if (soloState.displayChar === 'left') {
       renderSoloShiroOverlayFX(W, H, t, dt, bass, vocal, high, drop);
@@ -15679,7 +15395,7 @@ lines:
     if (isSoloView && lastSoloMicroLife && lastSoloMicroLife.cheekBlush > 0.015) {
       const ch = soloState.displayChar;
       const anchor = SOLO_PORTRAIT_ANCHORS[ch];
-      const liveEyes = ch === 'center' ? soloCinFx.liveEyes : (ch === 'right' ? soloReiFx.liveEyes : soloShiroFx.liveEyes);
+      const liveEyes = ch === 'right' ? soloReiFx.liveEyes : (ch === 'left' ? soloShiroFx.liveEyes : null);
       if (anchor && liveEyes && liveEyes.length === 2) {
         const blushAlpha = Math.min(0.16, lastSoloMicroLife.cheekBlush * 0.38);
         const rx = anchor.cheekScale * W * 0.52;
@@ -16027,10 +15743,7 @@ lines:
               const tapU = press.startU, tapV = press.startV;
               soloState.clickTimer = setTimeout(() => {
                 soloState.clickTimer = null;
-                if (soloState.displayChar === 'center') {
-                  const hs = hitTestSoloCinHotspot(tapU, tapV);
-                  if (hs && triggerSoloCinHotspot(hs)) return;
-                } else if (soloState.displayChar === 'right') {
+                if (soloState.displayChar === 'right') {
                   const hs = hitTestSoloReiHotspot(tapU, tapV);
                   if (hs && triggerSoloReiHotspot(hs)) return;
                 } else if (soloState.displayChar === 'left') {
@@ -16751,13 +16464,11 @@ lines:
     const soloCineZoomAdd = Math.max(0, lCamZoom * 0.35 + dropFx.camZoom * 0.45 + cineFx.zoom * 0.25 + dollyKick * 0.35 + lastTrackIntro.camZoomOffset * 0.35 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.5 : 0));
     const soloBgZoomAdd = Math.max(0, dropFx.camZoom * 0.24 + lastTrackIntro.camZoomOffset * 0.22 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.3 : 0));
 
-    const soloPulseDrive = soloState.displayChar === 'center'
-      ? Math.max(soloCinFx.haloPulse || 0, soloCinFx.hpPulse || 0, Math.abs(soloCinFx.plushBounce || 0) * 6)
-      : (soloState.displayChar === 'right'
-        ? Math.max(soloReiFx.earPulse || 0, soloReiFx.tailPulse || 0, Math.abs(soloReiFx.chimeVel || 0) * 0.5)
-        : (soloState.displayChar === 'left'
-          ? Math.max(soloShiroFx.earPulse || 0, soloShiroFx.plushSquish || 0, soloShiroFx.clipPulse || 0)
-          : 0));
+    const soloPulseDrive = soloState.displayChar === 'right'
+      ? Math.max(soloReiFx.earPulse || 0, soloReiFx.tailPulse || 0, Math.abs(soloReiFx.chimeVel || 0) * 0.5)
+      : (soloState.displayChar === 'left'
+        ? Math.max(soloShiroFx.earPulse || 0, soloShiroFx.plushSquish || 0, soloShiroFx.clipPulse || 0)
+        : 0);
     lastSoloMicroLife = stepSoloPortraitMicroLife(soloMicroLifeState, {
       charKey: soloState.displayChar,
       pointerX: mouse.x,
@@ -16767,212 +16478,8 @@ lines:
       reducedMotion: prefersReducedMotion
     }, dt);
 
-    const activeSoloCin = (soloState.displayChar === 'center' && meshes.solo_cin_bg && meshes.solo_cin_bg.tex);
-
-    if (activeSoloCin) {
-      // =====================================================================
-      // DEDICATED SOLO CHARACTER SCENE: CIN (10-Layer Deluxe Live2D Rig)
-      // Full Main-Room Parity: 2.5D Rim Lighting + Gobo + 3-Tier Depth Atmos
-      // + BPM Stereo Groove + Eye-Socket Narrowing + Ribcage/Collar Springs
-      // =====================================================================
-      const BF = cfg.bgFg;
-      if (audioState.kickHit > 0.01 && BF > 0.01) {
-        springs.bgPulse.impulse(0.36 * audioState.kickHit * A * BF * P_M);
-      }
-      const bgPulse = springs.bgPulse.step((audioState.energy * 0.28 + drop * 0.20) * BF, dt);
-      const bgGlitchAmt = audioState.bgGlitch * Math.min(1.5, BF);
-      const settleZoom = 1.0 + Math.max(0, 1.0 - soloState.progress) * 0.065;
-      const holdPet = holdState.vals.center || 0;
-
-      // Step Cin living eye life, narrow-first blink & Slot-0/Drop glowing eye aura
-      const cEye = stepEyeLife('center', dt, mouse.x, mouse.y, holdPet, holdState.petDx, cfg.eyeLife, 0);
-      const cBlink = combineBlinkAndExpression(
-        stepBlinkCharacter('center', dt),
-        Math.max(cEye.petClose, holdPet * 0.82, lifeRes.sleepyLid * 0.88),
-        cEye.lidFollow
-      );
-      soloCinFx.lastIrisAlpha = cBlink.irisAlpha;
-      const cEyeGlow = computeBgLyricEyeGlow(Math.max(bgLyricDim, dropEyeDriveShared) * (1.0 - holdPet * 0.5), cBlink.blinkAlpha, eyeAudioPulseShared, cfg.glow);
-      liveEyeGlowState.center.auraAlpha = cEyeGlow.auraAlpha;
-      liveEyeGlowState.center.auraScale = cEyeGlow.auraScale;
-      if (vpNode) {
-        vpNode.dataset.blinkCenter = cBlink.b.toFixed(3);
-        vpNode.dataset.eyeGlow = cEyeGlow.shaderGlow.toFixed(3);
-      }
-
-      // Step Cin Solo interactive springs & Side X overdrive mix
-      soloCinFx.sideXMix += ((soloCinFx.sideX ? 1.0 : 0.0) - soloCinFx.sideXMix) * (1 - Math.exp(-dt * 6.5));
-      soloCinFx.haloPulse *= Math.exp(-dt * 3.2);
-      soloCinFx.hpPulse *= Math.exp(-dt * 4.5);
-      soloCinFx.xGlitchPulse *= Math.exp(-dt * 3.8);
-      soloCinFx.sigPulse *= Math.exp(-dt * 3.6);
-      const plushAcc = -115.0 * soloCinFx.plushBounce - 12.5 * soloCinFx.plushVel;
-      soloCinFx.plushVel += plushAcc * dt;
-      soloCinFx.plushBounce += soloCinFx.plushVel * dt;
-      if (audioState.kickHit > 0.35 && BF > 0.05) {
-        soloCinFx.hpPulse = Math.max(soloCinFx.hpPulse, audioState.kickHit * 0.65);
-        if (audioState.kickHit > 0.58 && Math.random() < 0.35) {
-          spawnSoloCinRing(0.698, 0.475, '168, 85, 247', 0.14);
-        }
-      }
-      const sxMix = soloCinFx.sideXMix;
-
-      const trBgZoom = 1.0 + lastSoloTrans.inBgZoom + lastSoloTrans.outZoom * 0.55;
-      const trCharZoom = 1.0 + lastSoloTrans.inCharZoom + lastSoloTrans.outZoom;
-      const trPanX = lastSoloTrans.inCharSlideX + lastSoloTrans.outPanX;
-      const trPanY = lastSoloTrans.inCharLiftY + lastSoloTrans.outPanY;
-
-      // Edge-Safe Cinematic BG Plane + Unified Edge-Safe Character Plane (with smooth character-switch arrival & departure motion!)
-      const soloBgSafe = clampLayerTransformForEdges([0, 0, 1, 1], px * 0.18 + soloCinePanX * 0.25 + trPanX * 0.32, py * 0.18 + soloCinePanY * 0.25 + trPanY * 0.25, (1.058 + camBreath * 0.22 + Math.max(0, bgPulse * 0.018) + soloBgZoomAdd) * trBgZoom, camRoll);
-      const soloCharPlane = computeSoloCharacterPlane([0.0, 0.0, 1.0, 1.0], px * 0.72 + soloCinePanX + trPanX, py * 0.62 + soloCinePanY + trPanY, (1.068 + camBreath * 0.38 + holdPet * 0.026 + soloCineZoomAdd) * trCharZoom, camRoll);
-
-      // Live2D breathing + BPM stereo groove + collar-anchored spring head tilt + unified room breeze
-      const sBreath = (Math.sin(t * 1.18) * 0.0046 + Math.sin(t * 0.54) * 0.0019) * B;
-      const sHeadRot = (cHeadRot * 1.15 + Math.sin(t * 0.72) * 0.010 + px * 0.042 + sgC.headRot * 1.15 + lastSoloMicroLife.headTilt) * (0.65 + cfg.spring * 0.35);
-      const sHeadShiftX = px * 0.0032 + Math.sin(t * 0.65) * 0.0016 + cHeadRot * 0.012;
-      const sHeadShiftY = py * 0.0026 - sBreath * 1.24 + cHeadNod * 0.85 + sgC.headNod * 0.90 + lastSoloMicroLife.headNod;
-      const sWingFlap = Math.sin(t * 1.05 + 0.4) * 0.032 + Math.max(0, vocal * 0.026 + drop * 0.022 + sgC.haloGlow * 0.045) + roomBreeze.waveAt(0.50) * 0.016;
-      const sEarTwitchL = Math.sin(t * 1.95) * 0.016 + cEarL * 0.42 + Math.max(0, high * 0.022) + holdPet * 0.026 + lastSoloMicroLife.earJoy;
-      const sEarTwitchR = Math.cos(t * 1.72 + 0.8) * 0.018 - cEarR * 0.42 + Math.max(0, high * 0.024) + holdPet * 0.028 + lastSoloMicroLife.earJoy;
-      const sHairWave = (0.65 + cfg.hair * 0.55);
-      const cBangsSp = springs.cBangs.step((roomBreeze.waveAt(0.50) * 0.0016 - sHeadRot * 0.042 + holdPet * holdState.petDx * 0.0045 - mouse.x * 0.0008) * Hflow, dt);
-      const cinBgNeonPre = computeSoloBgNeon();
-
-      // 1. PLANE 0 (FAR BG): Cyber Neon Window, Moon & Pixel Cat with Live Drop/Lyric Backlight
-      updateMesh('solo_cin_bg', (u, v) => [u, v], soloBgSafe.offX, soloBgSafe.offY, soloBgSafe.scale, (high * 0.16 + bass * 0.10 + sxMix * 0.20) * cfg.glow, 0, 0, bgGlitchAmt * 0.35 + sxMix * 0.25, t, Math.max(0, bgPulse * 0.42) + cinBgNeonPre.roomBacklight + dropFx.roomBacklightBoost);
-
-      // 2. Glowing "Cin" Neon Signature on BG Plane
-      const sigAlpha = 0.74 + Math.sin(t * 2.6) * 0.14 + Math.min(0.28, high * 0.35 + vocal * 0.22 + soloCinFx.sigPulse * 0.48);
-      updateMesh('solo_cin_signature', (u, v) => [u, v], soloBgSafe.offX, soloBgSafe.offY, soloBgSafe.scale, (0.45 + high * 0.65 + drop * 0.45 + soloCinFx.sigPulse * 1.10 + sxMix * 0.35) * cfg.glow, 0, 0, bgGlitchAmt * 0.16 + soloCinFx.sigPulse * 0.35 + sxMix * 0.22, t, 0, Math.min(1.0, sigAlpha));
-
-      // Depth-Interleaved Atmosphere Tier 0 (BACK: Volumetric Window God-Rays & Far Motes strictly BEHIND Cin!)
-      drawDepthAtmosPlane(0, zOffX(0.42), zOffY(0.42), zScale(0.42), t);
-
-      // Depth-interleaved Back/Mid Lyrics strictly BEHIND Cin
-      const cinBgNeon = soloPrepareLyrics(soloBgSafe, soloCharPlane, bgGlitchAmt, t);
-
-      // 3. PLANE 1 (MID-BACK): Peeled Angel Wings & Long Flowing Back Hair (Breeze + BPM Groove)
-      updateMesh('solo_cin_wings_hair', (u, v) => {
-        const pinB = 1.0 - smoothstep(0.95, 1.0, v);
-        let cu = u, cv = v - sBreath * (0.82 * pinB);
-        const pinL = smoothstep(0.0, 0.04, u);
-        const pinR = 1.0 - smoothstep(0.96, 1.0, u);
-        const wL = (1.0 - smoothstep(0.18, 0.36, u)) * pinL * pinB;
-        if (wL > 0.005) {
-          const [wu, wv] = rotPoint(cu, cv, 0.32, 0.56, sWingFlap * wL);
-          cu = wu; cv = wv - Math.sin(t * 2.0 + u * 10.0) * 0.0032 * wL;
-        }
-        const wR = smoothstep(0.64, 0.82, u) * pinR * pinB;
-        if (wR > 0.005) {
-          const [wu, wv] = rotPoint(cu, cv, 0.68, 0.54, -sWingFlap * wR);
-          cu = wu; cv = wv - Math.sin(t * 2.0 - u * 10.0 + 0.7) * 0.0032 * wR;
-        }
-        const hairTip = smoothstep(0.35, 0.92, v) * pinL * pinR * pinB;
-        const breezeH = roomBreeze.waveAt(u) * 0.0042;
-        cu += (breezeH + Math.sin(t * 1.75 + v * 11.0 + u * 5.0) * 0.0058 + Math.cos(t * 2.9 - v * 16.0) * 0.0022) * hairTip * sHairWave;
-        cv += Math.cos(t * 1.45 + u * 10.0) * 0.0024 * hairTip * sHairWave;
-        return [cu, cv];
-      }, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (high * 0.16 + vocal * 0.14 + drop * 0.12 + sxMix * 0.15) * cfg.glow, 0, 0, bgGlitchAmt * 0.14, t, 0);
-
-      // 4. PLANE 2 (FLOATING HALO): Independently Peeled Neon Halo Ring (BPM bounce + spring tilt)
-      const cinHaloFloat = Math.sin(t * 1.55) * 0.0038 + cHaloY * 0.36 - 0.0014 - drop * 0.005 - soloCinFx.haloPulse * 0.012;
-      const cinHaloTilt = Math.sin(t * 0.85) * 0.018 + cHaloR * 0.28 + sHeadRot * 0.45;
-      soloCinFx.lastHaloY = cinHaloFloat;
-      soloCinFx.lastHaloRot = cinHaloTilt;
-      updateMesh('solo_cin_halo', (u, v) => {
-        const pinTop = smoothstep(0.0, 0.035, v);
-        const tiltY = 1.0 + Math.sin(t * 1.45) * 0.055 + Math.cos(t * 0.72) * 0.022 + soloCinFx.haloPulse * 0.085;
-        const dy = (v - 0.095) * tiltY;
-        const [ru, rv] = rotPoint(u, 0.095 + dy, 0.515, 0.095, cinHaloTilt);
-        return [ru + sHeadShiftX * 0.75, rv + cinHaloFloat * pinTop];
-      }, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (0.38 + high * 0.58 + vocal * 0.52 + drop * 0.45 + sgC.haloGlow * 0.85 + holdPet * 0.55 + soloCinFx.haloPulse * 1.15 + sxMix * 0.42) * cfg.glow, 0, 0, 0, t, 0);
-
-      // 5. PLANE 3 (MID-FRONT BODY): Ribcage Breathing Expansion + Collar-Follow Neck Tilt
-      updateMesh('solo_cin_body', (u, v) => {
-        const pinB = 1.0 - smoothstep(0.95, 1.0, v);
-        const torsoW = smoothstep(0.96, 0.55, v) * pinB;
-        const collarW = smoothstep(0.74, 0.54, v) * pinB;
-        const bu = u + (u - 0.505) * sBreath * 1.85 * torsoW;
-        const bv = v - sBreath * (1.24 * pinB);
-        return rotPoint(bu, bv, 0.505, 0.590, sHeadRot * 0.24 * collarW);
-      }, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (high * 0.12 + bass * 0.08) * cfg.glow, 0, 0, 0, t, 0);
-
-      // 6. PLANE 4 (HERO HEAD): Collar-Anchored Head + Eye-Socket Narrowing + Ear/Headphone Physics
-      const deformSoloCinHead = (u, v) => {
-        let [cu, cv] = rotPoint(u, v, 0.505, 0.590, sHeadRot);
-        cu += sHeadShiftX;
-        cv += sHeadShiftY;
-
-        const earLW = Math.exp(-(((u - 0.285) / 0.115) ** 2 + ((v - 0.255) / 0.115) ** 2));
-        if (earLW > 0.01) {
-          const [eu, ev] = rotPoint(cu, cv, 0.355, 0.285, sEarTwitchL * earLW);
-          cu = eu; cv = ev;
-        }
-        const earRW = Math.exp(-(((u - 0.600) / 0.125) ** 2 + ((v - 0.115) / 0.125) ** 2));
-        if (earRW > 0.01) {
-          const [eu, ev] = rotPoint(cu, cv, 0.585, 0.195, -sEarTwitchR * earRW);
-          cu = eu; cv = ev;
-        }
-
-        const hpW = Math.exp(-(((u - 0.695) / 0.085) ** 2 + ((v - 0.460) / 0.115) ** 2));
-        if (hpW > 0.01) {
-          const th = (soloCinFx.hpPulse * 0.042 + bass * 0.020 * BF) * hpW;
-          cu = 0.695 + (cu - 0.695) * (1.0 + th);
-          cv = 0.460 + (cv - 0.460) * (1.0 + th);
-        }
-
-        const tendrilW = smoothstep(0.56, 0.88, v);
-        if (tendrilW > 0.01) {
-          cu += (roomBreeze.waveAt(u) * 0.0028 + Math.sin(t * 2.1 + v * 14.0 + u * 6.0) * 0.0065) * tendrilW * sHairWave;
-        }
-        return [cu, cv];
-      };
-
-      soloCinFx.liveEyes = [deformSoloCinHead(0.435, 0.485), deformSoloCinHead(0.556, 0.415)];
-
-      updateMesh('solo_cin_head', (u, v) => {
-        const [eu, ev] = deformEyeSocketNarrowing(u, v, SOLO_EYE_RIG.center, Math.min(1.0, cBlink.headNarrow * 0.72 + lastSoloMicroLife.eyeWarmth));
-        return deformSoloCinHead(eu, ev);
-      }, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (high * 0.18 + vocal * 0.14 + holdPet * 0.20 + sxMix * 0.16) * cfg.glow, 0, 0, bgGlitchAmt * 0.12 + soloCinFx.xGlitchPulse * 0.18, t, 0);
-
-      // 7. Side-X Digital Glitch Eye & Pixel Corruption Layer (locked to Head plane!)
-      const xJitActive = (sxMix > 0.15 || soloCinFx.xGlitchPulse > 0.08 || drop > 0.35);
-      const xJitX = xJitActive ? (Math.sin(t * 53.0) > 0.62 ? (Math.sin(t * 117.0) * (0.0028 + sxMix * 0.0045 + soloCinFx.xGlitchPulse * 0.0065)) : 0) : 0;
-      const xAlpha = cBlink.irisAlpha * Math.min(1.0, 0.18 + sxMix * 0.82 + soloCinFx.xGlitchPulse * 0.72 + high * 0.22);
-      updateMesh('solo_cin_x_glitch', (u, v) => {
-        const [hu, hv] = deformSoloCinHead(u, v);
-        return [hu + xJitX, hv];
-      }, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (0.40 + sxMix * 0.88 + soloCinFx.xGlitchPulse * 1.15 + high * 0.45) * cfg.glow, 0, 0, 0.20 + sxMix * 0.95 + soloCinFx.xGlitchPulse * 1.15, t, 0, xAlpha);
-
-      // 8. Peeled Closed Eyelids (100% pixel-locked to Head plane, UNDER bangs!)
-      updateMesh('solo_cin_blink', deformSoloCinHead, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (high * 0.14 + vocal * 0.10 + holdPet * 0.15) * cfg.glow, 0, 0, 0, t, 0, cBlink.blinkAlpha);
-
-      // 9. PLANE 4B (FRONT BANGS): 2nd-Order Spring Physics + Breeze Ripple IN FRONT OF eyes & blink!
-      updateMesh('solo_cin_bangs', (u, v) => {
-        const tipW = smoothstep(0.24, 0.56, v) * cBlink.bangsHold;
-        const ripple = (Math.sin(t * 2.25 + u * 22.0) * 0.0026 + Math.cos(t * 3.4 - u * 30.0) * 0.0010) * sHairWave;
-        const sway = (cBangsSp * 1.6 + ripple) * tipW;
-        return deformSoloCinHead(u + sway, v + Math.abs(sway) * 0.22);
-      }, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (high * 0.16 + vocal * 0.12 + holdPet * 0.18) * cfg.glow, 0, 0, 0, t, 0);
-
-      // Depth-Interleaved Atmosphere Tier 1 (MID: Floating Motes between Cin & foreground plushie)
-      drawDepthAtmosPlane(1, zOffX(0.84), zOffY(0.84), zScale(0.84), t);
-
-      // 10. PLANE 5 (CLOSEST FOREGROUND): Independently Peeled Cinnamoroll Plushie (BPM + Marshmallow Squish!)
-      const pSq = soloCinFx.plushBounce + sgL.plushBounce * 0.55;
-      const pSqX = 1.0 + pSq * 0.065;
-      const pSqY = 1.0 - pSq * 0.082;
-      updateMesh('solo_cin_plush', (u, v) => {
-        const cx = 0.415, cy = 0.965;
-        const pinB = 1.0 - smoothstep(0.95, 1.0, v);
-        const hugY = -sBreath * (1.55 * pinB) - Math.abs(pSq) * 0.010 * pinB;
-        return [cx + (u - cx) * pSqX, cy + (v - cy) * pSqY + hugY];
-      }, soloCharPlane.offX, soloCharPlane.offY, soloCharPlane.scale, (0.10 + high * 0.14 + Math.abs(pSq) * 0.52) * cfg.glow, 0, 0, 0, t, 0);
-
-      // Occluded Slot 0 Neon Rim + Slot 3 Front Lyrics & Foreground Bokeh Motes
-      soloFinishLyrics(soloBgSafe, soloCharPlane, cinBgNeon, bgGlitchAmt, t);
-      drawDepthAtmosPlane(2, zOffX(1.12), zOffY(1.12), zScale(1.12), t);
-    } else if (soloState.displayChar === 'right' && meshes.solo_rei_bg && meshes.solo_rei_bg.tex) {
+    // Cin Solo render slot intentionally left empty — ready for new custom assets
+    if (soloState.displayChar === 'right' && meshes.solo_rei_bg && meshes.solo_rei_bg.tex) {
       // =====================================================================
       // DEDICATED SOLO CHARACTER SCENE: REI (9-Layer Deluxe Live2D Rig)
       // Full Main-Room Parity: 2.5D Rim Lighting + Gobo + 3-Tier Depth Atmos
@@ -17796,10 +17303,9 @@ lines:
       gl.uniform1f(pLocLightning, lastWeatherFx.lightningFlash);
       gl.uniform1f(pLocFisheye, cfg.fxFisheye);
       gl.uniform1f(pLocFishBeat, effFishBeat);
-      const soloSideXPost = (soloState.displayChar === 'center') ? (soloCinFx.sideXMix * 0.42 + soloCinFx.xGlitchPulse * 0.48) : 0;
-      gl.uniform1f(pLocChroma, Math.min(2.2, cfg.fxChroma * dropFx.chromaMult + soloState.transitionFlash * 0.32 + soloSideXPost * 0.65));
-      gl.uniform1f(pLocRays, Math.min(2.2, cfg.fxRays + dropFx.raysBoost + (soloState.displayChar === 'center' ? soloCinFx.haloPulse * 0.45 : (soloState.displayChar === 'right' ? soloReiFx.moonMix * 0.42 : (soloState.displayChar === 'left' ? soloShiroFx.starlightMix * 0.40 : 0)))));
-      gl.uniform1f(pLocGlitch, Math.max(0, Math.min(2.2, cfg.fxGlitch + dropFx.glitchBoost + soloState.transitionFlash * 0.16 + soloSideXPost * 0.72)));
+      gl.uniform1f(pLocChroma, Math.min(2.2, cfg.fxChroma * dropFx.chromaMult + soloState.transitionFlash * 0.32));
+      gl.uniform1f(pLocRays, Math.min(2.2, cfg.fxRays + dropFx.raysBoost + (soloState.displayChar === 'right' ? soloReiFx.moonMix * 0.42 : (soloState.displayChar === 'left' ? soloShiroFx.starlightMix * 0.40 : 0))));
+      gl.uniform1f(pLocGlitch, Math.max(0, Math.min(2.2, cfg.fxGlitch + dropFx.glitchBoost + soloState.transitionFlash * 0.16)));
       const dropPost = Math.min(1.25, Math.max(drop, directorState.dropShowMix * 0.85));
       const bloomRes = computeFilmicBloomParams(cfg.glow, cfg.fxGrade, smoothAtmos.nightFactor, dropPost, holdState.progress);
       gl.uniform1f(pLocGrade, cfg.fxGrade);
@@ -18530,13 +18036,13 @@ lines:
       else if (drawer.classList.contains('open')) setDrawerOpen(false);
       else if (soloState.target || soloState.displayChar) exitSoloCharacter();
     } else if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (soloState.target || soloState.displayChar)) {
-      const order = ['left', 'center', 'right'];
+      const order = ['left', 'center', 'right'].filter(k => SOLO_CHARACTER_SCENES[k] && SOLO_CHARACTER_SCENES[k].enabled);
       const cur = soloState.target || soloState.displayChar;
       const idx = order.indexOf(cur);
-      if (idx >= 0 && (e.key === 'ArrowRight' || e.key === ']')) {
+      if (order.length > 1 && idx >= 0 && (e.key === 'ArrowRight' || e.key === ']')) {
         e.preventDefault();
         enterSoloCharacter(order[(idx + 1) % order.length]);
-      } else if (idx >= 0 && (e.key === 'ArrowLeft' || e.key === '[')) {
+      } else if (order.length > 1 && idx >= 0 && (e.key === 'ArrowLeft' || e.key === '[')) {
         e.preventDefault();
         enterSoloCharacter(order[(idx + order.length - 1) % order.length]);
       }

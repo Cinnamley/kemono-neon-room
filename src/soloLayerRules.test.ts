@@ -222,7 +222,7 @@ test('SOLO_EYE_RIG eye-socket narrowing deforms solo portrait eyes cleanly witho
   }
 });
 
-test('Shared atmosphere/rim/depth-atmos pipeline runs before solo scenes, all 3 solo scenes draw 3 atmos tiers, and overlays share cinematic post-stack', () => {
+test('Cin solo slot is cleanly emptied with zero assets/cin refs while Main Room Cin and Shiro/Rei solo pipelines retain full parity', () => {
   const vpDeclIdx = html.indexOf("const vpNode = document.getElementById('viewport');");
   const enterIdx = html.indexOf('function enterSoloCharacter(charKey)');
   assert.ok(vpDeclIdx > 0 && enterIdx > vpDeclIdx, 'vpNode must be declared before enterSoloCharacter');
@@ -232,8 +232,33 @@ test('Shared atmosphere/rim/depth-atmos pipeline runs before solo scenes, all 3 
     'vpNode should not be shadowed/re-declared later in the script'
   );
 
-  // Hoisted environment pipeline runs strictly BEFORE activeSoloCin
-  const soloStartIdx = html.indexOf('const activeSoloCin =');
+  // Cin Solo slot must be empty & disabled, with zero lingering assets/cin/ references or solo Cin chip
+  assert.equal(html.includes('assets/cin/'), false, 'index.html must not reference deleted assets/cin/ files');
+  assert.equal(html.includes('data-solo-switch="center"'), false, 'Scene bar must not show Cin solo switch button while empty');
+  assert.equal(html.includes('soloCinFx'), false, 'Removed soloCinFx must not be referenced');
+  const soloRegistry = extractSlice('const SOLO_CHARACTER_SCENES = {', 'left: {');
+  assert.ok(soloRegistry.includes('enabled: false'), 'Cin solo slot must be disabled');
+  assert.ok(soloRegistry.includes('layers: []'), 'Cin solo slot layers must be empty');
+
+  // Main Room Cin assets & layers must stay 100% preserved
+  for (const mainAsset of [
+    'assets/layer_center_backhair.webp',
+    'assets/layer_center_body.webp',
+    'assets/layer_center_head.webp',
+    'assets/layer_center_iris.webp',
+    'assets/layer_center_blink.webp',
+    'assets/layer_center_bangs.webp',
+    'assets/layer_center_halo.webp'
+  ]) {
+    assert.ok(html.includes(mainAsset), `Main Room Cin asset ${mainAsset} must remain preserved`);
+    assert.ok(fs.existsSync(path.resolve(process.cwd(), mainAsset)), `Main Room Cin file ${mainAsset} must exist on disk`);
+  }
+  const cinDir = path.resolve(process.cwd(), 'assets/cin');
+  const remainingCinAssets = fs.existsSync(cinDir) ? fs.readdirSync(cinDir) : [];
+  assert.equal(remainingCinAssets.length, 0, 'assets/cin/ should have zero solo asset files remaining');
+
+  // Hoisted environment pipeline runs strictly BEFORE solo scene render branches
+  const soloStartIdx = html.indexOf("if (soloState.displayChar === 'right' && meshes.solo_rei_bg");
   assert.ok(soloStartIdx > 0);
   for (const marker of [
     'lastSceneRim = computeSceneRimLights({',
@@ -245,15 +270,13 @@ test('Shared atmosphere/rim/depth-atmos pipeline runs before solo scenes, all 3 
     assert.ok(idx > 0 && idx < soloStartIdx, `${marker} must run BEFORE solo scene branches`);
   }
 
-  // Verify all 3 solo render blocks call Tier 0/1/2 depth atmosphere, eye narrowing, and interleaved lyrics
-  const cinStart = html.indexOf('if (activeSoloCin) {');
-  const reiStart = html.indexOf("} else if (soloState.displayChar === 'right'", cinStart);
+  // Verify active solo render blocks (Rei & Shiro) call Tier 0/1/2 depth atmosphere, eye narrowing, and interleaved lyrics
+  const reiStart = soloStartIdx;
   const shiroStart = html.indexOf("} else if (soloState.displayChar === 'left'", reiStart);
   const mainStart = html.indexOf('} else if (loadedCount > 0) {', shiroStart);
-  assert.ok(cinStart > 0 && reiStart > cinStart && shiroStart > reiStart && mainStart > shiroStart);
+  assert.ok(reiStart > 0 && shiroStart > reiStart && mainStart > shiroStart);
 
   const blocks = [
-    { name: 'Cin',   src: html.slice(cinStart, reiStart),   prep: 'const cinBgNeon = soloPrepareLyrics(', body: "updateMesh('solo_cin_body'",   fin: 'soloFinishLyrics(soloBgSafe', eye: 'SOLO_EYE_RIG.center' },
     { name: 'Rei',   src: html.slice(reiStart, shiroStart), prep: 'const reiBgNeon = soloPrepareLyrics(', body: "updateMesh('solo_rei_body'",   fin: 'soloFinishLyrics(rBgSafe',    eye: 'SOLO_EYE_RIG.right' },
     { name: 'Shiro', src: html.slice(shiroStart, mainStart),prep: 'const shiroBgNeon = soloPrepareLyrics(', body: "updateMesh('solo_shiro_body'", fin: 'soloFinishLyrics(sBgSafe',    eye: 'SOLO_EYE_RIG.left' }
   ];
@@ -270,7 +293,6 @@ test('Shared atmosphere/rim/depth-atmos pipeline runs before solo scenes, all 3 
 
   // renderOverlayFX must NOT early-return after solo overlay FX (so lens bokeh, shafts, anamorphic bokeh & verse weather run!)
   const overlaySrc = extractSlice('function renderOverlayFX(', 'const HANDLE_LIST = [');
-  assert.ok(!overlaySrc.includes('renderSoloCinOverlayFX(W, H, t, dt, bass, vocal, high, drop);\n      return;'));
   assert.ok(overlaySrc.includes('const isSoloView = Boolean(soloState.displayChar);'));
 });
 
