@@ -871,15 +871,14 @@
     min-width: 0;
   }
   .we-hub-icon {
-    width: 22px;
-    height: 22px;
+    width: 30px;
+    height: 30px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    filter: drop-shadow(0 2px 8px rgba(2, 4, 14, 0.8));
   }
-  .we-hub-icon svg { width: 18px; height: 18px; display: block; }
+  .we-hub-icon img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
   .we-hub-titles {
     display: flex;
     flex-direction: column;
@@ -1829,7 +1828,7 @@
         <span class="mini-bars" id="miniBars"><span></span><span></span><span></span><span></span></span>
       </div>
     </div>
-    <button class="btn" id="switchTrackBtn" title="Chuyển nhanh giữa các bài test dựng sẵn">Bài 2/3</button>
+    <button class="btn" id="switchTrackBtn" title="Đổi bài hát">Bài 2/3</button>
     <button class="btn" id="uploadAudioBtn" title="Tải file nhạc khác từ máy">Đổi nhạc</button>
     <input type="file" id="audioFileInput" accept="audio/*" hidden />
     <button class="btn" id="meshToggleBtn" title="Xem lưới biến dạng trên từng lớp">Lưới 2D</button>
@@ -1880,14 +1879,14 @@
     <span class="badge-model" id="badgeModel"></span>
   </div>
 
-  <!-- HUB 1: Rei · Gemini — Dedicated Wallpaper Engine Graphics Hub -->
-  <section class="we-hub" id="hubGemini" aria-label="Đồ họa — Rei Gemini">
+  <!-- HUB 1: Rei · Dedicated Wallpaper Engine Graphics Hub -->
+  <section class="we-hub" id="hubGemini" aria-label="Đồ họa — Rei">
     <div class="we-hub-head">
       <div class="we-hub-id">
         <span class="we-hub-icon" id="hubGeminiIcon" aria-hidden="true"></span>
         <div class="we-hub-titles">
           <div class="we-hub-title">Đồ họa</div>
-          <div class="we-hub-meta">Rei · Gemini · Hậu kỳ &amp; Ánh sáng</div>
+          <div class="we-hub-meta">Rei · Ánh sáng và màu sắc</div>
         </div>
       </div>
       <button class="we-hub-close" id="closeGeminiHub" title="Đóng" aria-label="Đóng bảng đồ họa">✕</button>
@@ -1924,7 +1923,7 @@
     </div>
 
     <div class="we-sub-block">
-      <div class="we-sub-label">Màu phim (35mm Look)</div>
+      <div class="we-sub-label">Tông màu</div>
       <div class="we-seg compact" id="hubCinemaLookRow">
         <button class="active" data-cinemalook="anime">Anime</button>
         <button data-cinemalook="kodak">Kodak</button>
@@ -1960,7 +1959,7 @@
         <input type="range" id="hubSlWeather" min="0" max="1.5" step="0.05" value="1.0" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Ống kính mắt cá (Fisheye)</span><span class="we-slider-val" id="hubValFisheye">0.55</span></div>
+        <div class="we-slider-top"><span>Ống kính mắt cá</span><span class="we-slider-val" id="hubValFisheye">0.55</span></div>
         <input type="range" id="hubSlFisheye" min="0" max="1.5" step="0.05" value="0.55" />
       </div>
       <div class="we-slider-row">
@@ -1968,7 +1967,7 @@
         <input type="range" id="hubSlGlow" min="0" max="2" step="0.05" value="1.0" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Tách sắc RGB (Bass)</span><span class="we-slider-val" id="hubValChroma">0.75</span></div>
+        <div class="we-slider-top"><span>Tách màu theo bass</span><span class="we-slider-val" id="hubValChroma">0.75</span></div>
         <input type="range" id="hubSlChroma" min="0" max="2" step="0.05" value="0.75" />
       </div>
       <div class="we-slider-row">
@@ -2000,19 +1999,19 @@
         <input type="range" id="hubSlDepthAtmos" min="0" max="2" step="0.05" value="0.95" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Prism · Sóng nhạc 24 dải</span><span class="we-slider-val" id="hubValPrismRoom">0.85</span></div>
+        <div class="we-slider-top"><span>Sóng nhạc</span><span class="we-slider-val" id="hubValPrismRoom">0.85</span></div>
         <input type="range" id="hubSlPrismRoom" min="0" max="1" step="0.05" value="0.85" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Prism · Vệt sáng từng từ</span><span class="we-slider-val" id="hubValWordTrail">0.85</span></div>
+        <div class="we-slider-top"><span>Vệt sáng theo lời</span><span class="we-slider-val" id="hubValWordTrail">0.85</span></div>
         <input type="range" id="hubSlWordTrail" min="0" max="1" step="0.05" value="0.85" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Cực quang · Phòng chính</span><span class="we-slider-val" id="hubValAurora">1.00</span></div>
+        <div class="we-slider-top"><span>Cực quang</span><span class="we-slider-val" id="hubValAurora">1.00</span></div>
         <input type="range" id="hubSlAurora" min="0" max="1" step="0.05" value="1.00" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Cường độ Drop Show</span><span class="we-slider-val" id="hubValDropShow">100%</span></div>
+        <div class="we-slider-top"><span>Ánh sáng đoạn drop</span><span class="we-slider-val" id="hubValDropShow">100%</span></div>
         <input type="range" id="hubSlDropShow" min="0" max="1.5" step="0.05" value="1.0" />
       </div>
       <div class="we-slider-row">
@@ -2066,14 +2065,14 @@
     </div>
   </section>
 
-  <!-- HUB 2: Shiro · Claude — Dedicated Wallpaper Engine Settings Hub -->
-  <section class="we-hub" id="hubClaude" aria-label="Cài đặt — Shiro Claude">
+  <!-- HUB 2: Shiro · Dedicated Wallpaper Engine Settings Hub -->
+  <section class="we-hub" id="hubClaude" aria-label="Cài đặt — Shiro">
     <div class="we-hub-head">
       <div class="we-hub-id">
         <span class="we-hub-icon" id="hubClaudeIcon" aria-hidden="true"></span>
         <div class="we-hub-titles">
           <div class="we-hub-title">Cài đặt</div>
-          <div class="we-hub-meta">Shiro · Claude · Chuyển động &amp; Hệ thống</div>
+          <div class="we-hub-meta">Shiro · Camera và chuyển động</div>
         </div>
       </div>
       <button class="we-hub-close" id="closeClaudeHub" title="Đóng" aria-label="Đóng bảng cài đặt">✕</button>
@@ -2087,8 +2086,8 @@
 
     <div class="we-sliders">
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Camera · Góc máy</span><span class="we-slider-val" id="hubValShotMode">Theo nhạc</span></div>
-        <input type="range" aria-label="Camera · Góc máy" id="hubSlShotMode" min="0" max="3" step="1" value="1" />
+        <div class="we-slider-top"><span>Góc máy</span><span class="we-slider-val" id="hubValShotMode">Theo nhạc</span></div>
+        <input type="range" aria-label="Góc máy" id="hubSlShotMode" min="0" max="3" step="1" value="1" />
       </div>
       <div class="we-slider-row">
         <div class="we-slider-top"><span>Shiro · Cử chỉ &amp; sao</span><span class="we-slider-val" id="hubValShiroAct">85%</span></div>
@@ -2099,7 +2098,7 @@
         <input type="range" aria-label="Rei · Cử chỉ &amp; cánh hoa" id="hubSlReiAct" min="0" max="1" step="0.05" value="0.85" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Độ sâu Parallax 2.5D</span><span class="we-slider-val" id="hubValParallax">1.00</span></div>
+        <div class="we-slider-top"><span>Độ sâu cảnh</span><span class="we-slider-val" id="hubValParallax">1.00</span></div>
         <input type="range" id="hubSlParallax" min="0" max="2" step="0.05" value="1.0" />
       </div>
       <div class="we-slider-row">
@@ -2118,7 +2117,7 @@
 
     <div class="we-toggles">
       <label class="we-toggle-row">
-        <span>Tự động lắc camera nhẹ</span>
+        <span>Camera tự động</span>
         <span class="switch"><input type="checkbox" id="hubAutoCam" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
@@ -2130,7 +2129,7 @@
         <span class="switch"><input type="checkbox" id="hubShadows" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
-        <span>Nhịp BPM &amp; Stereo 3 nhân vật</span>
+        <span>Chuyển động theo nhịp</span>
         <span class="switch"><input type="checkbox" id="hubBpmGroove" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
@@ -2169,14 +2168,14 @@
     </div>
   </section>
 
-  <!-- HUB 3: Cinnamley · GPT — Dedicated Wallpaper Engine Now Playing Hub -->
-  <section class="np-card" id="nowPlayingCard" aria-label="Bài hát đang phát — Cinnamley GPT">
+  <!-- HUB 3: Cin · Dedicated Wallpaper Engine Now Playing Hub -->
+  <section class="np-card" id="nowPlayingCard" aria-label="Trình phát nhạc">
     <div class="we-hub-head">
       <div class="we-hub-id">
         <span class="we-hub-icon" id="npBrandIcon" aria-hidden="true"></span>
         <div class="we-hub-titles">
-          <div class="we-hub-title">Đang phát</div>
-          <div class="we-hub-meta">Cinnamley · GPT · <span id="npStateBadge">Tạm dừng</span></div>
+          <div class="we-hub-title">Trình phát</div>
+          <div class="we-hub-meta"><span id="npStateBadge">Tạm dừng</span></div>
         </div>
       </div>
       <button class="we-hub-close" id="closeNpBtn" title="Đóng" aria-label="Đóng trình phát nhạc">✕</button>
@@ -2209,7 +2208,7 @@
         <span id="npTimeDur">3:01</span>
       </div>
     </div>
-    <div class="preset-row track-grid" id="npTrackPresetRow" aria-label="Chọn bài test dựng sẵn">
+    <div class="preset-row track-grid" id="npTrackPresetRow" aria-label="Danh sách bài hát">
       <button class="preset-btn" data-builtin-track="spellcaster" title="Test 1 · SPARKLEWOLF RADIO - Spellcaster!">1 · Spellcaster!</button>
       <button class="preset-btn" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
       <button class="preset-btn" data-builtin-track="pupstar" title="Test 3 · fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
@@ -2302,8 +2301,8 @@
           <div class="section-label">Thông số Rig &amp; Môi trường</div>
 
           <div class="slider-item">
-            <div class="slider-top"><span>Camera · Góc máy</span><span class="slider-val" id="valShotMode">Theo nhạc</span></div>
-            <input type="range" aria-label="Camera · Góc máy" id="slShotMode" min="0" max="3" step="1" value="1" />
+            <div class="slider-top"><span>Góc máy</span><span class="slider-val" id="valShotMode">Theo nhạc</span></div>
+            <input type="range" aria-label="Góc máy" id="slShotMode" min="0" max="3" step="1" value="1" />
           </div>
       <div class="slider-item">
             <div class="slider-top"><span>Shiro · Cử chỉ &amp; sao</span><span class="slider-val" id="valShiroAct">85%</span></div>
@@ -2314,7 +2313,7 @@
             <input type="range" aria-label="Rei · Cử chỉ &amp; cánh hoa" id="slReiAct" min="0" max="1" step="0.05" value="0.85" />
           </div>
       <div class="slider-item">
-            <div class="slider-top"><span>Độ sâu Parallax 2.5D</span><span class="slider-val" id="valParallax">1.00</span></div>
+            <div class="slider-top"><span>Độ sâu cảnh</span><span class="slider-val" id="valParallax">1.00</span></div>
             <input type="range" id="slParallax" min="0" max="2" step="0.05" value="1.0" />
           </div>
 
@@ -2386,7 +2385,7 @@
               <span class="switch"><input type="checkbox" id="chkBones" /><span class="switch-track"></span></span>
             </label>
             <label class="toggle-row">
-              <span>Tự động lắc camera nhẹ</span>
+              <span>Camera tự động</span>
               <span class="switch"><input type="checkbox" id="chkAutoCam" checked /><span class="switch-track"></span></span>
             </label>
             <label class="toggle-row">
@@ -2402,7 +2401,7 @@
               <span class="switch"><input type="checkbox" id="chkEyeLife" checked /><span class="switch-track"></span></span>
             </label>
             <label class="toggle-row">
-              <span>Nhịp BPM &amp; Stereo 3 nhân vật</span>
+              <span>Chuyển động theo nhịp</span>
               <span class="switch"><input type="checkbox" id="chkBpmGroove" checked /><span class="switch-track"></span></span>
             </label>
           </div>
@@ -2608,12 +2607,12 @@
           </div>
 
           <div class="slider-item">
-            <div class="slider-top"><span>Cường độ Drop Show</span><span class="slider-val" id="valDropShow">100%</span></div>
+            <div class="slider-top"><span>Ánh sáng đoạn drop</span><span class="slider-val" id="valDropShow">100%</span></div>
             <input type="range" id="slDropShow" min="0" max="1.5" step="0.05" value="1.0" />
           </div>
 
           <div class="slider-item">
-            <div class="slider-top"><span>Ống kính mắt cá (Fisheye)</span><span class="slider-val" id="valFxFisheye">0.55</span></div>
+            <div class="slider-top"><span>Ống kính mắt cá</span><span class="slider-val" id="valFxFisheye">0.55</span></div>
             <input type="range" id="slFxFisheye" min="0" max="1.5" step="0.05" value="0.55" />
           </div>
 
@@ -2671,15 +2670,15 @@
             <input type="range" id="slFxDepthAtmos" min="0" max="2" step="0.05" value="0.95" />
           </div>
           <div class="slider-item">
-            <div class="slider-top"><span>Prism · Sóng nhạc 24 dải</span><span class="slider-val" id="valFxPrismRoom">0.85</span></div>
+            <div class="slider-top"><span>Sóng nhạc</span><span class="slider-val" id="valFxPrismRoom">0.85</span></div>
             <input type="range" id="slFxPrismRoom" min="0" max="1" step="0.05" value="0.85" />
           </div>
       <div class="slider-item">
-            <div class="slider-top"><span>Prism · Vệt sáng từng từ</span><span class="slider-val" id="valFxWordTrail">0.85</span></div>
+            <div class="slider-top"><span>Vệt sáng theo lời</span><span class="slider-val" id="valFxWordTrail">0.85</span></div>
             <input type="range" id="slFxWordTrail" min="0" max="1" step="0.05" value="0.85" />
           </div>
       <div class="slider-item">
-            <div class="slider-top"><span>Cực quang · Phòng chính</span><span class="slider-val" id="valFxAurora">1.00</span></div>
+            <div class="slider-top"><span>Cực quang</span><span class="slider-val" id="valFxAurora">1.00</span></div>
             <input type="range" id="slFxAurora" min="0" max="1" step="0.05" value="1.00" />
           </div>
 
@@ -7239,6 +7238,23 @@ lines:
       };
     }
 
+    // A room return has no second dolly. Conceal both sides of the layer swap,
+    // including the slowest supported step, then release the room camera gradually.
+    if (st.fromChar && !st.toChar) {
+      const ease = x => x*x*x*(10+x*(-15+6*x));
+      const pad = .055/st.duration;
+      const fade = p < sp ? p/(sp-pad) : (1-p)/(1-sp-pad);
+      const veil = ease(clamp(fade,0,1));
+      return {
+        active:st.active, phase:p, swapped:st.swapped, shouldSwap,
+        fromChar:st.fromChar, toChar:null, slideDir:0, meta:toMeta,
+        veilAlpha:veil, irisOpen:1, irisU:.5, irisV:.5,
+        outZoom:0, outPanX:0, outPanY:0, outRoll:0,
+        inBgZoom:0, inCharZoom:0, inCharSlideX:0, inCharLiftY:0, inRoll:0,
+        shutterBlurX:0, shutterBlurZoom:0, ribbonProgress:0, ribbonAlpha:0,
+        bannerAlpha:0, bannerSlideY:0, particleProgress:0, scopeBoost:0
+      };
+    }
     const outT = p < sp ? clamp(p / sp, 0, 1) : 1.0;
     const outEase = outT * outT * outT;
     const inT = p > sp ? clamp((p - sp) / (1.0 - sp), 0, 1) : 0.0;
@@ -7266,11 +7282,6 @@ lines:
         outPanX = -(toMeta.roomU - 0.5) * 0.34 * outEase * rmScale;
         outPanY = (toMeta.roomV - 0.5) * 0.24 * outEase * rmScale;
         outRoll = (toMeta.roomU - 0.5) * 0.024 * outEase * rmScale;
-      } else if (st.fromChar && !st.toChar) {
-        // Solo -> Main Room: soft pull-back settle
-        outZoom = -outEase * 0.032 * rmScale;
-        outPanY = -outEase * 0.026 * rmScale;
-        outRoll = -outEase * 0.010 * rmScale;
       } else if (st.fromChar && st.toChar) {
         // Direct Solo <-> Solo: smooth horizontal whip-slide
         outZoom = outEase * 0.042 * rmScale;
@@ -7505,28 +7516,34 @@ lines:
     ensureSoloSceneLoaded(charKey);
     if (activeHubId && typeof setActiveHub === 'function') setActiveHub(null);
     if (holdState && holdState.active) holdState.active = null;
+    soloState.pendingExit = false;
     soloState.target = charKey;
-    soloState.transitionFlash = 0.65;
+    soloState.transitionFlash = 0;
     startSoloTransition(soloTransState, currentVisible, charKey, { reducedMotion: prefersReducedMotion });
     syncSoloPillUI(charKey);
     if (typeof rebuildLayerListForActiveScene === 'function') rebuildLayerListForActiveScene(charKey);
-    if (typeof showToast === 'function') {
-      showToast(`Đã chuyển sang ${sc.name} · ← / → đổi NV hoặc Esc về phòng`);
-    }
     return true;
   }
 
   function exitSoloCharacter() {
-    if (!soloState.target && !soloState.displayChar) return false;
+    if (!soloState.target && (!soloState.displayChar || soloTransState.active)) return false;
+    if (activeHubId) setActiveHub(null);
+    if (soloState.clickTimer) {
+      clearTimeout(soloState.clickTimer);
+      soloState.clickTimer = null;
+    }
+    if (soloTransState.active) {
+      // Let the current shot settle before returning, even on repeated Esc.
+      soloState.pendingExit = true;
+      return true;
+    }
+    soloState.pendingExit = false;
     const currentVisible = soloState.displayChar || soloState.target || null;
     soloState.target = null;
-    soloState.transitionFlash = 0.55;
+    soloState.transitionFlash = 0;
     startSoloTransition(soloTransState, currentVisible, null, { reducedMotion: prefersReducedMotion });
     syncSoloPillUI(null);
     if (typeof rebuildLayerListForActiveScene === 'function') rebuildLayerListForActiveScene(null);
-    if (typeof showToast === 'function') {
-      showToast('Đã quay về phòng chính Kemono Neon Room');
-    }
     return true;
   }
 
@@ -15989,7 +16006,14 @@ lines:
       const diag = Math.hypot(W, H);
 
       // 1. Soft Midnight Velvet Iris-Curtain Veil (seamless midpoint swap, zero harsh flashbang)
-      if (tr.veilAlpha > 0.005) {
+      if (!tr.toChar && tr.veilAlpha > .001) {
+        fxCtx.save();
+        fxCtx.globalCompositeOperation='source-over';
+        fxCtx.globalAlpha=tr.veilAlpha;
+        fxCtx.fillStyle='#090916';
+        fxCtx.fillRect(0,0,W,H);
+        fxCtx.restore();
+      } else if (tr.veilAlpha > 0.005) {
         const cx = tr.irisU * W;
         const cy = tr.irisV * H;
         const innerR = Math.max(2, diag * 0.14 * Math.max(0.05, tr.irisOpen - 0.18));
@@ -16514,7 +16538,8 @@ lines:
     const effectiveFocusChar = holdState.active || resolveHubFocusChar(activeHubId);
     if (effectiveFocusChar) holdState.lastChar = effectiveFocusChar;
     const holdTarget = effectiveFocusChar ? 1.0 : 0.0;
-    const holdRate = effectiveFocusChar ? 5.8 : 4.2;
+    // Keep release velocity continuous even when a panel is dismissed at full zoom.
+    const holdRate = effectiveFocusChar ? 5.8 : 3.55;
     holdState.progress += (holdTarget - holdState.progress) * (1 - Math.exp(-dt * holdRate));
     if (holdState.progress < 0.002 && !effectiveFocusChar) {
       holdState.progress = 0;
@@ -16849,8 +16874,10 @@ lines:
     }
 
     // Step Cinematic Character Switch Transition Engine (Main Room <-> Shiro / Cin / Rei & Direct Solo <-> Solo)
+    if (soloState.pendingExit && !soloTransState.active) exitSoloCharacter();
     lastSoloTrans = stepSoloTransition(soloTransState, dt, { reducedMotion: prefersReducedMotion });
     if (lastSoloTrans.shouldSwap) {
+      Object.assign(cameraMotionBlurState,createCameraMotionBlurState());
       soloState.displayChar = lastSoloTrans.toChar;
       syncSoloPillUI(lastSoloTrans.toChar);
     }
@@ -16866,9 +16893,13 @@ lines:
       bpm:bpmSnap.bpm, confidence:bpmSnap.confidence, section:directorState.section,
       voice:audioState.vocalEnv*cfg.audio, high:audioState.highEnv*cfg.audio,
       kick:audioState.kickHit*cfg.audio, pan:audioState.stereoPan, lyric:!!lyricFrame,
-      hold:activeHubId||soloTransState.active ? 1 : holdState.progress
+      hold:Math.max(holdState.progress, lastSoloTrans.active
+        ? (lastSoloTrans.swapped ? lastSoloTrans.veilAlpha : Math.min(1,lastSoloTrans.phase/.42))
+        : 0)
     },dt);
-    const holdIntroPunch = holdState.active ? computeHoldIntroPhase(t - holdState.introStart).camPunch : 0;
+    const punchTarget = holdState.active ? computeHoldIntroPhase(t - holdState.introStart).camPunch : 0;
+    holdState.punch = punchTarget || (holdState.punch||0)*Math.exp(-dt*18);
+    const holdIntroPunch = holdState.punch;
     const baseScale = Math.max(1.045, restBaseScale + holdCam.zoom + holdIntroPunch + lCamZoom + dropFx.camZoom + cineFx.zoom + lastTrackIntro.camZoomOffset + (lastVerseEnv ? lastVerseEnv.camZoomDrift : 0) + mainRoomTransZoom + shotMotion.zoom);
     const px = -mouse.x * 0.054 * P * (1.0 - holdState.progress * 0.45) + shakeX + dropFx.camOffX + lastTrackIntro.camPanX + mainRoomTransPanX;
     const py = mouse.y * 0.036 * P * (1.0 - holdState.progress * 0.45) + shakeY + dropFx.camOffY + mainRoomTransPanY
@@ -18184,9 +18215,9 @@ lines:
         drawerContextEl.textContent = contextLabel;
       } else {
         const defaultLabels = {
-          rig: 'Shiro · Claude — Cài đặt Rig & Studio',
-          filters: 'Rei · Gemini — Đồ họa & Hậu kỳ',
-          lyrics: 'Cinnamley · GPT — Lyric & Đồng bộ',
+          rig: 'Shiro · Cài đặt Rig & Studio',
+          filters: 'Rei · Đồ họa & Hậu kỳ',
+          lyrics: 'Cin · Lyric & Đồng bộ',
           layers: '32 lớp tách rời theo chiều sâu'
         };
         drawerContextEl.textContent = defaultLabels[target] || 'Studio 32 lớp';
@@ -18222,9 +18253,13 @@ lines:
 
   const hubGeminiIcon = document.getElementById('hubGeminiIcon');
   const hubClaudeIcon = document.getElementById('hubClaudeIcon');
-  if (hubGeminiIcon) hubGeminiIcon.innerHTML = CHAR_META.right.svg;
-  if (hubClaudeIcon) hubClaudeIcon.innerHTML = CHAR_META.left.svg;
-  if (npBrandIcon) npBrandIcon.innerHTML = CHAR_META.center.svg;
+  for (const [icon,src] of [[hubGeminiIcon,'assets/rei/rei_avatar.webp'],[hubClaudeIcon,'assets/shiro/shiro_avatar.webp'],[npBrandIcon,'assets/layer_center_head.webp']]) {
+    if (!icon) continue;
+    const avatar = new Image();
+    avatar.alt='';
+    avatar.src=src;
+    icon.replaceChildren(avatar);
+  }
 
   function syncActivePanelDataset() {
     const vp = document.getElementById('viewport');
@@ -18616,7 +18651,7 @@ lines:
 
   document.getElementById('hubOpenFilterStudio').addEventListener('click', () => {
     setActiveHub(null);
-    activateDrawerTab('filters', 'Rei · Gemini — Hậu kỳ & Ánh sáng');
+    activateDrawerTab('filters', 'Rei · Hậu kỳ & Ánh sáng');
     setDrawerOpen(true);
   });
   document.getElementById('hubResetGraphics').addEventListener('click', () => {
@@ -18668,7 +18703,7 @@ lines:
 
   document.getElementById('hubOpenRigStudio').addEventListener('click', () => {
     setActiveHub(null);
-    activateDrawerTab('rig', 'Shiro · Claude — Studio 32 lớp');
+    activateDrawerTab('rig', 'Shiro · Studio 32 lớp');
     setDrawerOpen(true);
   });
   document.getElementById('hubResetRig').addEventListener('click', () => {
@@ -18728,7 +18763,7 @@ lines:
   document.getElementById('npUploadBtn').addEventListener('click', () => audioFileInput.click());
   document.getElementById('npLyricTabBtn').addEventListener('click', () => {
     setActiveHub(null);
-    activateDrawerTab('lyrics', 'Cinnamley · GPT — Lyric & Đồng bộ');
+    activateDrawerTab('lyrics', 'Cin · Lyric & Đồng bộ');
     setDrawerOpen(true);
   });
   npSeek.addEventListener('pointerdown', () => { npSeeking = true; });

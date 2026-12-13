@@ -418,3 +418,27 @@ test('Anti-AI-Slop UI invariants: no pill-in-pill Solo bar, no purple-cyan mode 
 
 
 
+
+test('Room return masks the frame swap without a reverse zoom, shake or overlays', () => {
+  for (const char of ['left','right']) for (const fps of [18,30,60,144]) for (const reducedMotion of [true,false]) {
+    const st=createSoloTransitionState();
+    startSoloTransition(st,char,null,{reducedMotion});
+    let swaps=0, previous=0;
+    for(let i=0; i<fps*2; i++){
+      const f=stepSoloTransition(st,1/fps,{reducedMotion});
+      if(f.shouldSwap){
+        swaps++;
+        assert.equal(previous,1);
+        assert.equal(f.veilAlpha,1);
+      }
+      assert.ok(f.swapped ? f.veilAlpha<=previous : f.veilAlpha>=previous);
+      for(const key of ['inBgZoom','inCharZoom','outZoom','outPanY','inRoll','outRoll','inCharLiftY','ribbonAlpha','bannerAlpha','scopeBoost','shutterBlurZoom']){
+        assert.equal(f[key],0,key);
+      }
+      previous=f.veilAlpha;
+    }
+    assert.equal(swaps,1);
+    assert.equal(previous,0);
+    assert.equal(st.active,false);
+  }
+});
