@@ -903,6 +903,12 @@ test('Music Section Director transitions calm -> build -> drop_show, enforces Dr
   assert.equal(rmFx.glitchBoost, 0, 'Reduced motion must zero Drop Show glitch boost');
 
   // 4. Local settings serialization / deserialization with range clamping & corruption resilience
+  const detailDefaults = { fxDetail: 0.55 };
+  for (const [input, expected] of [[-1, 0], [0.7, 0.7], [2, 1]]) {
+    const saved = helpers.serializeUserSettings({ fxDetail: input }, {});
+    assert.equal(helpers.deserializeUserSettings(saved, detailDefaults).cfg.fxDetail, expected);
+  }
+  assert.equal(helpers.deserializeUserSettings(JSON.stringify({v:1,cfg:{}}), detailDefaults).cfg.fxDetail, 0.55);
   const json = helpers.serializeUserSettings(
     { nightTheme: false, glow: 1.35, lyricOffsetMs: -225, autoDirector: false, dropShowIntensity: 1.25, fxFisheye: 0.9 },
     {
