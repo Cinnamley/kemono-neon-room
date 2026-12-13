@@ -222,7 +222,7 @@ test('SOLO_EYE_RIG eye-socket narrowing deforms solo portrait eyes cleanly witho
   }
 });
 
-test('Cin solo slot stays disabled with backup layers on disk while Main Room Cin and Shiro/Rei solo pipelines retain full parity', () => {
+test('Cin solo uses all ten supplied layers while Main Room Cin and Shiro/Rei solo pipelines retain full parity', () => {
   const vpDeclIdx = html.indexOf("const vpNode = document.getElementById('viewport');");
   const enterIdx = html.indexOf('function enterSoloCharacter(charKey)');
   assert.ok(vpDeclIdx > 0 && enterIdx > vpDeclIdx, 'vpNode must be declared before enterSoloCharacter');
@@ -232,14 +232,16 @@ test('Cin solo slot stays disabled with backup layers on disk while Main Room Ci
     'vpNode should not be shadowed/re-declared later in the script'
   );
 
-  // Only the song and empty room background are used while the solo rig is disabled.
   const used = [...html.matchAll(/assets\/cin\/([\w.-]+)/g)].map(m => m[1]);
-  assert.deepEqual([...new Set(used)].sort(), ['bg.webp','good-riddance.mp3']);
-  assert.equal(html.includes('data-solo-switch="center"'), false, 'Scene bar must not show Cin solo switch button while empty');
-  assert.equal(html.includes('soloCinFx'), false, 'Removed soloCinFx must not be referenced');
+  assert.ok(html.includes('data-solo-switch="center"'));
   const soloRegistry = extractSlice('const SOLO_CHARACTER_SCENES = {', 'left: {');
-  assert.ok(soloRegistry.includes('enabled: false'), 'Cin solo slot must be disabled');
-  assert.ok(soloRegistry.includes('layers: []'), 'Cin solo slot layers must be empty');
+  assert.ok(soloRegistry.includes('enabled: true'));
+  assert.ok(soloRegistry.includes('layers: CIN_LAYERS'));
+  assert.ok(html.includes('CIN_LAYERS.map'));
+  for (const id of ['bg','signature','halo','head','body','blink','bangs','plush','wings_hair','x_glitch']) {
+    assert.ok(used.includes('layer_cin_'+id+'.webp'));
+    assert.ok(html.includes("part('"+id+"'"));
+  }
 
   // Main Room Cin assets & layers must stay 100% preserved
   for (const mainAsset of [

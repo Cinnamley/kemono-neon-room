@@ -1854,6 +1854,7 @@
     <span class="solo-bar-divider" aria-hidden="true"></span>
     <div class="solo-char-switcher" role="group" aria-label="Chọn nhân vật riêng">
       <button type="button" class="solo-char-chip" data-solo-switch="left" title="Shiro · Mưa Đêm & Đèn Sao (← / →)"><img src="assets/shiro/shiro_avatar.webp" alt="Shiro" />Shiro</button>
+      <button type="button" class="solo-char-chip" data-solo-switch="center" title="Cin · Trăng tím"><img src="assets/cin/cin_avatar.webp" alt="" />Cin</button>
       <button type="button" class="solo-char-chip" data-solo-switch="right" title="Rei · Ánh Trăng & Chuông Gió (← / →)"><img src="assets/rei/rei_avatar.webp" alt="Rei" />Rei</button>
     </div>
     <span class="solo-bar-divider solo-only" aria-hidden="true"></span>
@@ -6544,8 +6545,137 @@ lines:
   const gl = glCanvas.getContext('webgl2', {
     alpha: false, antialias: true, premultipliedAlpha: false, powerPreference: 'high-performance'
   }) || glCanvas.getContext('webgl', { alpha: false, antialias: true });
+  const CIN_ART = [
+        { id: 'solo_cin_bg',         label: 'Cin Solo — Phòng đêm mưa & Cửa sổ neon',  tag: 'BG',    gx: 20, gy: 14, box: [0.0, 0.0, 1.0, 1.0],         src: 'assets/cin/layer_cin_bg.webp' },
+        { id: 'solo_cin_signature',  label: 'Cin Solo — Chữ ký neon Cin & Mèo pixel',   tag: 'NEON',  gx: 14, gy: 12, box: [0.01375, 0.12333, 0.25, 0.45778],  src: 'assets/cin/layer_cin_signature.webp' },
+        { id: 'solo_cin_wings_hair', label: 'Cin Solo — Cánh thiên thần & Tóc sau',     tag: 'HAIR',  gx: 44, gy: 32, box: [0.0, 0.04, 1.0, 1.0], src: 'assets/cin/layer_cin_wings_hair.webp' },
+        { id: 'solo_cin_halo',       label: 'Cin Solo — Vòng hào quang neon',           tag: 'HALO',  gx: 16, gy: 10, box: [0.45687, 0.0, 0.73687, 0.16667],       src: 'assets/cin/layer_cin_halo.webp' },
+        { id: 'solo_cin_body',       label: 'Cin Solo — Áo hoodie cyber & Tai nghe',    tag: 'BODY',  gx: 36, gy: 24, box: [0.0, 0.45556, 0.96875, 1.0],       src: 'assets/cin/layer_cin_body.webp' },
+        { id: 'solo_cin_head',       label: 'Cin Solo — Đầu, Tai mèo & Mắt dị sắc',     tag: 'HEAD',  gx: 48, gy: 42, box: [0.43, 0.0, 0.99562, 0.58778],       src: 'assets/cin/layer_cin_head.webp' },
+        { id: 'solo_cin_blink',      label: 'Cin Solo — Mí mắt nhắm dịu êm',            tag: 'BLINK', gx: 24, gy: 16, box: [0.57375, 0.31556, 0.81937, 0.52222],      src: 'assets/cin/layer_cin_blink.webp' },
+        { id: 'solo_cin_bangs',      label: 'Cin Solo — Tóc mái & Kẹp Cinnamoroll',     tag: 'HAIR',  gx: 28, gy: 22, box: [0.48063, 0.09778, 0.93125, 0.58667],      src: 'assets/cin/layer_cin_bangs.webp' },
+        { id: 'solo_cin_plush',      label: 'Cin Solo — Gấu bông Cinnamoroll',          tag: 'PLUSH', gx: 24, gy: 18, box: [0.44438, 0.60556, 0.73438, 0.80222],      src: 'assets/cin/layer_cin_plush.webp' },
+        { id: 'solo_cin_x_glitch',   label: 'Cin Solo — Hiệu ứng glitch tím cyber',     tag: 'NEON',  gx: 20, gy: 16, box: [0.0, 0.0, 1.0, 1.0],   src: 'assets/cin/layer_cin_x_glitch.webp' }
+      ];
+  // Artboard pixels. Cut once before upload, keep the shared root slightly
+  // overlapped so subpixel filtering never reveals the room through a joint.
+  const cinCuts = {
+    wings_hair: [
+      ['wing_l','Cánh trái', [0,346,558,900], [[-10,346],[545,346],[545,468],[476,542],[375,758],[375,900],[-10,900]]],
+      ['wing_r','Cánh phải',[1500,165,1600,565], [[1514,165],[1610,165],[1610,565],[1548,547],[1547,485],[1547,327]]]
+    ],
+    head: [
+      ['ear_l','Tai trái',[688,92,896,302], [[688,120],[855,120],[855,143],[797,209],[749,284],[688,268]]],
+      ['ear_r','Tai phải',[1080,0,1410,204], [[1080,-12],[1410,-12],[1390,191],[1303,145],[1120,95]]]
+    ]
+  };
+  function splitCinLayer(d) {
+    const cuts=cinCuts[d.id.slice(9)];
+    if(!cuts) return [d];
+    const origin=[Math.round(d.box[0]*1600),Math.round(d.box[1]*900)];
+    const parts=cuts.map(([key,name,[x,y,r,b],path])=>({
+      id:'solo_cin_'+key,label:'Cin Solo — '+name,tag:key.startsWith('ear')?'EAR':'WING',
+      gx:24,gy:18,box:[x/1600,y/900,r/1600,b/900],src:d.src,
+      cut:{origin,x,y,w:r-x,h:b-y,paths:[path]}
+    }));
+    return [...parts,{...d,label:d.id.endsWith('head')?'Cin Solo — Mặt':'Cin Solo — Tóc sau',
+      cut:{origin,base:true,paths:cuts.map(([key,,,path])=>path.map(([x,y])=>[
+        x+(key==='wing_l'?-5:key==='wing_r'?3:key==='ear_l'?-4:0),
+        y-(key==='ear_r'?6:0)
+      ]))}}];
+  }
+  function cinTexture(d,image){
+    const m=d.cut;
+    if(!m)return image;
+    const out=document.createElement('canvas');
+    out.width=m.w||image.naturalWidth;out.height=m.h||image.naturalHeight;
+    const g=out.getContext('2d');
+    const [ox,oy]=m.origin;
+    const x=m.x??ox,y=m.y??oy;
+    g.beginPath();
+    if(m.base)g.rect(0,0,out.width,out.height);
+    for(const path of m.paths){
+      g.moveTo(path[0][0]-x,path[0][1]-y);
+      for(const [u,v] of path.slice(1))g.lineTo(u-x,v-y);
+      g.closePath();
+    }
+    g.clip('evenodd');
+    g.drawImage(image,ox-x,oy-y);
+    return out;
+  }
+  const CIN_LAYERS=CIN_ART.flatMap(splitCinLayer);
+  const cinPoseState={};
+  function tapCin(u,v){
+    const key = v<.32 && u>.43 && u<.54 ? 'ear_l'
+      : v<.21 && u>.686 && u<.88 ? 'ear_r'
+      : v>.59 && v<.81 && u>.44 && u<.74 ? 'plush'
+      : u<.33 && v>.39 ? 'wing_l' : u>.95 ? 'wing_r'
+      : v<.15 ? 'halo' : 'nod';
+    cinPoseState[key+'Kick']=1;
+  }
+  // Critically damped local joint targets. Rotations are in artwork pixels,
+  // independent of viewport aspect ratio. Children inherit the neck transform.
+  function cinPose(s,t,dt,beat,voice,high,touch,tilt,wind,reduced,breathing=1){
+    const step=Math.min(.065,Math.max(0,dt));
+    function joint(key,target,speed,impulse){
+      const k=key+'Kick', pulse=s[k]||0;
+      s[k]=reduced?0:pulse*Math.exp(-step*5);
+      const prev=s[key]||0, vel=s[key+'V']||0;
+      const goal=target+impulse*pulse;
+      const delta=prev-goal, j=vel+speed*delta, decay=Math.exp(-speed*step);
+      s[key+'V']=reduced?0:(vel-speed*j*step)*decay;
+      return s[key]=reduced?0:goal+(delta+j*step)*decay;
+    }
+    const breath=joint('breath',(Math.sin(t*1.45)*2.2-voice*1.4)*breathing,9,0);
+    const nod=joint('nod',beat*3+touch*2,15,8);
+    const neck=joint('neck',Math.sin(t*.83)*.006+tilt*.46,9,0);
+    const sway=joint('sway',wind*(Math.sin(t*1.2)*.009-neck*.55+high*.008),6,0);
+    const hug=joint('plush',.25*beat+.36*touch+.14*voice,14,1);
+    const halo=joint('halo',3*Math.sin(t*1.28)-beat*3,10,-9);
+    const local={
+      ear_l:[806,198,joint('ear_l',-.015*Math.sin(2*t)-.031*high,21,-.105)],
+      ear_r:[1240,129,joint('ear_r',.012*Math.sin(1.77*t+.6)+.026*high,18,.095)],
+      wing_l:[470,554,joint('wing_l',.013*Math.sin(t*1.1)+.013*voice,6,.045)],
+      wing_r:[1549,405,joint('wing_r',-.009*Math.sin(t*1.1-.35)-.009*voice,7,-.025)],
+      plush:[945,686,hug*.026],halo:[960,83,neck*.38]
+    };
+    const face=[1100,482,neck];
+    const bones={
+      head:[face],blink:[face],bangs:[face],ear_l:[local.ear_l,face],ear_r:[local.ear_r,face],
+      wing_l:[local.wing_l],wing_r:[local.wing_r],halo:[local.halo],plush:[local.plush],
+      wings_hair:[[1100,482,neck*.8]]
+    };
+    for(const chain of Object.values(bones))for(const pivot of chain){
+      pivot[3]=Math.cos(pivot[2]);pivot[4]=Math.sin(pivot[2]);
+    }
+    function point(id,u,v){
+      let x=u*1600,y=v*900;
+      const chain=bones[id]||[];
+      if(id==='bangs'){
+        // Only free ends swing. Keep the two hair clips registered to the skull.
+        const tips=smoothstep(.34,.56,v);
+        x+=tips*sway*(u<.61?340:u>.78?245:105);
+      }
+      if(id==='wings_hair')x+=sway*410*smoothstep(.39,.76,v)*(1-smoothstep(.86,1,u));
+      if(id==='body')y+=breath*smoothstep(.39,.63,u)*(1-smoothstep(.58,.83,v));
+      if(id==='plush'){y+=breath*.6-3*hug-(y-693)*.07*hug;x+=(x-945)*.025*hug}
+      if(id==='halo')y+=halo;
+      for(const [px,py,angle,c,sn] of chain){
+        const dx=x-px,dy=y-py;
+        let w=1;
+        if(id.startsWith('ear_') && px!==1100) w=smoothstep(15,113,Math.hypot(dx,dy));
+        if(id==='wing_l') w=1-smoothstep(308,485,x);
+        if(id==='wing_r') w=1-smoothstep(250,458,y);
+        x+=w*((c-1)*dx-sn*dy);
+        y+=w*(sn*dx+(c-1)*dy);
+      }
+      if(chain.includes(face))y+=breath+nod;
+      if(id==='wings_hair')y+=breath*.7+nod*.65;
+      return [x/1600,y/900];
+    }
+    return {point,bones,breath,nod,sway,hug,halo};
+  }
   if (!gl) {
-    const CIN_LITE_LAYERS=[{id:"solo_cin_bg",src:"assets/cin/bg.webp",box:[0,0,1,1]}];
     // Canvas playback on systems without a WebGL context.
     const track=BUILTIN_TRACKS.find(x=>x.id==='riddance');
     const lines=parseEnhancedLrc(track.lyrics);
@@ -6564,23 +6694,58 @@ lines:
     stage.append(surface,controls);
     document.body.replaceChildren(stage);
     const c=surface.getContext('2d');
-    const layers=CIN_LITE_LAYERS.map(d=>{
-      const image=new Image(); image.src=d.src;
-      return {...d,image};
+    const layers=CIN_LAYERS.map(d=>{
+      const image=new Image(), layer={...d,image:null};
+      image.onload=()=>{layer.image=cinTexture(d,image)};
+      image.src=d.src;
+      return layer;
     });
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    surface.addEventListener('pointerdown',e=>{
+      const box=surface.getBoundingClientRect();
+      tapCin((e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height);
+    });
     let prev=-100;
     function paint(ms){
       requestAnimationFrame(paint);
       if(ms-prev<32)return;
-      prev=ms;
+      const dt=(ms-prev)/1000;prev=ms;
       const now=player.currentTime,time=still?0:ms/1000;
       const line=lines.find(l=>l.start<=now && now<l.end);
       const beat=player.paused||still?0:Math.exp(-(now%.375)*11);
+      const pose=cinPose(cinPoseState,time,dt,beat,line && !player.paused ? .45 : 0,beat,0,0,1,still);
       c.clearRect(0,0,1536,864);
       for(const layer of layers){
-        if(!layer.image.naturalWidth)continue;
-        c.drawImage(layer.image,0,0,1536,864);
+        if(!layer.image)continue;
+        const [x,y]=layer.box;
+        const id=layer.id.slice(9);
+        c.save();
+        c.scale(.96,.96);
+        if(id==='signature')c.globalAlpha=line?0:1;
+        if(id==='blink')c.globalAlpha=Math.max(0,1-Math.abs(time%4.4-2.1)*9);
+        if(id==='x_glitch')c.globalAlpha=.54+.46*beat;
+        const chain=pose.bones[id]||[];
+        if(['head','blink','bangs','ear_l','ear_r'].includes(id))c.translate(0,pose.breath+pose.nod);
+        if(id==='wings_hair')c.translate(0,pose.breath*.7+pose.nod*.65);
+        if(id==='halo')c.translate(0,pose.halo);
+        for(let i=chain.length-1;i>=0;i--){
+          const [px,py,angle]=chain[i];
+          c.translate(px,py);
+          c.rotate(i===0 && (id.startsWith('ear_')||id.startsWith('wing_'))?angle*.52:angle);
+          c.translate(-px,-py);
+        }
+        if(id==='bangs'){
+          c.translate(1100,205);
+          c.rotate(-pose.sway*.30);
+          c.translate(-1100,-205);
+        }
+        if(id==='plush'){
+          c.translate(945,693+pose.breath*.6-3*pose.hug);
+          c.scale(1+.025*pose.hug,1-.07*pose.hug);
+          c.translate(-945,-693);
+        }
+        c.drawImage(layer.image,Math.round(x*1600),Math.round(y*900));
+        c.restore();
       }
       if(line){
         const words=line.words;
@@ -7226,10 +7391,11 @@ lines:
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      const source=def.cut?cinTexture(def,img):img;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
       mesh.tex = tex;
-      mesh.texW = img.naturalWidth || 512;
-      mesh.texH = img.naturalHeight || 512;
+      mesh.texW = source.width;
+      mesh.texH = source.height;
       loadedCount++;
     };
     img.src = src;
@@ -7241,16 +7407,16 @@ lines:
 
   // =========================================================================
   // 1B. DEDICATED SOLO CHARACTER SCENES (Double-click character to enter)
-  //     Extensible registry: Shiro & Rei active; Cin solo slot left empty for new assets
+  //     Extensible registry: Shiro, Cin and Rei
   // =========================================================================
   const SOLO_CHARACTER_SCENES = {
     center: {
       id: 'cin',
       name: 'Cin',
-      subtitle: 'Đang làm mới asset',
-      avatar: '',
-      enabled: false,
-      layers: []
+      subtitle: 'Nhân vật riêng',
+      avatar: 'assets/cin/cin_avatar.webp',
+      enabled: true,
+      layers: CIN_LAYERS
     },
     left: {
       id: 'shiro',
@@ -7294,7 +7460,7 @@ lines:
 
   const SOLO_TRANSITION_META = {
     left:   { id: 'shiro', name: 'SHIRO', subtitle: 'Mưa Đêm & Đèn Sao',      rgb: '249, 168, 212', focusU: 0.62, focusV: 0.42, roomU: 0.23, roomV: 0.48, order: 0, motif: 'star' },
-    center: { id: 'cin',   name: 'CIN',   subtitle: 'Thiên Sứ Cyber',         rgb: '125, 211, 252', focusU: 0.50, focusV: 0.46, roomU: 0.50, roomV: 0.40, order: 1, motif: 'diamond' },
+    center: { id: 'cin',   name: 'CIN',   subtitle: 'Thiên Sứ Cyber',         rgb: '125, 211, 252', focusU: 0.695, focusV: 0.423, roomU: 0.50, roomV: 0.40, order: 1, motif: 'diamond' },
     right:  { id: 'rei',   name: 'REI',   subtitle: 'Ánh Trăng & Chuông Gió', rgb: '192, 132, 252', focusU: 0.62, focusV: 0.46, roomU: 0.78, roomV: 0.48, order: 2, motif: 'petal' },
     room:   { id: 'room',  name: 'KEMONO NEON ROOM', subtitle: 'Phòng Chính 32 Lớp', rgb: '196, 181, 253', focusU: 0.50, focusV: 0.48, roomU: 0.50, roomV: 0.50, order: 1, motif: 'mote' }
   };
@@ -7713,7 +7879,6 @@ lines:
     });
   }
 
-  // Cin Solo FX slot intentionally left empty — ready for new custom assets
 
   // Dedicated Rei Solo interactive springs, Moonlight mode & sakura/butterfly VFX pool
   const soloReiFx = {
@@ -7950,6 +8115,7 @@ lines:
   const soloSideXBtn = document.getElementById('soloSideXBtn');
   function syncSoloModeButton(charKey) {
     if (!soloSideXBtn) return;
+    soloSideXBtn.style.display=charKey==='center'?'none':'';
     if (charKey === 'right') {
       soloSideXBtn.textContent = 'Trăng Tím';
       soloSideXBtn.title = 'Bật/tắt chế độ Ánh Trăng & Đàn Bướm';
@@ -7991,7 +8157,6 @@ lines:
     });
   }
 
-  // Cin Solo interactive hotspots & bursts intentionally left empty — ready for new custom assets
 
   // Dedicated WebGL Depth-Plane Mesh for Zero-Shadow Editorial Lyrics (occluded by Cin/Shiro/Rei!)
   const lyricTex = gl.createTexture();
@@ -9520,10 +9685,10 @@ lines:
       ]
     },
     center: {
-      tilt: -0.315, // Cin close-up portrait eye line
+      tilt: -0.246, // Cin close-up portrait eye line
       eyes: [
-        { cx: 0.435, cy: 0.485, rx: 0.034, ry: 0.038, closeBias: 0.14 },
-        { cx: 0.556, cy: 0.415, rx: 0.034, ry: 0.038, closeBias: 0.14 }
+        { cx: 0.633, cy: 0.440, rx: 0.034, ry: 0.038, closeBias: 0.14 },
+        { cx: 0.752, cy: 0.386, rx: 0.034, ry: 0.038, closeBias: 0.14 }
       ]
     },
     right: {
@@ -13248,7 +13413,7 @@ lines:
     if (layerId.startsWith('solo_')) {
       if (layerId.endsWith('_bg') || layerId.endsWith('_signature') || layerId === 'solo_shiro_window_cat') return 0.15;
       if (layerId === 'solo_shiro_fg_leaves' || layerId === 'solo_shiro_lantern' || layerId === 'solo_rei_chime') return 0.38;
-      if (layerId === 'solo_cin_wings_hair' || layerId === 'solo_rei_backhair') return 0.82;
+      if (layerId.startsWith('solo_cin_wing') || layerId === 'solo_rei_backhair') return 0.82;
       if (layerId === 'solo_cin_plush' || layerId === 'solo_shiro_plush') return 0.90;
       if (layerId === 'solo_rei_fg_blossoms') return 1.12;
       return 0.86;
@@ -14879,7 +15044,6 @@ lines:
     reducedMotionMq.addEventListener('change', (e) => { prefersReducedMotion = Boolean(e.matches); });
   }
 
-  // Cin Solo 2D overlay FX intentionally left empty — ready for new custom assets
 
   function renderSoloReiOverlayFX(W, H, t, dt, bass, vocal, high, drop) {
     const mb = soloReiFx.moonMix;
@@ -15203,7 +15367,7 @@ lines:
     const unit = n => Math.min(1,Math.max(0,Number(n)||0));
     const delta = Math.max(0,Math.min(.08,dt));
     const side = input.char==='left' ? -1 : input.char==='right' ? 1 : 0;
-    const solo = side!==0;
+    const solo = side!==0 || input.char==='center';
     const mode = Math.round(input.mode);
     const bpm = input.playing && input.confidence>.35 ? Math.max(64,Math.min(176,input.bpm||96)) : 84;
     s.phase = ((s.phase||0)+delta*bpm*Math.PI/480)%(Math.PI*2);
@@ -15218,7 +15382,7 @@ lines:
     const close = mode===3;
     const sweep = mode===2;
     const arc = Math.sin(phase);
-    const swing = solo ? side : 1;
+    const swing = side || 1;
     const targetZoom = close ? .112 : sweep ? .055 : wide ? .014 : input.section==='build' ? .074 : .043;
     const strength = cam*(solo?1:.82);
     const targets = {
@@ -15234,7 +15398,8 @@ lines:
       wind:express*(side<0 ? .024*Math.sin(phase*2)+.012*vocal : .036*Math.sin(phase*3)+.02*treble),
       aura:express*(.26+.46*vocal+.26*treble)
     };
-    const change = s.side!==side;
+    const change = s.side!==side || s.char!==input.char;
+    s.char=input.char;
     for(const key in targets) {
       const motion = key==='x'||key==='y'||key==='roll'||key==='zoom';
       const speed = motion ? (input.hold || !cam ? 7 : 2.5) : key==='ear' ? 13 : key==='hug' ? 4 : 8;
@@ -15909,7 +16074,7 @@ lines:
         const pScale = W / 1400;
         const faceSafeFade = (u, v) => {
           if (soloState.displayChar === 'center') {
-            const d = Math.hypot((u - 0.50) * 1.35, (v - 0.45) * 1.55);
+            const d = Math.hypot((u - 0.695) * 1.35, (v - 0.423) * 1.55);
             return 0.24 + 0.76 * smoothstep(0.14, 0.32, d);
           }
           if (soloState.displayChar === 'right') {
@@ -16038,7 +16203,7 @@ lines:
       const meta = CHAR_META[holdState.lastChar];
       const soloFocusMap = {
         left:   { u: 0.635, v: 0.40 },
-        center: { u: 0.500, v: 0.45 },
+        center: { u: 0.695, v: 0.423 },
         right:  { u: 0.635, v: 0.47 }
       };
       const f = (soloState.displayChar && soloFocusMap[soloState.displayChar])
@@ -16555,8 +16720,8 @@ lines:
         char: hit,
         startX: e.clientX,
         startY: e.clientY,
-        startU: u,
-        startV: v,
+        startU: inSoloMode && hit==='center'?cu:u,
+        startV: inSoloMode && hit==='center'?cv:v,
         holdActivated: false,
         timer: null
       };
@@ -16608,6 +16773,10 @@ lines:
               const tapU = press.startU, tapV = press.startV;
               soloState.clickTimer = setTimeout(() => {
                 soloState.clickTimer = null;
+                if (soloState.displayChar === 'center') {
+                  tapCin(tapU,tapV);
+                  return;
+                }
                 if (soloState.displayChar === 'right') {
                   const hs = hitTestSoloReiHotspot(tapU, tapV);
                   if (hs && triggerSoloReiHotspot(hs)) return;
@@ -17039,7 +17208,7 @@ lines:
 
     const shotMotion = advancePortraitShot(portraitShot, {
       char:soloState.displayChar, mode:cfg.shotMode, auto:cfg.autoCam && (cfg.cinemaShotMode==="auto" || !cfg.cinemaMode),
-      expression:soloState.displayChar==='left'?cfg.shiroAct:cfg.reiAct,
+      expression:soloState.displayChar==='center'?1:soloState.displayChar==='left'?cfg.shiroAct:cfg.reiAct,
       reduced:prefersReducedMotion, playing:isAudioPlayingForLife,
       bpm:bpmSnap.bpm, confidence:bpmSnap.confidence, section:directorState.section,
       voice:audioState.vocalEnv*cfg.audio, high:audioState.highEnv*cfg.audio,
@@ -17380,8 +17549,40 @@ lines:
       reducedMotion: prefersReducedMotion
     }, dt);
 
-    // Cin Solo render slot intentionally left empty — ready for new custom assets
-    if (soloState.displayChar === 'right' && meshes.solo_rei_bg && meshes.solo_rei_bg.tex) {
+    if (soloState.displayChar === 'center' && SOLO_CHARACTER_SCENES.center.layers.every(d=>meshes[d.id]?.tex)) {
+      const beat=Math.min(1,audioState.kickHit*A), voice=Math.min(1,vocal);
+      const touch=holdState.vals.center||0;
+      const pulse=Math.min(1,beat*.6+voice*.3+drop*.4);
+      const pose=cinPose(cinPoseState,t,dt,beat,voice,high,touch,
+        mouse.x*.018+shotMotion.tilt+lastSoloMicroLife.headTilt,Hflow,prefersReducedMotion,B);
+      const incoming = lastSoloTrans.inCharZoom+lastSoloTrans.outZoom;
+      const bg=clampLayerTransformForEdges([0,0,1,1],px*.2+soloCinePanX*.24,py*.2+soloCinePanY*.3,1.054+soloBgZoomAdd+incoming*.38,camRoll);
+      const plane=computeSoloCharacterPlane([0,0,1,1],px*.55+soloCinePanX+lastSoloTrans.inCharSlideX-.28*soloCineZoomAdd,py*.5+soloCinePanY+lastSoloTrans.inCharLiftY,1.046+soloCineZoomAdd+incoming,camRoll);
+      Object.assign(lastCharCam,{scale:plane.scale,offX:plane.offX,offY:plane.offY});
+      const still=(u,v)=>[u,v];
+      const bone=id=>(u,v)=>pose.point(id,u,v);
+      const part=(id,fn,light,alpha=1,p=plane)=>updateMesh('solo_cin_'+id,fn,p.offX,p.offY,p.scale,light*cfg.glow,0,0,0,t,0,alpha);
+      part('bg',still,.09+voice*.18,1,bg);
+      part('signature',still,.32+high*.37,lyricFrame ? .03 : .96,bg);
+      drawDepthAtmosPlane(0,bg.offX,bg.offY,bg.scale,t);
+      const neon=soloPrepareLyrics(bg,plane,0,t);
+      part('wing_l',bone('wing_l'),.1+high*.22);
+      part('wing_r',bone('wing_r'),.1+high*.22);
+      part('wings_hair',bone('wings_hair'),.1+high*.22);
+      part('halo',bone('halo'),.42+.88*pulse);
+      part('body',bone('body'),.12+beat*.08);
+      part('ear_l',bone('ear_l'),.11+voice*.13);
+      part('ear_r',bone('ear_r'),.11+voice*.13);
+      part('head',bone('head'),.11+voice*.13);
+      const blink=Math.max(stepBlinkCharacter('center',dt),touch*.95);
+      part('blink',bone('blink'),.11+voice*.13,smoothstep(.08,.81,blink));
+      part('bangs',bone('bangs'),.11+.13*voice);
+      drawDepthAtmosPlane(1,plane.offX,plane.offY,plane.scale,t);
+      part('plush',bone('plush'),.11+pose.hug*.32);
+      part('x_glitch',still,.15+.4*pulse,.48+.52*pulse,bg);
+      soloFinishLyrics(bg,plane,neon,0,t);
+      drawDepthAtmosPlane(2,plane.offX,plane.offY,plane.scale,t);
+    } else if (soloState.displayChar === 'right' && meshes.solo_rei_bg && meshes.solo_rei_bg.tex) {
       // =====================================================================
       // DEDICATED SOLO CHARACTER SCENE: REI (9-Layer Deluxe Live2D Rig)
       // Full Main-Room Parity: 2.5D Rim Lighting + Gobo + 3-Tier Depth Atmos
@@ -18234,7 +18435,7 @@ lines:
         ? { u: 0.635, v: 0.40 }
         : (soloState.displayChar === 'right'
           ? { u: 0.635, v: 0.47 }
-          : (soloState.displayChar === 'center' ? { u: 0.500, v: 0.45 } : null));
+          : (soloState.displayChar === 'center' ? { u: 0.695, v: 0.423 } : null));
       const fMetaPt = soloPostFocus || (holdState.lastChar ? CHAR_META[holdState.lastChar].focus : null);
       if (fMetaPt) {
         const [fpx, fpy] = uvToScreen(fMetaPt.u, fMetaPt.v, zOffX(0.85), zOffY(0.85), zScale(0.85), 1.0, 1.0, false);
@@ -20197,7 +20398,20 @@ lines:
   setAutoDirector(cfg.autoDirector);
   syncCinemaUI();
   applyLyricStyle();
-  selectBuiltinTrack(activeBuiltinTrackId, { autoPlay: false, silent: true });
+  const cinPreview = new URLSearchParams(location.search).get('scene')==='cin';
+  selectBuiltinTrack(cinPreview?'riddance':activeBuiltinTrackId, { autoPlay: false, silent: true });
+  if(cinPreview) {
+    setShowLyrics(true);
+    enterSoloCharacter('center');
+    const play=document.createElement('button');
+    play.type='button';
+    play.textContent='▶   GOOD RIDDANCE';
+    play.style.cssText='position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:#18132de8;border:1px solid #cec3ff90;color:white;padding:13px 24px;font:600 13px system-ui;letter-spacing:2px;border-radius:10px;cursor:pointer;z-index:130';
+    play.onclick=()=>togglePlay();
+    audioEl.addEventListener('playing',()=>play.remove(),{once:true});
+    document.body.append(play);
+    document.querySelectorAll('#soloReturnBtn,[data-solo-switch]:not([data-solo-switch=center])').forEach(el=>el.addEventListener('click',()=>play.remove(),{once:true}));
+  }
 
   suppressSettingsSave = false;
 
