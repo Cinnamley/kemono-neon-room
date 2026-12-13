@@ -222,7 +222,7 @@ test('SOLO_EYE_RIG eye-socket narrowing deforms solo portrait eyes cleanly witho
   }
 });
 
-test('Cin solo slot is cleanly emptied with zero assets/cin refs while Main Room Cin and Shiro/Rei solo pipelines retain full parity', () => {
+test('Cin solo slot stays disabled with backup layers on disk while Main Room Cin and Shiro/Rei solo pipelines retain full parity', () => {
   const vpDeclIdx = html.indexOf("const vpNode = document.getElementById('viewport');");
   const enterIdx = html.indexOf('function enterSoloCharacter(charKey)');
   assert.ok(vpDeclIdx > 0 && enterIdx > vpDeclIdx, 'vpNode must be declared before enterSoloCharacter');
@@ -232,8 +232,9 @@ test('Cin solo slot is cleanly emptied with zero assets/cin refs while Main Room
     'vpNode should not be shadowed/re-declared later in the script'
   );
 
-  // Cin Solo slot must be empty & disabled, with zero lingering assets/cin/ references or solo Cin chip
-  assert.equal(html.includes('assets/cin/'), false, 'index.html must not reference deleted assets/cin/ files');
+  // Only the song and empty room background are used while the solo rig is disabled.
+  const used = [...html.matchAll(/assets\/cin\/([\w.-]+)/g)].map(m => m[1]);
+  assert.deepEqual([...new Set(used)].sort(), ['bg.webp','good-riddance.mp3']);
   assert.equal(html.includes('data-solo-switch="center"'), false, 'Scene bar must not show Cin solo switch button while empty');
   assert.equal(html.includes('soloCinFx'), false, 'Removed soloCinFx must not be referenced');
   const soloRegistry = extractSlice('const SOLO_CHARACTER_SCENES = {', 'left: {');
@@ -254,8 +255,7 @@ test('Cin solo slot is cleanly emptied with zero assets/cin refs while Main Room
     assert.ok(fs.existsSync(path.resolve(process.cwd(), mainAsset)), `Main Room Cin file ${mainAsset} must exist on disk`);
   }
   const cinDir = path.resolve(process.cwd(), 'assets/cin');
-  const remainingCinAssets = fs.existsSync(cinDir) ? fs.readdirSync(cinDir) : [];
-  assert.equal(remainingCinAssets.length, 0, 'assets/cin/ should have zero solo asset files remaining');
+  for (const file of used) assert.ok(fs.statSync(path.join(cinDir, file)).size > 0);
 
   // Hoisted environment pipeline runs strictly BEFORE solo scene render branches
   const soloStartIdx = html.indexOf("if (soloState.displayChar === 'right' && meshes.solo_rei_bg");

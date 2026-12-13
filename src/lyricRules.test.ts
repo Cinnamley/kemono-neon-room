@@ -1585,7 +1585,7 @@ test('26. cozy ambient soundscape mixer, drowsy night-owl companion cycle, Kemon
 });
 
 test('27. Test Track #3 (INTERNET PUPSTAR feat. pawcord) word sync, silence breaks, quotes, whisper layers & stutter glitch FX', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 4, 'Expected 4 built-in test tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 5, 'Expected 5 built-in test tracks');
   const pupTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'pupstar');
   assert.ok(pupTrack, 'Expected built-in pupstar track in BUILTIN_TRACKS');
   assert.equal(pupTrack.index, 3);
@@ -2354,7 +2354,7 @@ test('33. True 4-Tier Per-Layer Optical DOF (CoC math, focus pull, aspect-correc
 });
 
 test('34. Test Track #4 (LIVE & LEARN Interlude) word-level sync, speedcore drop silence break, embedded cover & filename auto-match', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 4, 'Expected 4 built-in tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 5, 'Expected 5 built-in tracks');
   const llTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'livelearn');
   assert.ok(llTrack, 'Expected built-in livelearn track in BUILTIN_TRACKS');
   assert.equal(llTrack.index, 4);
@@ -2587,3 +2587,19 @@ test('depth-interleaved 3D atmosphere & window cloud-shadow gobo: 3 tiers, face-
 
 
 
+
+test('GOOD RIDDANCE matches local audio, preserves word times and both instrumental breaks',()=>{
+  const track=helpers.matchBuiltinTrackByTitle('fur：trash, Miko Kailaste - GOOD RIDDANCE.mp3');
+  assert.equal(track.index,5);
+  assert.ok(fs.statSync(track.src).size>1000000);
+  assert.equal(track.lyrics,fs.readFileSync('assets/cin/good-riddance.lrc','utf8'));
+  const lines=helpers.parseEnhancedLrc(track.lyrics);
+  const words=lines.flatMap((line:any)=>line.words);
+  assert.ok(words.length>150);
+  for (const [i,w] of words.entries()){
+    assert.ok(w.start>=0 && w.start<w.end && w.end<=track.durationSec);
+    if(i) assert.ok(w.start>words[i-1].start);
+  }
+  for(const gap of [70,170,228]) assert.ok(!lines.some((ln:any)=>ln.start<=gap && ln.end>gap));
+  assert.ok(lines.some((ln:any)=>Math.abs(ln.start-131.76)<.01));
+});
