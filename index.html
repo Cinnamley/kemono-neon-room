@@ -2087,6 +2087,18 @@
 
     <div class="we-sliders">
       <div class="we-slider-row">
+        <div class="we-slider-top"><span>Camera · Góc máy</span><span class="we-slider-val" id="hubValShotMode">Theo nhạc</span></div>
+        <input type="range" aria-label="Camera · Góc máy" id="hubSlShotMode" min="0" max="3" step="1" value="1" />
+      </div>
+      <div class="we-slider-row">
+        <div class="we-slider-top"><span>Shiro · Cử chỉ &amp; sao</span><span class="we-slider-val" id="hubValShiroAct">85%</span></div>
+        <input type="range" aria-label="Shiro · Cử chỉ &amp; sao" id="hubSlShiroAct" min="0" max="1" step="0.05" value="0.85" />
+      </div>
+      <div class="we-slider-row">
+        <div class="we-slider-top"><span>Rei · Cử chỉ &amp; cánh hoa</span><span class="we-slider-val" id="hubValReiAct">85%</span></div>
+        <input type="range" aria-label="Rei · Cử chỉ &amp; cánh hoa" id="hubSlReiAct" min="0" max="1" step="0.05" value="0.85" />
+      </div>
+      <div class="we-slider-row">
         <div class="we-slider-top"><span>Độ sâu Parallax 2.5D</span><span class="we-slider-val" id="hubValParallax">1.00</span></div>
         <input type="range" id="hubSlParallax" min="0" max="2" step="0.05" value="1.0" />
       </div>
@@ -2290,6 +2302,18 @@
           <div class="section-label">Thông số Rig &amp; Môi trường</div>
 
           <div class="slider-item">
+            <div class="slider-top"><span>Camera · Góc máy</span><span class="slider-val" id="valShotMode">Theo nhạc</span></div>
+            <input type="range" aria-label="Camera · Góc máy" id="slShotMode" min="0" max="3" step="1" value="1" />
+          </div>
+      <div class="slider-item">
+            <div class="slider-top"><span>Shiro · Cử chỉ &amp; sao</span><span class="slider-val" id="valShiroAct">85%</span></div>
+            <input type="range" aria-label="Shiro · Cử chỉ &amp; sao" id="slShiroAct" min="0" max="1" step="0.05" value="0.85" />
+          </div>
+      <div class="slider-item">
+            <div class="slider-top"><span>Rei · Cử chỉ &amp; cánh hoa</span><span class="slider-val" id="valReiAct">85%</span></div>
+            <input type="range" aria-label="Rei · Cử chỉ &amp; cánh hoa" id="slReiAct" min="0" max="1" step="0.05" value="0.85" />
+          </div>
+      <div class="slider-item">
             <div class="slider-top"><span>Độ sâu Parallax 2.5D</span><span class="slider-val" id="valParallax">1.00</span></div>
             <input type="range" id="slParallax" min="0" max="2" step="0.05" value="1.0" />
           </div>
@@ -2772,6 +2796,9 @@
   };
 
   const cfg = {
+    shotMode: 1,
+    shiroAct: 0.85,
+    reiAct: 0.85,
     prismRoom: 0.85,
     wordTrail: 0.85,
     ...FX_PRESETS.aurora,
@@ -9976,6 +10003,9 @@ lines:
     fxCinematic:       { type: 'number', min: 0, max: 2 },
     fxDof:             { type: 'number', min: 0, max: 2 },
     fxRimLight:        { type: 'number', min: 0, max: 2 },
+    shotMode: { type: 'number', min: 0, max: 3 },
+    shiroAct: { type: 'number', min: 0, max: 1 },
+    reiAct: { type: 'number', min: 0, max: 1 },
     prismRoom: { type: 'number', min: 0, max: 1 },
     wordTrail: { type: 'number', min: 0, max: 1 },
     fxAurora:          { type: 'number', min: 0, max: 1 },
@@ -15000,6 +15030,99 @@ lines:
     fxCtx.restore();
   }
 
+  // All offsets are in normalized scene coordinates, before per-layer edge guards.
+  function advancePortraitShot(s, input, dt) {
+    const unit = n => Math.min(1,Math.max(0,Number(n)||0));
+    const delta = Math.max(0,Math.min(.08,dt));
+    const side = input.char==='left' ? -1 : input.char==='right' ? 1 : 0;
+    const solo = side!==0;
+    const mode = Math.round(input.mode);
+    const bpm = input.playing && input.confidence>.35 ? Math.max(64,Math.min(176,input.bpm||96)) : 84;
+    s.phase = ((s.phase||0)+delta*bpm*Math.PI/480)%(Math.PI*2);
+    const phase=s.phase;
+    const relax=1-unit(input.hold);
+    const cam = mode && input.auto && !input.reduced ? relax*(input.lyric?.68:1) : 0;
+    const express = solo && !input.reduced ? unit(input.expression)*relax : 0;
+    const vocal = input.playing ? unit(input.voice) : 0;
+    const kick = input.playing ? unit(input.kick) : 0;
+    const treble = input.playing ? unit(input.high) : 0;
+    const wide = input.section==='drop_show'||input.section==='peak';
+    const close = mode===3;
+    const sweep = mode===2;
+    const arc = Math.sin(phase);
+    const swing = solo ? side : 1;
+    const targetZoom = close ? .112 : sweep ? .055 : wide ? .014 : input.section==='build' ? .074 : .043;
+    const strength = cam*(solo?1:.82);
+    const targets = {
+      zoom:strength*(targetZoom+(close?.009:.013)*(1-Math.cos(phase))+.012*vocal),
+      x:strength*swing*((sweep?.064:close?.013:.032)*arc+.008*unit(Math.abs(input.pan))*Math.sign(input.pan||0)),
+      y:strength*((solo?-.014:0)+.011*Math.sin(phase*2+.55)-.006*vocal),
+      roll:strength*swing*(sweep?.008:.003)*Math.sin(phase+.52),
+      tilt:express*(side<0 ? -.022*vocal+.012*Math.sin(phase*2) : .018*Math.sin(phase*3)+.012*treble),
+      nod:express*(side<0 ? .006*vocal+.003*kick : .007*kick),
+      ear:express*(side<0 ? .036*vocal : .065*treble),
+      hug:side<0 ? express*(.10+.25*vocal+.13*kick) : 0,
+      tail:side>0 ? express*(.05*Math.sin(phase*3-.7)+.052*kick) : 0,
+      wind:express*(side<0 ? .024*Math.sin(phase*2)+.012*vocal : .036*Math.sin(phase*3)+.02*treble),
+      aura:express*(.26+.46*vocal+.26*treble)
+    };
+    const change = s.side!==side;
+    for(const key in targets) {
+      const motion = key==='x'||key==='y'||key==='roll'||key==='zoom';
+      const speed = motion ? (input.hold || !cam ? 7 : 2.5) : key==='ear' ? 13 : key==='hug' ? 4 : 8;
+      const old = change && !motion ? 0 : s[key]||0;
+      s[key]=input.reduced || (!motion && !solo)
+        ? 0 : old+(targets[key]-old)*(-Math.expm1(-delta*speed));
+    }
+    s.side=side;
+    return s;
+  }
+  const portraitShot = {};
+
+  function paintPortraitLights(c,W,H,t,s) {
+    if(!s.side || !s.aura || !cfg.particles || !cfg.filtersMaster || prefersReducedMotion) return;
+    const left=s.side<0;
+    const size=Math.min(W,H);
+    c.save();
+    c.globalCompositeOperation='screen';
+    c.translate(left?0:W,0);
+    c.scale(left?1:-1,1);
+    const tint=left?'#ffc478':'#81e9ff';
+    const glow=c.createRadialGradient(.1*W,.2*H,0,.1*W,.2*H,.39*size);
+    glow.addColorStop(0,tint);
+    glow.addColorStop(1,left?'rgba(255,120,62,0)':'rgba(80,135,255,0)');
+    c.globalAlpha=s.aura*.30;
+    c.fillStyle=glow;
+    c.fillRect(0,0,.1*W+.4*size,.2*H+.4*size);
+    c.strokeStyle=tint;
+    c.fillStyle=left?'#fff2ca':'#d8ffff';
+    for(let i=0;i<9;i++){
+      const p=(t*(left?.058:.094)+i*.618)%1;
+      const x=W*(.04+.18*(i%4)/4+.03*Math.sin(p*6.28+i)+s.x*.32);
+      const y=H*(left?1-p:p);
+      const r=size*(.003+.0015*(i%3))*(1+s.aura*.5);
+      c.save();
+      c.translate(x,y);
+      c.globalAlpha=s.aura*Math.sin(p*Math.PI);
+      if(left){
+        c.rotate(.3*Math.sin(t+i));
+        c.beginPath();
+        for(let k=0;k<8;k++){
+          const a=k*Math.PI/4, d=k%2?r*.34:r*1.55;
+          c.lineTo(Math.cos(a)*d,Math.sin(a)*d);
+        }
+        c.closePath(); c.fill();
+      }else{
+        c.rotate(2*Math.sin(p*5+i));
+        c.beginPath(); c.ellipse(0,0,r*.48,r*1.42,0,0,2*Math.PI); c.fill();
+        c.beginPath(); c.arc(0,0,r*2.1,p*6,p*6+3.7);
+        c.lineWidth=Math.max(1,r*.18); c.stroke();
+      }
+      c.restore();
+    }
+    c.restore();
+  }
+
   // Prism uses the track clock for words and the smoothed analyser for the room.
   function prismWord(time, start, end, voice) {
     if (!(end > start && time >= start && time < end)) return null;
@@ -15126,6 +15249,7 @@ lines:
     const stereoRBoost = 1.0 + audioState.stereoPan * 0.28;
     const dFx = lastDropFx;
 
+    paintPortraitLights(fxCtx,W,H,t,portraitShot);
     paintPrismRoom(fxCtx,W,H,t,audioState,lyricFrame);
     const isSoloView = Boolean(soloState.displayChar);
     if (soloState.displayChar === 'right') {
@@ -16735,8 +16859,17 @@ lines:
     const mainRoomTransPanY = !soloState.displayChar ? (lastSoloTrans.outPanY + lastSoloTrans.inCharLiftY * 0.5) : 0;
     const activeTransRoll = lastSoloTrans.swapped ? lastSoloTrans.inRoll : lastSoloTrans.outRoll;
 
+    const shotMotion = advancePortraitShot(portraitShot, {
+      char:soloState.displayChar, mode:cfg.shotMode, auto:cfg.autoCam && (cfg.cinemaShotMode==="auto" || !cfg.cinemaMode),
+      expression:soloState.displayChar==='left'?cfg.shiroAct:cfg.reiAct,
+      reduced:prefersReducedMotion, playing:isAudioPlayingForLife,
+      bpm:bpmSnap.bpm, confidence:bpmSnap.confidence, section:directorState.section,
+      voice:audioState.vocalEnv*cfg.audio, high:audioState.highEnv*cfg.audio,
+      kick:audioState.kickHit*cfg.audio, pan:audioState.stereoPan, lyric:!!lyricFrame,
+      hold:activeHubId||soloTransState.active ? 1 : holdState.progress
+    },dt);
     const holdIntroPunch = holdState.active ? computeHoldIntroPhase(t - holdState.introStart).camPunch : 0;
-    const baseScale = Math.max(1.045, restBaseScale + holdCam.zoom + holdIntroPunch + lCamZoom + dropFx.camZoom + cineFx.zoom + lastTrackIntro.camZoomOffset + (lastVerseEnv ? lastVerseEnv.camZoomDrift : 0) + mainRoomTransZoom);
+    const baseScale = Math.max(1.045, restBaseScale + holdCam.zoom + holdIntroPunch + lCamZoom + dropFx.camZoom + cineFx.zoom + lastTrackIntro.camZoomOffset + (lastVerseEnv ? lastVerseEnv.camZoomDrift : 0) + mainRoomTransZoom + shotMotion.zoom);
     const px = -mouse.x * 0.054 * P * (1.0 - holdState.progress * 0.45) + shakeX + dropFx.camOffX + lastTrackIntro.camPanX + mainRoomTransPanX;
     const py = mouse.y * 0.036 * P * (1.0 - holdState.progress * 0.45) + shakeY + dropFx.camOffY + mainRoomTransPanY
       - .047*roomLight*(1-holdState.progress);
@@ -16748,12 +16881,12 @@ lines:
       + dropFx.camRoll
       + cineFx.roll
       + lastTrackIntro.camRoll
-      + activeTransRoll;
+      + activeTransRoll + shotMotion.roll;
     const camRoll = Math.max(-0.026, Math.min(0.026, rawCamRoll));
     lastCamRoll = camRoll;
     const zScale = (depth) => baseScale + (depth - 0.65) * (camBreath * 1.15 + dollyKick * 0.90 + holdCam.zoom * 0.24 + lCamZoom * 0.50 + dropFx.camZoom * 0.55 + cineFx.zoom * 0.30 + lastTrackIntro.camZoomOffset * 0.35);
-    const zOffX = (depth) => px * depth + (holdCam.offX + cineFx.offX) * (0.86 + (depth - 0.75) * 0.14) + lCamX * (0.80 + (depth - 0.75) * 0.18);
-    const zOffY = (depth) => py * depth + (holdCam.offY + cineFx.offY) * (0.86 + (depth - 0.75) * 0.14) + lCamY * (0.80 + (depth - 0.75) * 0.18);
+    const zOffX = (depth) => shotMotion.x * (.36+.68*depth) + px * depth + (holdCam.offX + cineFx.offX) * (0.86 + (depth - 0.75) * 0.14) + lCamX * (0.80 + (depth - 0.75) * 0.18);
+    const zOffY = (depth) => shotMotion.y * (.36+.68*depth) + py * depth + (holdCam.offY + cineFx.offY) * (0.86 + (depth - 0.75) * 0.14) + lCamY * (0.80 + (depth - 0.75) * 0.18);
     lastCharCam.offX = zOffX(0.85);
     lastCharCam.offY = zOffY(0.85);
     lastCharCam.scale = zScale(0.85);
@@ -17046,10 +17179,10 @@ lines:
       }
     };
 
-    const soloCinePanX = lCamX * 0.42 + cineFx.offX * 0.30;
-    const soloCinePanY = lCamY * 0.42 + cineFx.offY * 0.30;
-    const soloCineZoomAdd = Math.max(0, lCamZoom * 0.35 + dropFx.camZoom * 0.45 + cineFx.zoom * 0.25 + dollyKick * 0.35 + lastTrackIntro.camZoomOffset * 0.35 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.5 : 0));
-    const soloBgZoomAdd = Math.max(0, dropFx.camZoom * 0.24 + lastTrackIntro.camZoomOffset * 0.22 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.3 : 0));
+    const soloCinePanX = shotMotion.x + lCamX * 0.42 + cineFx.offX * 0.30;
+    const soloCinePanY = shotMotion.y + lCamY * 0.42 + cineFx.offY * 0.30;
+    const soloCineZoomAdd = shotMotion.zoom + Math.max(0, lCamZoom * 0.35 + dropFx.camZoom * 0.45 + cineFx.zoom * 0.25 + dollyKick * 0.35 + lastTrackIntro.camZoomOffset * 0.35 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.5 : 0));
+    const soloBgZoomAdd = shotMotion.zoom*.32 + Math.max(0, dropFx.camZoom * 0.24 + lastTrackIntro.camZoomOffset * 0.22 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.3 : 0));
 
     const soloPulseDrive = soloState.displayChar === 'right'
       ? Math.max(soloReiFx.earPulse || 0, soloReiFx.tailPulse || 0, Math.abs(soloReiFx.chimeVel || 0) * 0.5)
@@ -17103,7 +17236,7 @@ lines:
       soloReiFx.tailPulse *= Math.exp(-dt * 3.0);
       soloReiFx.sigPulse *= Math.exp(-dt * 3.5);
       // Damped harmonic pendulum for glass wind chime (furin) coupled to Unified Room Breeze
-      const breezeTarget = Math.sin(t * 1.15) * 0.052 + Math.sin(t * 2.35) * 0.018 + roomBreeze.waveAt(0.86) * 0.045 + vocal * 0.035;
+      const breezeTarget = shotMotion.wind + Math.sin(t * 1.15) * 0.052 + Math.sin(t * 2.35) * 0.018 + roomBreeze.waveAt(0.86) * 0.045 + vocal * 0.035;
       const chimeAcc = -28.0 * (soloReiFx.chimeAngle - breezeTarget) - 2.6 * soloReiFx.chimeVel;
       soloReiFx.chimeVel += chimeAcc * dt;
       soloReiFx.chimeAngle += soloReiFx.chimeVel * dt;
@@ -17122,11 +17255,11 @@ lines:
 
       const sBreath = (Math.sin(t * 1.08) * 0.0044 + Math.sin(t * 0.48) * 0.0018) * B;
       // Head rests gently on chin-hand pivot (0.615, 0.560) — synced with BPM groove & spring tilt
-      const rHeadRotSolo = (rHeadRot * 0.95 + Math.sin(t * 0.64) * 0.008 + px * 0.036 + sgR.headRot * 1.10 + lastSoloMicroLife.headTilt) * (0.65 + cfg.spring * 0.35);
+      const rHeadRotSolo = (rHeadRot * 0.95 + Math.sin(t * 0.64) * 0.008 + px * 0.036 + sgR.headRot * 1.10 + shotMotion.tilt + lastSoloMicroLife.headTilt) * (0.65 + cfg.spring * 0.35);
       const rHeadShiftX = px * 0.0018 + Math.sin(t * 0.58) * 0.0012;
-      const rHeadShiftY = py * 0.0014 - sBreath * 1.18 + lifeRes.sleepyNod * 0.55 + Math.abs(sgR.headRot || 0) * 0.06 + lastSoloMicroLife.headNod;
+      const rHeadShiftY = shotMotion.nod + py * 0.0014 - sBreath * 1.18 + lifeRes.sleepyNod * 0.55 + Math.abs(sgR.headRot || 0) * 0.06 + lastSoloMicroLife.headNod;
       const rEarLSolo = Math.sin(t * 1.75) * 0.018 + rEarL * 0.46 + Math.max(0, high * 0.022) + soloReiFx.earPulse * 0.065 + holdPet * 0.024 + lastSoloMicroLife.earJoy;
-      const rEarRSolo = Math.cos(t * 1.55 + 0.7) * 0.016 - rEarR * 0.46 + Math.max(0, high * 0.020) + soloReiFx.earPulse * 0.055 + holdPet * 0.022 + lastSoloMicroLife.earJoy;
+      const rEarRSolo = shotMotion.ear + Math.cos(t * 1.55 + 0.7) * 0.016 - rEarR * 0.46 + Math.max(0, high * 0.020) + soloReiFx.earPulse * 0.055 + holdPet * 0.022 + lastSoloMicroLife.earJoy;
       const rHairWave = (0.65 + cfg.hair * 0.55);
       const rBangsSp = springs.rBangs.step((roomBreeze.waveAt(0.68) * 0.0015 - rHeadRotSolo * 0.038 + holdPet * holdState.petDx * 0.0042 - mouse.x * 0.0007) * Hflow, dt);
       const rTailLag = Math.max(-0.08, Math.min(0.08, -springs.rTail.v * 0.024));
@@ -17160,7 +17293,7 @@ lines:
         let cu = u, cv = v - sBreath * (0.78 * pinB);
         const tailW = (1.0 - smoothstep(0.18, 0.42, u)) * smoothstep(0.58, 0.85, v) * pinB;
         if (tailW > 0.01) {
-          const tailSway = (Math.sin(t * 1.45) * 0.024 + rTail * 0.38 + rTailLag + soloReiFx.tailPulse * 0.085) * tailW;
+          const tailSway = (shotMotion.tail + Math.sin(t * 1.45) * 0.024 + rTail * 0.38 + rTailLag + soloReiFx.tailPulse * 0.085) * tailW;
           const [tu, tv] = rotPoint(cu, cv, 0.34, 0.86, tailSway);
           cu = tu; cv = tv - Math.sin(t * 2.2 + u * 12.0) * 0.003 * tailW;
         }
@@ -17282,13 +17415,13 @@ lines:
       soloShiroFx.photoPulse *= Math.exp(-dt * 3.4);
 
       // Damped harmonic pendulum for hanging vintage star lantern coupled to Unified Room Breeze
-      const lanternBreeze = Math.sin(t * 0.95) * 0.036 + Math.sin(t * 1.95) * 0.012 + roomBreeze.waveAt(0.14) * 0.032 + vocal * 0.022;
+      const lanternBreeze = shotMotion.wind + Math.sin(t * 0.95) * 0.036 + Math.sin(t * 1.95) * 0.012 + roomBreeze.waveAt(0.14) * 0.032 + vocal * 0.022;
       const lanternAcc = -18.5 * (soloShiroFx.lanternAngle - lanternBreeze) - 2.3 * soloShiroFx.lanternVel;
       soloShiroFx.lanternVel += lanternAcc * dt;
       soloShiroFx.lanternAngle += soloShiroFx.lanternVel * dt;
 
       // Independent damped harmonic springs for Left & Right Fluffy Lop Bunny Ears (with BPM groove & companion ear twitch!)
-      const earLTarget = Math.sin(t * 1.35) * 0.026 + lEarL * 0.42 + Math.max(0, high * 0.024) + holdPet * 0.042 + lastSoloMicroLife.earJoy - px * 0.024;
+      const earLTarget = shotMotion.ear + Math.sin(t * 1.35) * 0.026 + lEarL * 0.42 + Math.max(0, high * 0.024) + holdPet * 0.042 + lastSoloMicroLife.earJoy - px * 0.024;
       const earRTarget = -Math.cos(t * 1.22 + 0.5) * 0.024 + lEarR * 0.42 - Math.max(0, high * 0.022) - holdPet * 0.040 - lastSoloMicroLife.earJoy - px * 0.024;
       soloShiroFx.earLVel += (-34.0 * (soloShiroFx.earLAngle - earLTarget) - 4.4 * soloShiroFx.earLVel) * dt;
       soloShiroFx.earLAngle += soloShiroFx.earLVel * dt;
@@ -17308,12 +17441,12 @@ lines:
       const sCharPlane = computeSoloCharacterPlane([0.06375, 0.0, 0.93563, 1.0], px * 0.72 + soloCinePanX + trPanX, py * 0.62 + soloCinePanY + trPanY, (1.068 + camBreath * 0.38 + holdPet * 0.026 + soloCineZoomAdd) * trCharZoom, camRoll);
 
       const sBreath = (Math.sin(t * 1.02) * 0.0046 + Math.sin(t * 0.45) * 0.0018) * B;
-      const sqWave = Math.sin(soloShiroFx.plushSquish * Math.PI * 2.5) * soloShiroFx.plushSquish + plushSqV * 0.45;
+      const sqWave = shotMotion.hug + Math.sin(soloShiroFx.plushSquish * Math.PI * 2.5) * soloShiroFx.plushSquish + plushSqV * 0.45;
       const sPlushChinFollow = sqWave * 0.010;
       // Head rests sleepily on bandaged arms pivot (0.625, 0.545) — coupled softly to BPM groove, spring tilt & plush squish
-      const sHeadRot = (lHeadRot * 0.95 + Math.sin(t * 0.58) * 0.008 + px * 0.036 + sgL.headRot * 1.10 + lastSoloMicroLife.headTilt) * (0.65 + cfg.spring * 0.35);
+      const sHeadRot = (lHeadRot * 0.95 + Math.sin(t * 0.58) * 0.008 + px * 0.036 + sgL.headRot * 1.10 + shotMotion.tilt + lastSoloMicroLife.headTilt) * (0.65 + cfg.spring * 0.35);
       const sHeadShiftX = px * 0.0024 + Math.sin(t * 0.52) * 0.0012;
-      const sHeadShiftY = py * 0.0020 - sBreath * 1.28 + sPlushChinFollow + lifeRes.sleepyNod * 0.55 + Math.abs(sgL.headRot || 0) * 0.06 + lastSoloMicroLife.headNod;
+      const sHeadShiftY = shotMotion.nod + py * 0.0020 - sBreath * 1.28 + sPlushChinFollow + lifeRes.sleepyNod * 0.55 + Math.abs(sgL.headRot || 0) * 0.06 + lastSoloMicroLife.headNod;
       const sHairWave = (0.65 + cfg.hair * 0.55);
       const lBangsSp = springs.lBangs.step((roomBreeze.waveAt(0.62) * 0.0014 - sHeadRot * 0.036 + holdPet * holdState.petDx * 0.0042 - mouse.x * 0.0007) * Hflow, dt);
       const shiroBgNeonPre = computeSoloBgNeon();
@@ -18980,6 +19113,9 @@ lines:
   });
 
   const sliderMap = [
+    ['slShotMode', 'valShotMode', 'shotMode', v => ['Gốc','Theo nhạc','Lượn vòng','Cận cảnh'][Math.round(v)]],
+    ['slShiroAct', 'valShiroAct', 'shiroAct', v => Math.round(v*100)+'%'],
+    ['slReiAct', 'valReiAct', 'reiAct', v => Math.round(v*100)+'%'],
     ['slParallax', 'valParallax', 'parallax', v => v.toFixed(2)],
     ['slAudio',    'valAudio',    'audio',    v => v.toFixed(2)],
     ['slSpring',   'valSpring',   'spring',   v => v.toFixed(2)],
@@ -19031,6 +19167,9 @@ lines:
     ['hubSlDepthAtmos', 'hubValDepthAtmos', 'fxDepthAtmos', v => v.toFixed(2)],
     ['hubSlDropShow',   'hubValDropShow',   'dropShowIntensity', v => Math.round(v * 100) + '%'],
     ['hubSlSketch',     'hubValSketch',     'fxSketch',  v => Math.round(v * 100) + '%'],
+    ['hubSlShotMode', 'hubValShotMode', 'shotMode', v => ['Gốc','Theo nhạc','Lượn vòng','Cận cảnh'][Math.round(v)]],
+    ['hubSlShiroAct', 'hubValShiroAct', 'shiroAct', v => Math.round(v*100)+'%'],
+    ['hubSlReiAct', 'hubValReiAct', 'reiAct', v => Math.round(v*100)+'%'],
     ['hubSlParallax',   'hubValParallax',   'parallax',  v => v.toFixed(2)],
     ['hubSlAudio',      'hubValAudio',      'audio',     v => v.toFixed(2)],
     ['hubSlSpring',     'hubValSpring',     'spring',    v => v.toFixed(2)],
@@ -19584,7 +19723,7 @@ lines:
   document.getElementById('resetRigBtn').addEventListener('click', () => {
     rig = cloneRig(DEFAULT_RIG);
     activeMotionPreset = 'balanced';
-    Object.assign(cfg, PRESETS.balanced, { shadow: 1.0, shadowSoft: 1.0, shadows: true, blinkSpeed: 1.0, eyeLife: true, autoCam: true, bpmStereoGroove: true });
+    Object.assign(cfg, PRESETS.balanced, { shotMode: 1, shiroAct: .85, reiAct: .85, shadow: 1.0, shadowSoft: 1.0, shadows: true, blinkSpeed: 1.0, eyeLife: true, autoCam: true, bpmStereoGroove: true });
     document.getElementById('chkShadows').checked = true;
     document.getElementById('chkAutoCam').checked = true;
     if (chkEyeLife) chkEyeLife.checked = true;
