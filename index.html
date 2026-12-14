@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Kemono Neon Room — 32-Layer Live2D Wallpaper Engine</title>
-<meta name="description" content="32-Layer Live2D Wallpaper Engine with smooth eye-narrowing blinking, hierarchical spring physics, and audio-reactive post-processing." />
-<meta property="og:title" content="Kemono Neon Room — 32-Layer Live2D Wallpaper Engine" />
-<meta property="og:description" content="32-Layer Live2D Wallpaper Engine with smooth eye-narrowing blinking, hierarchical spring physics, and audio-reactive post-processing." />
+<title>Kemono Neon Room</title>
+<meta name="description" content="Hình nền tương tác với Cin, Shiro và Rei. Chọn bài hát để xem ánh sáng, chuyển động và lời hát thay đổi theo nhạc." />
+<meta property="og:title" content="Kemono Neon Room" />
+<meta property="og:description" content="Hình nền tương tác với Cin, Shiro và Rei. Chọn bài hát để xem ánh sáng, chuyển động và lời hát thay đổi theo nhạc." />
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
@@ -1414,6 +1414,36 @@
     font-size: 10.5px;
     color: rgba(203, 213, 225, 0.78);
   }
+  .playback-panel {
+    position:absolute;bottom:max(14px,env(safe-area-inset-bottom));width:min(450px,94vw);
+    display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 16px;
+    max-height:48vh;overflow:auto;background:#100f20ed;border:1px solid #ffffff24;
+    border-radius:12px;font:500 12px system-ui;color:#ecebf6;
+  }
+  .playback-panel>:not(details,button){grid-column:1/-1;min-width:0}
+  .playback-row {display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .playback-row select {flex:1;min-width:0}
+  .playback-panel summary {text-align:left;line-height:24px}
+  .playback-panel details[open] {grid-column:1/-1}
+  .playback-toggle {background:none;color:#bbb9d4;cursor:pointer;border:0;font:inherit;padding:4px 0}
+  .playback-toggle:hover {color:white}
+  .playback-panel.folded {width:auto;padding:3px 12px;right:16px;opacity:.76}
+  .playback-panel.folded>:not(.playback-toggle) {display:none}
+  .mv-timeline:not([hidden]) {
+    width:100%;display:grid;grid-template-columns:auto 1fr;gap:0 9px;align-items:center;
+    font:600 12px system-ui;letter-spacing:.02em;color:#e6e3ff;
+  }
+  .mv-timeline>button {
+    background:transparent;color:#a9a0c1;border:1px solid #a9a0c166;
+    border-radius:5px;font:700 11px system-ui;padding:2px 7px;cursor:pointer;
+  }
+  .mv-timeline>button[aria-pressed=true]{background:#ccc3ff;color:#241939}
+  .mv-rail {grid-column:1/-1;display:flex;position:relative;align-items:center;height:23px;}
+  .mv-rail button {background:transparent;padding:0;border:none;min-width:0;cursor:pointer;height:100%}
+  .mv-rail button::after {content:"";display:block;margin:0 1px;height:6px;border-radius:2px;background:var(--tone);opacity:.58}
+  .mv-rail button:hover::after,.mv-rail button[aria-current]::after {height:11px;opacity:1}
+  .mv-rail i {position:absolute;height:16px;width:2px;background:white;box-shadow:0 0 6px #fff8;pointer-events:none}
+  #npMV:not([hidden]):not(.inactive)~.np-struct-bar,#npMV:not([hidden]):not(.inactive)~.np-struct-meta {display:none}
   .np-struct-bar {
     display: flex;
     align-items: center;
@@ -1833,9 +1863,9 @@
     <input type="file" id="audioFileInput" accept="audio/*" hidden />
     <button class="btn" id="meshToggleBtn" title="Xem lưới biến dạng trên từng lớp">Lưới 2D</button>
     <button class="btn" id="boneToggleBtn" title="Hiển thị và kéo chỉnh khớp xương">Khung xương</button>
-    <button class="btn active" id="lyricDepthBtn" title="Chuyển vị trí lời: Sau nhân vật / Trước mặt">Sau NV</button>
-    <button class="btn active" id="lyricToggleBtn" title="Bật/tắt lời bài hát">Lyric</button>
-    <button class="btn active" id="nightToggleBtn" title="Chuyển chế độ màu đêm">Theme Đêm</button>
+    <button class="btn active" id="lyricDepthBtn" title="Chuyển vị trí lời: Sau nhân vật / Trước mặt">Phân lớp</button>
+    <button class="btn active" id="lyricToggleBtn" title="Bật/tắt lời bài hát">Lời hát</button>
+    <button class="btn active" id="nightToggleBtn" title="Chuyển chế độ màu đêm">Ban đêm</button>
     <button class="btn active" id="filterToggleBtn" title="Bật/tắt hiệu ứng hậu kỳ">Hậu kỳ</button>
     <button class="btn" id="drawerToggleBtn" title="Mở bảng căn chỉnh 32 lớp">Cài đặt Rig</button>
     <button class="btn btn-icon" id="hideUiBtn" title="Ẩn thanh công cụ (phím H)" aria-label="Ẩn thanh công cụ">
@@ -1987,7 +2017,7 @@
         <input type="range" id="hubSlMotionBlur" min="0" max="2" step="0.05" value="0.75" />
       </div>
       <div class="we-slider-row">
-        <div class="we-slider-top"><span>Điện ảnh (Cinematic)</span><span class="we-slider-val" id="hubValCinematic">0.65</span></div>
+        <div class="we-slider-top"><span>Hiệu ứng phim</span><span class="we-slider-val" id="hubValCinematic">0.65</span></div>
         <input type="range" id="hubSlCinematic" min="0" max="2" step="0.05" value="0.65" />
       </div>
       <div class="we-slider-row">
@@ -2015,6 +2045,10 @@
         <input type="range" id="hubSlWordTrail" min="0" max="1" step="0.05" value="0.85" />
       </div>
       <div class="we-slider-row">
+        <div class="we-slider-top"><span>Hiệu ứng từng từ</span><span class="we-slider-val" id="hubValWordAccent">0.95</span></div>
+        <input type="range" id="hubSlWordAccent" min="0" max="1" step="0.05" value="0.95" />
+      </div>
+      <div class="we-slider-row">
         <div class="we-slider-top"><span>Cực quang</span><span class="we-slider-val" id="hubValAurora">1.00</span></div>
         <input type="range" id="hubSlAurora" min="0" max="1" step="0.05" value="1.00" />
       </div>
@@ -2030,7 +2064,7 @@
 
     <div class="we-toggles">
       <label class="we-toggle-row">
-        <span>Theme Đêm (Ánh trăng)</span>
+        <span>Chế độ ban đêm</span>
         <span class="switch"><input type="checkbox" id="hubNightTheme" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
@@ -2058,7 +2092,7 @@
         <span class="switch"><input type="checkbox" id="hubCinemaScope" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
-        <span>Lyric nền sau (chữ lớn neon)</span>
+        <span>Cho phép chữ sau nhân vật</span>
         <span class="switch"><input type="checkbox" id="hubLyricBehind" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
@@ -2129,7 +2163,7 @@
         <span class="switch"><input type="checkbox" id="hubAutoCam" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
-        <span>Hiển thị Lyric chạy từng chữ</span>
+        <span>Hiện lời bài hát</span>
         <span class="switch"><input type="checkbox" id="hubShowLyrics" checked /><span class="switch-track"></span></span>
       </label>
       <label class="we-toggle-row">
@@ -2202,10 +2236,11 @@
     </div>
     <div class="np-lyric-strip">
       <div class="np-lyric-cur" id="npLyricCur">NAIVE</div>
-      <div class="np-lyric-next" id="npLyricNext">Bấm phát hoặc tua tới 0:01 để xem lời đồng bộ</div>
+      <div class="np-lyric-next" id="npLyricNext">Bấm phát để xem lời bài hát</div>
     </div>
     <div class="np-seek-wrap">
       <input type="range" id="npSeek" min="0" max="1000" step="1" value="0" aria-label="Tiến độ bài hát" />
+      <div id="npMV" hidden></div>
       <div class="np-struct-bar" id="npStructureBar" role="group" aria-label="Bản đồ cấu trúc bài hát"></div>
       <div class="np-struct-meta" id="npStructureMeta">
         <span class="np-struct-cur" id="npSectionCur">Đang quét cấu trúc...</span>
@@ -2217,13 +2252,13 @@
       </div>
     </div>
     <div class="preset-row track-grid" id="npTrackPresetRow" aria-label="Danh sách bài hát">
-      <button class="preset-btn" data-builtin-track="spellcaster" title="Test 1 · SPARKLEWOLF RADIO - Spellcaster!">1 · Spellcaster!</button>
-      <button class="preset-btn" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
-      <button class="preset-btn" data-builtin-track="pupstar" title="Test 3 · fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
-      <button class="preset-btn active" data-builtin-track="livelearn" title="Test 4 · fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
-      <button class="preset-btn" data-builtin-track="riddance" title="Test 5 · fur:trash, Miko Kailaste - GOOD RIDDANCE">5 · GOOD RIDDANCE</button>
-      <button class="preset-btn" data-builtin-track="heavensays" title="Test 6 · Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)">6 · HEAVEN SAYS</button>
-      <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="magicaldoctor" title="Test 7 · MARETU - マジカルドクター (Magical Doctor)">7 · マジカルドクター</button>
+      <button class="preset-btn" data-builtin-track="spellcaster" title="SPARKLEWOLF RADIO - Spellcaster!">1 · Spellcaster!</button>
+      <button class="preset-btn" data-builtin-track="naive" title="fur:trash - NAIVE">2 · NAIVE</button>
+      <button class="preset-btn" data-builtin-track="pupstar" title="fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
+      <button class="preset-btn active" data-builtin-track="livelearn" title="fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
+      <button class="preset-btn" data-builtin-track="riddance" title="fur:trash, Miko Kailaste - GOOD RIDDANCE">5 · GOOD RIDDANCE</button>
+      <button class="preset-btn" data-builtin-track="heavensays" title="Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)">6 · HEAVEN SAYS</button>
+      <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="magicaldoctor" title="MARETU - マジカルドクター (Magical Doctor)">7 · マジカルドクター</button>
     </div>
     <div class="np-controls">
       <div class="np-transport">
@@ -2234,9 +2269,9 @@
         <button class="btn" id="npFwdBtn" title="Tiến 10 giây">+10s</button>
       </div>
       <div class="np-actions">
-        <button class="we-text-btn" id="npJumpVocalBtn" title="Tua nhanh tới đoạn có lời">Tua lời</button>
+        <button class="we-text-btn" id="npJumpVocalBtn" title="Tua nhanh tới đoạn có lời">Tới câu đầu</button>
         <button class="we-text-btn" id="npUploadBtn" title="Đổi file nhạc khác">Đổi nhạc</button>
-        <button class="we-text-btn accent" id="npLyricTabBtn" title="Mở trình sửa Lyric">Sửa Lyric</button>
+        <button class="we-text-btn accent" id="npLyricTabBtn" title="Chỉnh lời bài hát">Sửa lời</button>
       </div>
     </div>
   </section>
@@ -2247,7 +2282,7 @@
       <img id="trackIntroCoverImg" src="assets/layer_center_head.webp" alt="" referrerpolicy="no-referrer" />
     </div>
     <div class="track-intro-body">
-      <div class="track-intro-eyebrow" id="trackIntroEyebrow">NOW PLAYING · 35MM</div>
+      <div class="track-intro-eyebrow" id="trackIntroEyebrow">Đang phát</div>
       <div class="track-intro-title" id="trackIntroTitle">NAIVE</div>
       <div class="track-intro-artist" id="trackIntroArtist">fur:trash</div>
     </div>
@@ -2259,14 +2294,14 @@
     <div class="drawer-header">
       <div class="drawer-title-wrap">
         <h2 id="drawerTitle">Studio 32 lớp</h2>
-        <span class="drawer-sub" id="drawerContext">Chuyển động, Lyric &amp; Hậu kỳ</span>
+        <span class="drawer-sub" id="drawerContext">Chuyển động, lời hát và hậu kỳ</span>
       </div>
       <button class="btn btn-icon" id="closeDrawerBtn" title="Đóng" aria-label="Đóng bảng Studio">✕</button>
     </div>
 
     <div class="drawer-tabs">
       <button class="tab-btn active" data-tab="rig">Rig &amp; Nhạc</button>
-      <button class="tab-btn" data-tab="lyrics">Lyric</button>
+      <button class="tab-btn" data-tab="lyrics">Lời hát</button>
       <button class="tab-btn" data-tab="filters">Hậu kỳ</button>
       <button class="tab-btn" data-tab="layers">32 lớp</button>
     </div>
@@ -2423,26 +2458,26 @@
       <div class="tab-pane" id="tabLyrics">
         <div class="toggle-list">
           <label class="toggle-row">
-            <span>Hiển thị Lyric (1–3 chữ / nhịp)</span>
+            <span>Hiện lời bài hát</span>
             <span class="switch"><input type="checkbox" id="chkLyrics" checked /><span class="switch-track"></span></span>
           </label>
           <label class="toggle-row">
-            <span>Lyric nền sau cho chữ ngắn</span>
+            <span>Cho phép chữ sau nhân vật</span>
             <span class="switch"><input type="checkbox" id="chkLyricBehind" checked /><span class="switch-track"></span></span>
           </label>
           <label class="toggle-row">
-            <span>Tách tầng thì thầm &amp; dòng phụ</span>
+            <span>Tách lời bè</span>
             <span class="switch"><input type="checkbox" id="chkSplitSubLyrics" checked /><span class="switch-track"></span></span>
           </label>
         </div>
 
         <div class="slider-group">
           <div class="slider-item">
-            <div class="slider-top"><span>Độ lệch đồng bộ (Offset)</span><span class="slider-val" id="valLyricOffset">0 ms</span></div>
+            <div class="slider-top"><span>Độ lệch lời hát</span><span class="slider-val" id="valLyricOffset">0 ms</span></div>
             <input type="range" id="slLyricOffset" min="-1000" max="1000" step="25" value="0" />
           </div>
           <div class="slider-item">
-            <div class="slider-top"><span>Cỡ chữ Lyric</span><span class="slider-val" id="valLyricScale">1.00</span></div>
+            <div class="slider-top"><span>Cỡ chữ</span><span class="slider-val" id="valLyricScale">1.00</span></div>
             <input type="range" id="slLyricScale" min="0.7" max="2.0" step="0.05" value="1.0" />
           </div>
         </div>
@@ -2453,22 +2488,22 @@
             <input type="text" class="lrc-input" id="lrcQueryInput" placeholder="Tên bài hát - Ca sĩ..." />
             <button class="btn active" id="lrcSearchBtn">Tìm</button>
           </div>
-          <div class="lrc-status" id="lrcStatus">Đang dùng bản sync từng chữ dựng sẵn cho NAIVE (fur:trash)</div>
+          <div class="lrc-status" id="lrcStatus">Chọn bài để xem lời hát</div>
           <div class="lrc-results" id="lrcResults"></div>
         </div>
 
         <div class="lrc-section">
           <div class="section-head">
-            <div class="section-label">Bài test dựng sẵn</div>
+            <div class="section-label">Nhạc có sẵn</div>
           </div>
           <div class="preset-row track-grid" id="lrcTrackPresetRow">
-            <button class="preset-btn" data-builtin-track="spellcaster" title="Test 1 · SPARKLEWOLF RADIO - Spellcaster!">1 · Spellcaster!</button>
-            <button class="preset-btn" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
-            <button class="preset-btn" data-builtin-track="pupstar" title="Test 3 · fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
-            <button class="preset-btn active" data-builtin-track="livelearn" title="Test 4 · fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
-            <button class="preset-btn" data-builtin-track="riddance" title="Test 5 · fur:trash, Miko Kailaste - GOOD RIDDANCE">5 · GOOD RIDDANCE</button>
-            <button class="preset-btn" data-builtin-track="heavensays" title="Test 6 · Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)">6 · HEAVEN SAYS</button>
-            <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="magicaldoctor" title="Test 7 · MARETU - マジカルドクター (Magical Doctor)">7 · マジカルドクター</button>
+            <button class="preset-btn" data-builtin-track="spellcaster" title="SPARKLEWOLF RADIO - Spellcaster!">1 · Spellcaster!</button>
+            <button class="preset-btn" data-builtin-track="naive" title="fur:trash - NAIVE">2 · NAIVE</button>
+            <button class="preset-btn" data-builtin-track="pupstar" title="fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
+            <button class="preset-btn active" data-builtin-track="livelearn" title="fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
+            <button class="preset-btn" data-builtin-track="riddance" title="fur:trash, Miko Kailaste - GOOD RIDDANCE">5 · GOOD RIDDANCE</button>
+            <button class="preset-btn" data-builtin-track="heavensays" title="Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)">6 · HEAVEN SAYS</button>
+            <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="magicaldoctor" title="MARETU - マジカルドクター (Magical Doctor)">7 · マジカルドクター</button>
           </div>
         </div>
 
@@ -2476,14 +2511,15 @@
           <div class="section-head">
             <div class="section-label">Trình sửa LRC / YAML</div>
             <div class="section-head-actions">
-              <button class="btn btn-sm" id="lrcUploadBtn">Nạp .LRC/.YAML</button>
-              <button class="btn btn-sm" id="lrcLoadSampleBtn">Đặt lại mẫu</button>
+              <button class="btn btn-sm" id="lrcUploadBtn">Mở tệp</button>
+              <button class="btn btn-sm" id="lrcLoadSampleBtn">Khôi phục lời gốc</button>
             </div>
           </div>
           <input type="file" id="lrcFileInput" accept=".lrc,.txt,.yaml,.yml,text/plain" hidden />
+          <div class="lrc-actions" id="cueEditor"></div>
           <textarea class="lrc-textarea" id="lrcTextarea" spellcheck="false" placeholder="[00:12.50] Dán LRC hoặc YAML lyric chuẩn tại đây..."></textarea>
           <div class="lrc-actions">
-            <button class="btn active" id="lrcApplyBtn">Áp dụng Lyric</button>
+            <button class="btn active" id="lrcApplyBtn">Áp dụng lời</button>
             <button class="btn" id="lrcJumpVocalBtn" title="Tua nhanh tới câu hát đầu tiên">Tua tới lời</button>
             <button class="btn" id="lrcCopyBtn">Sao chép</button>
           </div>
@@ -2491,6 +2527,7 @@
 
         <div class="hint-note">
           Hỗ trợ LRC theo dòng (<code>[mm:ss.xx]</code>), Enhanced LRC từng chữ (<code>&lt;mm:ss.xx&gt;</code>) và YAML <code>lines:</code>.
+          Từ trong ngoặc là lời bè. Chọn mốc hát để gán hiệu ứng riêng. Sao chép LRC để lưu các mốc <code>[fx:00:21.960 glass]</code>.
         </div>
       </div>
 
@@ -2530,7 +2567,7 @@
         </div>
 
         <div>
-          <div class="section-label">Màu phim điện ảnh (35mm LUT &amp; Filter)</div>
+          <div class="section-label">Màu phim</div>
           <div class="preset-row compact" id="studioCinemaLookRow">
             <button class="preset-btn active" data-cinemalook="anime">Anime</button>
             <button class="preset-btn" data-cinemalook="kodak">Kodak 2383</button>
@@ -2559,7 +2596,7 @@
             <span class="switch"><input type="checkbox" id="chkFiltersMaster" checked /><span class="switch-track"></span></span>
           </label>
           <label class="toggle-row">
-            <span>Theme Đêm (Ánh trăng)</span>
+            <span>Chế độ ban đêm</span>
             <span class="switch"><input type="checkbox" id="chkNightTheme" checked /><span class="switch-track"></span></span>
           </label>
           <label class="toggle-row">
@@ -2668,7 +2705,7 @@
           </div>
 
           <div class="slider-item">
-            <div class="slider-top"><span>Điện ảnh (Anamorphic &amp; Filmic)</span><span class="slider-val" id="valFxCinematic">0.65</span></div>
+            <div class="slider-top"><span>Hiệu ứng phim</span><span class="slider-val" id="valFxCinematic">0.65</span></div>
             <input type="range" id="slFxCinematic" min="0" max="2" step="0.05" value="0.65" />
           </div>
 
@@ -2698,6 +2735,10 @@
       <div class="slider-item">
             <div class="slider-top"><span>Vệt sáng theo lời</span><span class="slider-val" id="valFxWordTrail">0.85</span></div>
             <input type="range" id="slFxWordTrail" min="0" max="1" step="0.05" value="0.85" />
+          </div>
+      <div class="slider-item">
+            <div class="slider-top"><span>Hiệu ứng từng từ</span><span class="slider-val" id="valFxWordAccent">0.95</span></div>
+            <input type="range" id="slFxWordAccent" min="0" max="1" step="0.05" value="0.95" />
           </div>
       <div class="slider-item">
             <div class="slider-top"><span>Cực quang</span><span class="slider-val" id="valFxAurora">1.00</span></div>
@@ -2768,7 +2809,7 @@
     { id: 'fg_laptop',       label: '32. Laptop & EQ (Góc phải)',    tag: 'PROP',  gx: 12, gy: 12, box: [0.76187, 0.61111, 1.00000, 0.96556], src: "assets/layer_fg_laptop.webp" }
   ];
 
-  const AUDIO_SRC = "/assets/aistudio/NAIVE_1bf0ae5d.mp3";
+  const AUDIO_SRC = "assets/music/naive.mp3";
   const ASPECT = 16 / 9;
 
   // =========================================================================
@@ -2822,6 +2863,9 @@
     reiAct: 0.85,
     prismRoom: 0.85,
     wordTrail: 0.85,
+    cinWeather: 'auto',
+    mvMode: true,
+    wordAccent: 0.95,
     ...FX_PRESETS.aurora,
     parallax: 1.0,
     audio: 1.0,
@@ -3512,7 +3556,7 @@
           ? matchBuiltinTrackByTitle(`${weMedia.artist || ''} ${weMedia.title || ''}`)
           : null;
         if (matchedBuiltin) {
-          loadLrcText(matchedBuiltin.lyrics, `Tự khớp lyric word-sync: ${matchedBuiltin.fullTitle}`, 'sample');
+          loadLrcText(matchedBuiltin.lyrics, `Đã khớp lời hát cho ${matchedBuiltin.fullTitle}`, 'sample');
         } else if (cleanQ || weMedia.title) {
           searchLrclib(cleanQ || weMedia.title, true, reqToken, {
             title: weMedia.title,
@@ -3525,7 +3569,7 @@
           triggerTrackChangeIntroNow({
             title: String(weMedia.title || 'Đang phát trên Windows').replace(/\s*[-–|]\s*YouTube(?:\s+Music)?\s*$/i, '').trim(),
             artist: String(weMedia.artist || weMedia.album || 'Wallpaper Engine Media').replace(/\s*-\s*Topic\s*$/i, '').trim(),
-            eyebrow: 'NOW PLAYING · PC',
+            eyebrow: 'Nhạc trên máy',
             coverUrl: weMedia.thumbnail || ''
           });
         }
@@ -4398,7 +4442,7 @@ lines:
       src: 'assets/SPARKLEWOLF RADIO - Spellcaster!.mp3',
       durationSec: 153,
       lyrics: SAMPLE_GRRR_LRC,
-      statusMsg: 'Đang dùng bản sync từng chữ dựng sẵn cho Spellcaster!'
+      statusMsg: 'Đã đồng bộ từng từ · Spellcaster!'
     },
     {
       id: 'naive',
@@ -4407,10 +4451,10 @@ lines:
       artist: 'fur:trash',
       album: 'SCHOOLYARD UNDERDOG',
       fullTitle: 'fur:trash - NAIVE',
-      src: '/assets/aistudio/NAIVE_1bf0ae5d.mp3',
+      src: 'assets/music/naive.mp3',
       durationSec: 181,
       lyrics: SAMPLE_NAIVE_YAML,
-      statusMsg: 'Đang dùng bản sync từng chữ dựng sẵn cho NAIVE (fur:trash)'
+      statusMsg: 'Đã đồng bộ từng từ · NAIVE (fur:trash)'
     },
     {
       id: 'pupstar',
@@ -4419,10 +4463,10 @@ lines:
       artist: 'fur:trash, pawcord, Miko Kaila',
       album: 'SCHOOLYARD UNDERDOG',
       fullTitle: 'fur:trash - INTERNET PUPSTAR (feat. pawcord)',
-      src: '/assets/aistudio/fur_trash__pawcord__Miko_Kaila_-_INTERNET_PUPSTAR__feat._pawcord___1__b83f7d0a.mp3',
+      src: 'assets/music/internet-pupstar.mp3',
       durationSec: 216,
       lyrics: SAMPLE_PUPSTAR_YAML,
-      statusMsg: 'Đang dùng bản sync từng chữ dựng sẵn cho INTERNET PUPSTAR (fur:trash, pawcord, Miko Kaila)'
+      statusMsg: 'Đã đồng bộ từng từ · INTERNET PUPSTAR (fur:trash, pawcord, Miko Kaila)'
     },
     {
       id: 'livelearn',
@@ -4431,10 +4475,10 @@ lines:
       artist: 'fur:trash, Miko Kailaste',
       album: 'SCHOOLYARD UNDERDOG',
       fullTitle: 'fur:trash, Miko Kailaste - LIVE & LEARN (Interlude)',
-      src: '/assets/aistudio/fur_trash__Miko_Kailaste_-_LIVE___LEARN__Interlude__d91c29c0.mp3',
+      src: 'assets/music/live-and-learn.mp3',
       durationSec: 189,
       lyrics: SAMPLE_LIVELEARN_YAML,
-      statusMsg: 'Đang dùng bản sync từng chữ dựng sẵn cho LIVE & LEARN (Interlude)'
+      statusMsg: 'Đã đồng bộ từng từ · LIVE & LEARN (Interlude)'
     },
     {
       id:'riddance', index:5, title:'GOOD RIDDANCE', artist:'fur:trash, Miko Kailaste',
@@ -4526,7 +4570,7 @@ lines:
       artist: 'Z Sharp Studios',
       album: 'HEAVEN SAYS (MANDELA MIX)',
       fullTitle: 'Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)',
-      src: '/assets/aistudio/Z_Sharp_Studios_-_HEAVEN_SAYS__MANDELA_MIX__30c168a8.mp3',
+      src: 'assets/music/heaven-says.mp3',
       durationSec: 257.045,
       lyrics: `[ti:HEAVEN SAYS (MANDELA MIX)]
 [ar:Z Sharp Studios]
@@ -4643,7 +4687,7 @@ lines:
       artist: 'MARETU',
       album: 'しう',
       fullTitle: 'MARETU - マジカルドクター',
-      src: '/assets/aistudio/MARETU_-__________782d48c9.mp3',
+      src: 'assets/music/magical-doctor.mp3',
       durationSec: 220.238,
       lyrics: `[ti:マジカルドクター]
 [ar:MARETU]
@@ -4898,7 +4942,7 @@ lines:
       if (
         buf.length >= 3
         || (isCjk && curChars >= 6 && buf.length >= 2)
-        || (endsPunct && buf.length >= 1)
+        || (endsPunct && !w.echo && buf.length >= 1)
         || (buf.length === 2 && remaining === 2)
       ) {
         flush();
@@ -4912,7 +4956,7 @@ lines:
   // Both word-synced and standard line-only LRC lines split into punchy 1-3 word kinetic chunks with zero overlap
   function buildLyricChunks(lines) {
     const chunks = [];
-    (lines || []).forEach(ln => {
+    (lines || []).forEach((ln,lineIdx) => {
       if (!ln || !ln.words || !ln.words.length) return;
       const isCjk = CJK_CHAR_RE.test(ln.plain || '');
       const cs = chunkLineWords(ln.words, ln.syncMode || 'word', isCjk);
@@ -4920,7 +4964,19 @@ lines:
       const lineAdlib = typeof ln.adlib === 'string' ? ln.adlib.trim() : '';
       const lineTrans = typeof ln.trans === 'string' ? ln.trans.trim() : '';
       const lineRoma  = typeof ln.roma  === 'string' ? ln.roma.trim()  : '';
+      for(const g of ln.responses||[]){
+        const owner=cs.findLast(c=>c.start<=g.start)||cs[0];
+        owner.start=Math.min(owner.start,g.start);
+        owner.end=Math.max(owner.end,g.end);
+        for(const c of cs){
+          if(c===owner || (c.start>g.start && c.start<g.end)){
+            (c.responses??=[]).push(g);
+            c.end=Math.max(c.end,g.end);
+          }
+        }
+      }
       cs.forEach((c, ci) => {
+        c.voiceIndex=lineIdx;
         if (hasAdlibOnly) c.adlibOnly = true;
         if (lineAdlib) c.adlib = lineAdlib;
         if (lineTrans) c.trans = lineTrans;
@@ -4953,6 +5009,70 @@ lines:
       && !ctx.hasCustomAudio
       && !ctx.isLocalPlaying
       && (Number(ctx.localTime) || 0) < 0.05;
+  }
+
+  // Group before tokenization, since the CJK segmenter can attach a bracket
+  // to the preceding word. Keep tag times on both sides of a vocal handoff.
+  function vocalParts(body,offset){
+    const text=body.replace(/（/g,'(').replace(/）/g,')');
+    if(!/\([^()]+\)/.test(text))return null;
+    const parts=[],groups=[];
+    let stamp=null,index=0;
+    for(const m of text.matchAll(/\([^()]+\)|[^()]+|[()]/g)){
+      const echo=m[0].startsWith('(')&&m[0].endsWith(')');
+      const raw=echo?m[0].slice(1,-1):m[0];
+      const label=raw.replace(/<\d{1,3}:\d{2}(?:[.:,]\d{1,3})?>/g,'').trim();
+      const group=echo&&label?groups.push(label):0;
+      for(const item of raw.matchAll(/<(\d{1,3}):(\d{2})(?:[.:,](\d{1,3}))?>|[^<]+|</g)){
+        if(item[1]!=null){
+          stamp=Math.max(0,parseTimestampTag(item[1],item[2],item[3])-offset);
+          index=0;
+        }else for(const word of tokenizeLyricText(item[0])){
+          parts.push({word,group,at:stamp==null?null:stamp+.08*index++});
+        }
+      }
+    }
+    if(!groups.length)return null;
+    return {parts,groups};
+  }
+
+  function timeVocals(cur,stop){
+    const {parts,groups}=cur.vocals;
+    const words=parts.map(part=>part.word);
+    const spans=computeWordSpans(words,cur.start,stop);
+    // Interpolate only missing times. Never re-time explicit lead tags.
+    if(parts.some(part=>part.at!=null)){
+      const first=parts.findIndex(part=>part.at!=null);
+      const prefix=computeWordSpans(words.slice(0,first),cur.start,parts[first].at);
+      const timed=computeWordSpans(words.slice(first),parts[first].at,stop,parts.slice(first).map(p=>p.at));
+      spans.splice(0,spans.length,...prefix,...timed);
+    }
+    const main=[],back=groups.map((text,i)=>({text,words:[],index:i}));
+    spans.forEach((word,i)=>{
+      const group=parts[i].group;
+      if(group){word.echo=true;back[group-1].words.push(word)}
+      else main.push(word);
+    });
+    if(!main.length){
+      cur.adlibOnly=true;
+      cur.plain=groups.join(' ');
+      cur.words=spans;
+    }else{
+      cur.words=main;
+      cur.plain=cur.plain.replace(/[（(][^()（）]*[)）]/g,' ').replace(/\s+/g,' ').trim();
+      cur.responses=back.filter(g=>g.words.length);
+      cur.adlib=groups.join(' · ');
+    }
+    delete cur.vocals;
+    return spans;
+  }
+
+  function vocalWords(line){
+    if(!line.responses?.length)return line.words;
+    return line.words.concat(line.responses.flatMap(g=>g.words)).sort((a,b)=>a.start-b.start);
+  }
+  function activeResponse(chunk,time){
+    return chunk?.responses?.find(g=>g.start<=time && time<g.end)||null;
   }
 
   function parseEnhancedLrc(lrcText) {
@@ -5017,6 +5137,7 @@ lines:
 
         entries.push({
           start: lineStart,
+          vocals: subKind?null:vocalParts(body,fileOffsetMs/1000),
           end: lineStart + 3.5,
           plain,
           explicitWords,
@@ -5039,6 +5160,16 @@ lines:
         continue;
       }
       const prev = merged.length > 0 ? merged[merged.length - 1] : null;
+      // A separate backing line sharing the lead timestamp is not a translation.
+      if(prev && !prev.isBreak && !cur.subKind && Math.abs(cur.start-prev.start)<.001){
+        const backing=l=>l.vocals?.parts.every(p=>p.group);
+        if(Boolean(backing(cur))!==Boolean(backing(prev))){
+          const [lead,echo]=backing(cur)?[prev,cur]:[cur,prev];
+          (lead.harmony??=[]).push(echo);
+          merged[merged.length-1]=lead;
+          continue;
+        }
+      }
       if (shouldMergeAdjacentLrcLine(prev, cur)) {
         const tA = prev.plain.trim().toLowerCase();
         const tB = cur.plain.trim();
@@ -5052,40 +5183,6 @@ lines:
       }
       if (cur.subKind) continue;
 
-      // Strip parenthetical ad-libs like "(ooh)" / "(yeah)" from main line text so word timing stays crisp
-      const adMatches = [...cur.plain.matchAll(/\(([^)]+)\)/g)].map(m => m[1].trim()).filter(Boolean);
-      if (adMatches.length) {
-        const restPlain = cur.plain.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
-        if (restPlain) {
-          cur.plain = restPlain;
-          cur.adlib = adMatches.join(' · ');
-          if (cur.hasWordSync) {
-            cur.hasWordSync = false;
-            cur.explicitWords = [];
-            cur.explicitTimes = [];
-            cur.syncMode = 'line';
-          }
-        } else {
-          cur.plain = adMatches.join(' ');
-          cur.adlibOnly = true;
-          if (cur.hasWordSync && cur.explicitWords.length) {
-            const firstIdx = 0;
-            const lastIdx = cur.explicitWords.length - 1;
-            cur.explicitWords[firstIdx] = cur.explicitWords[firstIdx].replace(/^\(+/, '');
-            cur.explicitWords[lastIdx] = cur.explicitWords[lastIdx].replace(/\)+$/, '');
-            const keptW = [];
-            const keptT = [];
-            for (let wi = 0; wi < cur.explicitWords.length; wi++) {
-              if (cur.explicitWords[wi]) {
-                keptW.push(cur.explicitWords[wi]);
-                keptT.push(cur.explicitTimes[wi]);
-              }
-            }
-            cur.explicitWords = keptW;
-            cur.explicitTimes = keptT;
-          }
-        }
-      }
       merged.push(cur);
     }
 
@@ -5112,15 +5209,24 @@ lines:
         effectiveNext = cur.start + Math.min(6.0, tokens.length * 0.45 + 2.5);
       }
 
-      const spans = computeWordSpans(
-        tokens,
-        cur.start,
-        effectiveNext !== null ? effectiveNext : (cur.start + Math.max(2.2, Math.min(5.2, tokens.length * 0.45 + 0.8))),
-        cur.hasWordSync ? cur.explicitTimes : null
-      );
-
-      cur.words = spans;
-      const lastWordEnd = spans.length ? spans[spans.length - 1].end : (cur.start + 1.5);
+      const stop=effectiveNext??(cur.start+Math.max(2.2,Math.min(5.2,tokens.length*.45+.8)));
+      if(cur.vocals)timeVocals(cur,stop);
+      else cur.words=computeWordSpans(tokens,cur.start,stop,cur.hasWordSync?cur.explicitTimes:null);
+      for(const echo of cur.harmony||[]){
+        const words=timeVocals(echo,stop);
+        (cur.responses??=[]).push({text:echo.plain,words,parallel:true,index:cur.responses.length});
+        cur.adlib=cur.responses.map(r=>r.text).join(' · ');
+      }
+      delete cur.harmony;
+      const allWords=cur.responses?vocalWords(cur):cur.words;
+      for(const g of cur.responses||[]){
+        const last=g.words.at(-1);
+        // A new lead word only ends an inline response, never a parallel vocal.
+        const following=g.parallel?null:allWords.find(w=>w.start>last.start);
+        g.start=g.words[0].start;
+        g.end=Math.min(stop,following?.start??stop,last.end+.12);
+      }
+      const lastWordEnd=Math.max(cur.words.at(-1).end,...(cur.responses||[]).map(g=>g.end));
       cur.end = effectiveNext !== null
         ? Math.min(lastWordEnd + 0.18, Math.max(cur.start + 0.22, effectiveNext - 0.03))
         : (lastWordEnd + 0.25);
@@ -5342,6 +5448,7 @@ lines:
     lyricState.requestToken++;
     lyricState.rawLrc = '';
     lyricState.lines = [];
+    refreshCueEditor([]);
     lyricState.chunks = [];
     lyricState.source = 'empty';
     lyricState.syncMode = 'line';
@@ -5372,7 +5479,11 @@ lines:
       if (converted) normalizedRaw = converted;
     }
     lyricState.rawLrc = normalizedRaw;
-    lyricState.lines = parseEnhancedLrc(lyricState.rawLrc);
+    const plainScore=stripCueLines(normalizedRaw);
+    const builtin=BUILTIN_TRACKS.find(bt=>bt.lyrics===lrcText || bt.lyrics===plainScore ||
+      (bt.lyrics.startsWith('version:') && parseLrclibYamlLyricsfile(bt.lyrics)?.trim()===plainScore));
+    lyricState.scoreId=builtin?.id;
+    lyricState.lines=scoreWords(parseEnhancedLrc(normalizedRaw),builtin?.id,normalizedRaw);
     lyricState.chunks = buildLyricChunks(lyricState.lines);
     lyricState.source = lyricState.chunks.length > 0 ? source : 'empty';
     const wordLines = lyricState.lines.filter(l => l.syncMode === 'word').length;
@@ -5385,6 +5496,7 @@ lines:
     if (typeof lyricCamState !== 'undefined') lyricCamState.lastWordKey = '';
     const ta = document.getElementById('lrcTextarea');
     if (ta) ta.value = lyricState.rawLrc;
+    refreshCueEditor(lyricState.lines);
     const st = document.getElementById('lrcStatus');
     if (st) {
       if (statusMsg) {
@@ -6184,6 +6296,9 @@ lines:
 
     const vpEl = document.getElementById('viewport');
     const frame = preResolved !== null ? preResolved : resolveActiveLyricFrame(tSec, nowSec);
+    const mvType=cfg.mvMode&&cfg.filtersMaster&&!prefersReducedMotion&&!hasCustomAudio&&
+      !(weMedia.active&&!audioState.playing)&&frame&&!frame.isIdleDemo&&lyricState.scoreId===activeBuiltinTrackId
+      ?mvFrame(activeBuiltinTrackId,tSec):null;
 
     if (!frame) {
       if (vpEl) {
@@ -6350,6 +6465,9 @@ lines:
           lyricCtx.transform(1, 0, skewSnap, 1, 0, 0);
         }
 
+        if(!isIdleDemo && cfg.filtersMaster && !prefersReducedMotion)
+          drawWordAccent(lyricCtx,w,adjT,ww,inkH,cfg.wordAccent,IS_SOFTWARE_GL);
+        kineticType(lyricCtx,w,adjT,ww,inkH,cfg.wordAccent,mvType,IS_SOFTWARE_GL,txt);
         const makeBgFill = (ctx, midY = 0) => {
           const g = ctx.createLinearGradient(0, midY - inkH * 0.55, 0, midY + inkH * 0.55);
           if (isCurrent || fxType !== 'normal') {
@@ -6501,13 +6619,13 @@ lines:
       const allowedW = visibleW * effMaxW;
       const scaleX = maxLineW > allowedW ? (allowedW / maxLineW) : 1.0;
       const scaleY = isWhisper ? 1.0 : (soloPlace ? Math.min(1.14, layout.stretchY || 1.0) : (layout.stretchY || 1.0));
-      const lineH = fontSize * (isWhisper ? 1.18 : 1.08);
+      const lineH = fontSize * (isWhisper ? 1.48 : 1.08);
       const totalBlockH = lineData.length * lineH * scaleY;
       const totalBlockW = maxLineW * scaleX;
 
       const effAlign = soloPlace ? soloPlace.align : (isWhisper ? (whisperSide === 'right' ? 'right' : 'left') : layout.align);
       const baseLayoutX = soloPlace ? soloPlace.x : (isWhisper ? (whisperSide === 'right' ? 0.69 : 0.31) : (layout.x ?? 0.5));
-      const baseLayoutY = soloPlace ? soloPlace.y : (isWhisper ? ((chunk.idx || 0) % 4 < 2 ? 0.26 : 0.71) : (layout.y ?? 0.5));
+      const baseLayoutY = soloPlace ? soloPlace.y : (isWhisper ? ((chunk.voiceIndex ?? chunk.idx ?? 0) % 4 < 2 ? 0.26 : 0.71) : (layout.y ?? 0.5));
 
       let anchorX = W * 0.5 + (baseLayoutX - 0.5) * visibleW + (isWhisper ? whisperDrift.driftX : 0);
       let anchorY = H * 0.5 + (baseLayoutY - 0.5) * visibleH + (isWhisper ? whisperDrift.driftY : 0);
@@ -6535,6 +6653,14 @@ lines:
       for (let li = 0; li < lineData.length; li++) {
         const { grp, ws, tw } = lineData[li];
         const lineY = startY + li * lineH;
+        if(isWhisper){
+          lyricCtx.save();
+          lyricCtx.globalAlpha=chunkAlpha;
+          drawBacking(lyricCtx,grp,adjT,0,lineY,allowedW/scaleX,fontSize,
+            cfg.filtersMaster?cfg.wordAccent:0,prefersReducedMotion,audioState.stereoPan||0);
+          lyricCtx.restore();
+          continue;
+        }
         let curX;
         if (effAlign === 'left') {
           curX = -maxLineW * 0.5;
@@ -6614,6 +6740,9 @@ lines:
           }
           lyricCtx.translate(-ww * 0.5, 0);
 
+          if(!isIdleDemo && cfg.filtersMaster && !prefersReducedMotion)
+            drawWordAccent(lyricCtx,w,adjT,ww,fontSize,cfg.wordAccent,IS_SOFTWARE_GL,isWhisper);
+          kineticType(lyricCtx,w,adjT,ww,fontSize,cfg.wordAccent,mvType,IS_SOFTWARE_GL,txt);
           const strokeColor = isWhisper ? pal.whisperStroke : pal.stroke;
           const makeWordFill = (ctx, midY = 0) => {
             if (isWhisper) {
@@ -6818,7 +6947,10 @@ lines:
 
     const layout = chunk.layout || { isShortBg: isShortBackgroundChunk(chunk), slot: 3 };
     const baseSlot = getChunkDepthSlot(chunk);
-    const sep = resolveLyricDepthSeparation(chunk, baseSlot, cfg.splitSubLyrics, cfg.lyricBehind);
+    const response=activeResponse(chunk,adjT);
+    const routed=chunk.adlib?{...chunk,adlib:response?.text||''}:chunk;
+    const sep = resolveLyricDepthSeparation(routed, baseSlot, cfg.splitSubLyrics, cfg.lyricBehind);
+    if(response && sep.secondary?.role==='adlib')sep.secondary.response=response;
     const slot = sep.mainSlot;
     const exitP = isIdleDemo ? 1.0 : Math.max(0, Math.min(1, (chunk.end - adjT) / 0.14));
     const chunkAlpha = isIdleDemo ? 0.96 : Math.min(1, exitP * 1.25);
@@ -6853,6 +6985,576 @@ lines:
   // =========================================================================
   // 5. WEBGL2 PER-LAYER CROPPED GEOMETRIC MESH ENGINE
   // =========================================================================
+  // Resolve cues once when a lyric file changes. Keys use song time, not wall time.
+  // Song seconds, scene, type treatment. Hand-placed against the bundled masters.
+  const MV_CUTS = {
+    riddance:[[0,'intro','mist'],[12.75,'verse','drift'],[35.5,'build','echo'],[60,'drop','split'],[84.6,'hook','echo'],[108.25,'verse','mist'],[131.75,'build','drift'],[144.4,'rise','split'],[155.25,'drop','echo'],[180.6,'hook','split'],[203.75,'outro','mist']],
+    naive:[[0,'intro','mist'],[13.25,'verse','drift'],[37.25,'build','mist'],[52.09,'rise','echo'],[62.75,'drop','split'],[86.73,'verse','echo'],[115.75,'hook','drift'],[140,'bridge','mist'],[154.25,'build','echo'],[161.78,'hook','split'],[177.93,'outro','mist']],
+    pupstar:[[0,'intro','echo'],[8.74,'rise','split'],[15,'drop','split'],[27.32,'hook','echo'],[55,'verse','drift'],[69.5,'build','split'],[83.75,'hook','split'],[111,'drop','echo'],[120.22,'bridge','mist'],[140.75,'build','drift'],[152.5,'rise','echo'],[161.38,'hook','split'],[181.8,'hook','echo'],[209.25,'outro','mist']],
+    livelearn:[[0,'intro','drift'],[18.23,'verse','mist'],[38.72,'build','drift'],[57.96,'hook','echo'],[70.5,'bridge','mist'],[97.5,'drop','drift'],[124,'verse','echo'],[141.34,'build','split'],[150.65,'hook','drift'],[171.34,'outro','mist']],
+    heavensays:[[0,'intro','mist'],[11.48,'verse','echo'],[30.96,'build','drift'],[47.52,'hook','split'],[59.44,'bridge','echo'],[76.04,'rise','split'],[84.6,'hook','echo'],[107.5,'verse','mist'],[119.5,'build','echo'],[143.75,'rise','drift'],[149.4,'hook','split'],[170.4,'bridge','mist'],[191.36,'build','echo'],[201.88,'drop','split'],[216.5,'verse','drift'],[230.25,'outro','mist']],
+    spellcaster:[[0,'intro','echo'],[15.75,'verse','split'],[30.3,'build','drift'],[52,'hook','echo'],[64,'rise','split'],[75.4,'drop','split'],[89.5,'bridge','mist'],[94.75,'verse','echo'],[107.5,'build','split'],[128,'drop','echo'],[139,'outro','mist']],
+    magicaldoctor:[[0,'hook','split'],[19.92,'drop','echo'],[57.75,'verse','drift'],[76.27,'rise','split'],[81.25,'hook','echo'],[100.25,'drop','split'],[118,'bridge','mist'],[137.45,'verse','echo'],[151.56,'build','split'],[171.5,'rise','echo'],[177.25,'drop','drift'],[198.68,'hook','split'],[212,'outro','mist']]
+  };
+  const MV_SCENES={
+    intro:['Mở đầu','#95b5ff',.015,.072],
+    verse:['Đoạn hát','#86dfd6',.065,.084],
+    build:['Tăng nhịp','#f2b480',.055,.123],
+    rise:['Lấy đà','#fa967f',.105,.155],
+    drop:['Drop','#fe6395',.016,.045],
+    hook:['Điệp khúc','#c69aff',.086,.047],
+    bridge:['Chuyển đoạn','#90a3e5',.105,.055],
+    outro:['Kết','#aaa3cb',.074,.005]
+  };
+  const MV_TYPES={echo:'Dư ảnh',drift:'Lượn sóng',split:'Cắt lớp',mist:'Bụi sáng'};
+  function mvFrame(id,t){
+    if(!Object.hasOwn(MV_CUTS,id)||!Number.isFinite(t)||t<0)return null;
+    const cuts=MV_CUTS[id],i=cuts.findLastIndex(c=>c[0]<=t);
+    const [at,key,type]=cuts[i],end=cuts[i+1]?.[0]??BUILTIN_TRACKS.find(b=>b.id===id).durationSec;
+    const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+    // Blend from the exact previous endpoint, even after a backwards seek.
+    const p=Math.min(1,(t-at)/Math.max(.01,end-at)),age=t-at;
+    const blend=ease(age/(key==='drop'?.52:1.65));
+    const [, ,near,far]=MV_SCENES[key],prev=i?MV_SCENES[cuts[i-1][1]][3]:near;
+    const zoom=prev+(near+(far-near)*ease(p)-prev)*blend;
+    const side=i%2?1:-1,travel=Math.sin(Math.PI*p)**2;
+    const arc=travel*Math.sin(p*Math.PI*(key==='drop'?4:2))*side;
+    return {i,key,type,zoom,x:arc*Math.min(.039,zoom*.32),
+      y:travel*(key==='build'?.017:-.009),roll:arc*(key==='drop'?.008:.0035),
+      impact:key==='drop' && age<1?Math.sin(Math.PI*age)**2:0};
+  }
+
+  // The caller owns the local transform. Artwork stays underneath the karaoke fill.
+  // Scrubbable particles. Solve the first contact with the floor in cue time.
+  function shardY(t,launch){
+    const g=4.8,hit=(launch+Math.sqrt(launch*launch+2*g*.62))/g;
+    if(t<=hit)return .5*g*t*t-launch*t;
+    const elapsed=t-hit;
+    return Math.min(.62,.62-(hit*g-launch)*.42*elapsed+.5*g*elapsed*elapsed);
+  }
+  function singTrail(c,w,time,width,h,gain,low){
+    if(!w.cue||w.censored||gain<=0||time<w.start||time>w.end+.24)return;
+    const dur=w.end-w.start, p=Math.max(0,Math.min(1,(time-w.start)/Math.max(.01,dur)));
+    const [a,b]=WORD_INKS[w.cue.kind];
+    if(dur>=.62 && p<1){
+      c.save();c.globalAlpha*=Math.min(1,gain)*Math.sin(Math.PI*p)**.5;
+      const tail=c.createLinearGradient(0,0,width,0);
+      tail.addColorStop(0,a+'20');tail.addColorStop(.7,a);tail.addColorStop(1,b);
+      c.strokeStyle=tail;c.lineWidth=h*.025;
+      for(const side of [-1,1]){
+        c.beginPath();
+        for(let j=0;j<=24;j++){
+          const u=p*j/24;
+          const y=h*(.54+side*.057*Math.sin(6.28*(u-p)*2)*Math.sin(j/24*Math.PI));
+          c.lineTo(u*width,y);
+        }
+        c.stroke();
+      }
+      c.fillStyle='#fff';c.beginPath();c.arc(width*p,.54*h,h*.039,0,6.29);c.fill();c.restore();
+    }
+    if(!['glass','volt','flare'].includes(w.cue.kind)||w.echo)return;
+    const t=(time-w.start-dur*.36)/(dur*.64+.24);
+    if(t<=0||t>=1)return;
+    c.save();c.globalAlpha*=gain*Math.min(1,t*6,(1-t)*4)*.88;
+    const n=low?7:13;
+    for(let i=0;i<n;i++){
+      const u=(i+.5)/n,r=h*(.024+.012*(i%4));
+      c.save();c.translate(width*u+h*(u-.5)*t*.57,h*(.2+shardY(t,.11+.12*(i%5))));
+      c.rotate(t*(i%2?6:-4)+i);c.fillStyle=i%2?a:b;
+      c.beginPath();c.moveTo(-r,0);c.lineTo(0,-r*1.8);c.lineTo(.65*r,.6*r);c.fill();c.restore();
+    }
+    c.restore();
+  }
+
+  // Large type lives between the window and the wings. Keep the foreground line readable.
+  function rearAccent(word){
+    return !word.censored && word.end-word.start>=.32 &&
+      ['volt','signal','prism','glass','flare'].includes(word.cue?.kind);
+  }
+  function cinRearType(c,line,time,gain){
+    if(!line||line.adlibOnly||!gain||line.responses?.some(r=>r.start<=time&&time<r.end))return;
+    const w=line.words.find(w=>w.start<=time&&time<w.end);
+    // A single background accent per phrase. Rapid syllables keep just the foreground fill.
+    if(!w||line.words.find(rearAccent)!==w)return;
+    const p=(time-w.start)/(w.end-w.start),f=Math.sin(Math.PI*p);
+    const [a,b]=WORD_INKS[w.cue.kind],txt=w.text.toUpperCase();
+    const slice=['volt','signal'].includes(w.cue.kind);
+    c.save();c.font='900 318px system-ui';c.textBaseline='middle';c.textAlign='left';
+    const width=c.measureText(txt).width;
+    c.translate(136,368-40*p);c.scale(Math.min(1.65,1100/Math.max(1,width)),1.3);
+    c.globalAlpha*=f*gain*.47;
+    c.lineWidth=3;c.strokeStyle='#f9f7ff';
+    if(w.cue.kind==='glass'||w.cue.kind==='flare'){
+      // Split a second print of the glyphs, leaving the sung line intact.
+      c.fillStyle=a+'58';
+      for(let j=0;j<9;j++){
+        const step=width/9,mid=(j+.5)*step;
+        const fall=Math.max(0,(p-.36-.045*(j%3))/.55);
+        const dx=fall*(j-4)*11,dy=shardY(fall,.13+.08*(j%4))*240;
+        c.save();c.translate(mid+dx,dy);c.rotate((j%2?1:-1)*fall*.22);
+        c.beginPath();c.moveTo(-step*.5-15,-190);c.lineTo(step*.5-15,-190);
+        c.lineTo(step*.5+15,190);c.lineTo(-step*.5+15,190);c.closePath();c.clip();
+        c.fillText(txt,-mid,0);c.strokeText(txt,-mid,0);c.restore();
+      }
+      c.restore();return;
+    }
+    c.strokeText(txt,0,0);
+    if(slice){
+      for(let j=0;j<6;j++){
+        const y=-129+j*47;
+        c.save();c.beginPath();c.rect(-64,y,width+128,17+j%3*6);c.clip();
+        c.fillStyle=j%2?a:b;c.fillText(txt,32*(1-p)*Math.sin(j+Math.floor(p*9)),0);c.restore();
+      }
+    }else{
+      c.globalAlpha*=.32;c.fillStyle=a;c.fillText(txt,0,0);
+    }
+    c.restore();
+  }
+  function kineticType(c,w,time,width,h,gain,frame,low,glyph=w.text){
+    if(frame&&!w.echo)singTrail(c,w,time,width,h,gain,low);
+    if(!frame||!w.cue||w.censored||w.echo||!(gain>0 && time>w.start && time<w.end))return;
+    const p=(time-w.start)/(w.end-w.start), a=Math.sin(Math.PI*p)*Math.min(1,gain);
+    const sign=w.cue.seed%2?1:-1, [ice,rose]=WORD_INKS[w.cue.kind];
+    const strong=w.cue.kind!=='trace'||w.end-w.start>.52||frame.key==='hook';
+    const f=a*(strong?1:.42), alpha=c.globalAlpha;
+    c.save();
+    c.lineWidth=Math.max(1,h*.013); c.lineJoin='round';
+    if(frame.type==='echo'){
+      for(let k=low?2:4;k>0;k--){
+        c.globalAlpha=alpha*f*(.48-.09*k);
+        c.strokeStyle=k%2?ice:rose;
+        c.save();
+        const z=1+k*f*.052;
+        c.translate(width*.5,-k*h*.115*f);c.scale(z,z);
+        c.strokeText(glyph,-width*.5,0);
+        c.restore();
+      }
+    }else if(frame.type==='split'){
+      const n=low?4:7;
+      for(let j=0;j<n;j++){
+        c.save();
+        c.beginPath();c.rect(-h,(j/n-.5)*h,width+2*h,h/n);c.clip();
+        c.fillStyle=j%2?ice:rose;
+        c.globalAlpha=alpha*f*.76;
+        c.fillText(glyph,h*f*(j%2?1:-1)*(.12+.16*Math.sin(j*4+p*5)),0);
+        c.restore();
+      }
+    }else if(frame.type==='drift'){
+      const n=low?6:12;
+      c.strokeStyle=ice;c.globalAlpha=alpha*f*.62;
+      for(let j=0;j<n;j++){
+        c.save();c.beginPath();c.rect(width*j/n,-h,width/n+.4,h*2);c.clip();
+        c.strokeText(glyph,0,h*.21*f*Math.sin((j/n-p)*6.28));c.restore();
+      }
+    }else{
+      c.fillStyle=ice;
+      for(let k=0;k<(low?10:23);k++){
+        const u=(k*.618+w.cue.seed*.17)%1, v=(p+u)%1;
+        c.globalAlpha=alpha*f*Math.sin(Math.PI*v)*.95;
+        const x=u*width+sign*h*.22*v,y=-(.12+.78*v)*h,r=h*(.008+.008*(k%3));
+        c.fillRect(x-r,y,r*2,r);c.fillRect(x-r*.25,y-r,r*.5,r*3);
+      }
+    }
+    c.restore();
+    const stretch=frame.type==='echo'?.136:frame.type==='split'?.092:.052;
+    c.translate(width*.5,-h*f*(frame.type==='mist'?.095:.032));
+    c.transform(1+.028*f,0,sign*f*(frame.type==='split'?.11:.026),1+stretch*f,0,0);
+    c.translate(-width*.5,0);
+  }
+  function mvLens(c,W,H,frame,gain){
+    if(!frame?.impact||gain<=0)return;
+    const pulse=frame.impact;
+    c.save();c.globalCompositeOperation='screen';
+    c.translate(W*.5,H*.5);c.scale(W*.5,H*.5);
+    const flare=c.createRadialGradient(0,0,.45,0,0,1.34);
+    flare.addColorStop(0,'#704aba00');flare.addColorStop(.65,'#a886ff52');flare.addColorStop(1,'#76eeff');
+    c.globalAlpha=.46*pulse*gain;c.fillStyle=flare;c.fillRect(-1,-1,2,2);
+    c.restore();
+  }
+
+  function mvTimeline(host,player,onChange){
+    const toggle=document.createElement('button'), label=document.createElement('span');
+    const bar=document.createElement('div'),meter=document.createElement('i');
+    host.className='mv-timeline';toggle.type='button';toggle.textContent='MV';
+    toggle.setAttribute('aria-label','Dựng cảnh MV');
+    bar.className='mv-rail';host.append(toggle,label,bar);
+    const sky=document.createElement('select');
+    sky.setAttribute('aria-label','Thời tiết của Cin');
+    sky.style.cssText='max-width:100px;font:600 12px system-ui;color:#f1ebff;background:#211a38;border:0;border-radius:6px;padding:4px';
+    for(const [id,name] of Object.entries({auto:'Theo bài',rain:'Mưa',snow:'Tuyết',fog:'Sương',clear:'Quang'}))
+      sky.add(new Option(name,id));
+    host.insertBefore(sky,bar);
+    sky.onchange=()=>{cfg.cinWeather=sky.value;onChange?.()};
+    let track=null,idx=-1,enabled=null;
+    const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    toggle.onclick=()=>{cfg.mvMode=!cfg.mvMode;onChange?.();update(track)};
+    function update(bt){
+      host.hidden=!bt;
+      if(!bt){track=null;return}
+      const showSky=!onChange||soloState.displayChar==='center';
+      sky.hidden=!showSky;
+      if(sky.value!==cfg.cinWeather)sky.value=cfg.cinWeather;
+      host.style.gridTemplateColumns=showSky?'auto 1fr auto':'auto 1fr';
+      const cuts=MV_CUTS[bt.id];
+      if(track!==bt||enabled!==cfg.mvMode){
+        enabled=cfg.mvMode;track=bt;idx=-1;
+        if(onChange){
+          host.classList.toggle('inactive',!enabled);
+          bar.hidden=!enabled;
+        }
+        toggle.setAttribute('aria-pressed',String(enabled));
+        bar.replaceChildren();
+        cuts.forEach(([start,key,type],i)=>{
+          const b=document.createElement('button');
+          b.type='button';b.style.flex=String((cuts[i+1]?.[0]??bt.durationSec)-start);
+          b.style.setProperty('--tone',MV_SCENES[key][1]);
+          b.title=stamp(start)+' · '+MV_SCENES[key][0]+' · '+MV_TYPES[type];
+          b.setAttribute('aria-label','Tua tới '+b.title);
+          b.onclick=()=>{player.currentTime=start;update(bt)};
+          bar.append(b);
+        });
+        bar.append(meter);
+      }
+      const t=player.currentTime||0,frame=mvFrame(bt.id,t);
+      if(frame.i!==idx){
+        if(idx>=0)bar.children[idx].removeAttribute('aria-current');
+        idx=frame.i;bar.children[idx].setAttribute('aria-current','true');
+        label.textContent=onChange&&!enabled?'Theo âm thanh':MV_SCENES[frame.key][0]+(enabled?' · '+MV_TYPES[frame.type]:'');
+      }
+      meter.style.left=Math.min(100,100*t/bt.durationSec)+'%';
+    }
+    return update;
+  }
+  const WORD_INKS = {
+    trace:['#81ebff','#b49aff'], orbit:['#ffdc98','#ed94ff'],
+    glass:['#8dfaff','#70a0ff'], signal:['#71ffcb','#ff589e'],
+    flare:['#ff97ad','#ffcc72'], mist:['#bab3ff','#89f2ff'],
+    prism:['#69faff','#ff82ea'], volt:['#ff7499','#bb84ff']
+  };
+  // Each repeating hook has its own sequence, including the return chorus.
+  const WORD_SCORES = {
+    spellcaster:{spellcaster:'orbit prism',necromancer:'volt orbit',6:'signal volt flare',dead:'mist',password:'signal',master:'orbit',faster:'flare'},
+    naive:{ever:'mist prism',mature:'orbit glass',age:'mist',take:'trace orbit',naive:'mist glass',happy:'prism',forever:'orbit mist glass mist',believed:'orbit',wrong:'glass',arms:'mist',worry:'mist'},
+    pupstar:{artist:'trace signal prism flare',playlists:'signal',pupstar:'prism flare orbit',internet:'signal',attention:'volt',hate:'glass',love:'orbit',music:'prism'},
+    livelearn:{naive:'mist',warning:'volt',signs:'signal',mistakes:'glass',survived:'flare',alive:'orbit flare prism volt',afraid:'mist',trust:'glass'},
+    riddance:{underdog:'signal',cold:'glass',mind:'mist prism',riddance:'glass volt',bone:'glass flare volt glass',soul:'orbit prism',go:'mist flare volt prism',eyes:'orbit',vivid:'flare',colors:'prism',scar:'volt',pains:'glass',healed:'mist',bruises:'volt'},
+    heavensays:{terror:'signal volt glass',spectrum:'prism mist',nothing:'mist signal glass mist',angel:'orbit',priests:'flare',mirror:'glass',heaven:'orbit volt',tv:'signal',wrong:'volt',correct:'prism',fear:'mist',purged:'flare',mercy:'mist',spell:'signal'},
+    magicaldoctor:{ウェ:'orbit mist',ウェウェ:'prism mist',mida:'signal prism volt',namid:'glass',先生:'signal',病気:'volt',治る:'orbit',無無:'signal volt glass',セセ:'signal',go:'flare',ギャアアアアア:'glass'}
+  };
+  const cuePattern=/^[ \t]*\[fx(-echo)?:(\d+):(\d{2}(?:\.\d{1,3})?)\s+([a-z]+)\][ \t]*\r?$/gm;
+  const cueMillis=(m,sec)=>Math.round((Number(m)*60+Number(sec))*1000);
+  const stripCueLines=raw=>raw.replace(cuePattern,'').trim();
+  function stampWord(raw,start,kind,echo=false){
+    const ms=Math.round(start*1000);
+    const clean=raw.replace(cuePattern,(tag,lane,min,sec)=>Boolean(lane)===echo && cueMillis(min,sec)===ms?'':tag).trimEnd();
+    if(kind==='auto')return clean;
+    const min=String(Math.floor(ms/60000)).padStart(2,'0');
+    const sec=((ms%60000)/1000).toFixed(3).padStart(6,'0');
+    return clean+'\n[fx'+(echo?'-echo':'')+':'+min+':'+sec+' '+kind+']';
+  }
+  function scoreWords(lines,trackId,raw=''){
+    const score=Object.hasOwn(WORD_SCORES,trackId)?WORD_SCORES[trackId]:{};
+    const counts=new Map(), overrides=new Map();
+    // Optional standalone LRC directive, e.g. [fx:00:21.960 glass]
+    for(const m of raw.matchAll(cuePattern)){
+      if(Object.hasOwn(WORD_INKS,m[4])||m[4]==='off')
+        overrides.set((m[1]||'')+cueMillis(m[2],m[3]),m[4]);
+    }
+    const voices=[...new Set(lines.flatMap(vocalWords))].sort((a,b)=>a.start-b.start);
+    const leadStamps=new Set(voices.filter(w=>!w.echo).map(w=>Math.round(w.start*1000)));
+    for(const w of voices){
+      const key=w.text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+      const hit=counts.get(key)||0;
+      counts.set(key,hit+1);
+      const role=classifySpecialWordEffect(w.text);
+      const sequence=Object.hasOwn(score,key)?score[key].split(' '):null;
+      const auto={occult:'orbit',ghost:'mist',glitch:'signal',impact:'flare'}[role];
+      const fallback=trackId==='heavensays'&&/^[A-Z]$/.test(w.text)?'signal':'trace';
+      w.censored=role==='censor';
+      const stamp=Math.round(1000*w.start);
+      const kind=overrides.get((w.echo?'-echo':'')+stamp)??(w.echo&&!leadStamps.has(stamp)?overrides.get(String(stamp)):null)??(sequence?sequence[hit%sequence.length]:auto||fallback);
+      w.cue=role==='censor'||kind==='off'?null:{kind,seed:(stamp*31+hit*17)%997};
+    }
+    return lines;
+  }
+  function wordMoment(w,time,gain,quiet=false){
+    if(!w?.cue || !(gain>0 && time>=w.start && time<w.end))return null;
+    const p=(time-w.start)/(w.end-w.start);
+    const env=Math.min(1,p*6,(1-p)*4);
+    const strength=Math.min(1,gain)*env*(quiet ? .34 : 1);
+    return {...w.cue,p,strength,expand:1-(1-p)**3,ink:WORD_INKS[w.cue.kind]};
+  }
+  // Draw in the current word's local coordinates, under the original glyphs.
+  function drawWordAccent(c,w,time,width,h,gain,low=false,quiet=false){
+    const q=wordMoment(w,time,gain,quiet);
+    if(!q || !(width>0 && h>0))return;
+    const {p,seed,expand:e,kind,ink:[a,b]}=q;
+    const tau=2*Math.PI, phase=seed*.37, mid=width*.5, dir=seed%2?1:-1;
+    const n=low?10:22;
+    c.save();
+    const opacity=c.globalAlpha*q.strength;
+    c.globalAlpha=opacity;
+    c.shadowBlur=0;
+    c.lineCap='round';
+    c.lineWidth=Math.max(1.4,h*.031);
+    c.translate(mid,0);
+    const sweep=width*(p-.5);
+    const gradient=c.createLinearGradient(-mid,0,mid,0);
+    gradient.addColorStop(0,a);gradient.addColorStop(.52,'#ffffff');gradient.addColorStop(1,b);
+    c.strokeStyle=gradient;
+    c.fillStyle=gradient;
+    function star(x,y,r){
+      c.beginPath();
+      for(let i=0;i<8;i++){
+        const d=i%2?r*.24:r, t=tau*i/8;
+        c.lineTo(x+d*Math.cos(t),y+d*Math.sin(t));
+      }
+      c.closePath();c.fill();
+    }
+    if(kind==='trace'){
+      star(sweep,-h*.4,h*.076);
+    }else{
+      const r=h*.88;
+      const glow=c.createRadialGradient(sweep,0,0,sweep,0,r);
+      glow.addColorStop(0,a+'aa');glow.addColorStop(.52,b+'44');glow.addColorStop(1,b+'00');
+      c.fillStyle=glow;c.fillRect(sweep-r,-r,2*r,2*r);
+      c.fillStyle=gradient;
+      if(kind==='orbit'){
+        for(const sign of [-1,1]){
+          c.save();c.rotate(sign*(.12+.09*Math.sin(phase+p*3)));
+          const rx=mid+h*.28*e,ry=h*(.38+.17*e),angle=phase+sign*tau*p;
+          c.beginPath();c.ellipse(0,0,rx,ry,0,angle-2.9,angle);c.stroke();
+          star(rx*Math.cos(angle),ry*Math.sin(angle),h*.118);
+          c.restore();
+        }
+      }else if(kind==='mist'){
+        for(let i=1;i<=3;i++){
+          c.globalAlpha=opacity*(.38-.079*i);
+          c.strokeText(w.text,-mid+dir*i*h*.07*e,-i*h*.20*p);
+        }
+        for(let i=0;i<n;i++){
+          const t=(i*.618+p)%1;
+          c.globalAlpha=opacity*Math.sin(t*Math.PI);
+          c.beginPath();c.arc(mid*Math.sin(i*17+phase)+h*.08*Math.sin(t*5),-h*t,h*(.01+.026*t),0,tau);c.fill();
+        }
+      }else if(kind==='signal'){
+        for(let i=0;i<n;i++){
+          const x=(i/n-.5)*width;
+          const len=h*(.04+.24*Math.abs(Math.sin(phase+i*33+p*6)));
+          c.fillStyle=i%3? a:b;
+          c.fillRect(x,-h*.44,width*.6/n,-len);
+          if(i%3===0)c.fillRect(-x,h*.44,width/n,len*.64);
+        }
+        c.fillStyle='#fff';c.fillRect(sweep,-h*.52,h*.024,h*1.04);
+      }else if(kind==='volt'){
+        for(const side of [-1,1]){
+          c.beginPath();
+          for(let i=0;i<=n;i++){
+            const u=i/n, v=Math.sin(i*35+phase+p*12)*Math.sin(i*4+p*5);
+            c.lineTo((u-.5)*(width+h*.44),h*side*(.44+v*.21*Math.sin(u*Math.PI)));
+          }
+          c.globalAlpha=opacity*.32;c.lineWidth=h*.079;c.stroke();
+          c.globalAlpha=opacity;c.lineWidth=h*.018;c.stroke();
+        }
+      }else if(kind==='prism'){
+        for(let i=0;i<7;i++){
+          c.strokeStyle=['#ff7dad','#ffa56d','#ffe983','#92ffc9','#69ecff','#9baaff','#df98ff'][i];
+          const y=(i-3)*h*.056;
+          c.beginPath();c.moveTo(-mid-h*.38,-h*.49+y);
+          c.bezierCurveTo(sweep,h*(.38-e)+y,mid*.48,-h*.94+y,mid+h*.31,h*.36+y*2);
+          c.stroke();
+        }
+        star(sweep,-h*.39,h*.15);
+      }else{
+        // Glass tumbles out in facets. Flares trail the same rays in perspective.
+        for(let i=0;i<n;i++){
+          const t=phase+i*2.39996, depth=1/(1.6-.65*Math.cos(t+p*2));
+          const d=h*(.23+e*(.40+.69*depth));
+          c.save(); c.rotate(t); c.translate(d+mid*.56*Math.abs(Math.cos(t)),0);
+          c.fillStyle=i%4===0?'#fff':i%2?a:b;
+          if(kind==='glass'){
+            c.rotate(t+p*dir*3);
+            const l=h*.17*depth;
+            c.beginPath();c.moveTo(-l,0);c.lineTo(l*.7,-l*.32);c.lineTo(l*.25,l*.36);c.closePath();c.fill();
+            c.fillStyle='#fff';c.fillRect(-l*.5,0,l*.84,h*.009);
+          }else c.fillRect(-h*.38*depth,0,h*.38*depth,h*.024);
+          c.restore();
+        }
+      }
+    }
+    c.restore();
+  }
+  // Peripheral accents stay outside the portrait and never depend on frames elapsed.
+  function drawWordWings(c,W,H,words,time,gain,low=false){
+    const word=words?.find(w=>w.start<=time && time<w.end);
+    const q=wordMoment(word,time,gain);
+    if(!q || q.kind==='trace')return;
+    const {p,seed,kind,expand,ink}=q;
+    c.save();c.globalCompositeOperation='screen';
+    const base=c.globalAlpha*q.strength;
+    for(let side=0;side<2;side++){
+      c.save();c.translate(side?W:0,H*(.38+.24*Math.sin(seed+side*3)));c.scale(side?-1:1,1);
+      const reach=Math.min(W*.19,H*.41);
+      const g=c.createRadialGradient(0,0,0,0,0,reach);
+      g.addColorStop(0,ink[side]);g.addColorStop(1,ink[side]+'00');
+      c.globalAlpha=base*.46;c.fillStyle=g;c.fillRect(0,-reach,reach,2*reach);
+      c.strokeStyle=ink[side];c.fillStyle=ink[side];
+      const count=low?9:22;
+      for(let i=0;i<count;i++){
+        const u=(i+1)/(count+1),angle=(u-.5)*2.64, z=.5+.49*Math.sin(seed+i*7);
+        const d=reach*(.12+expand*(.22+.55*z));
+        c.globalAlpha=base*(.22+.6*z);c.lineWidth=H*(.0009+.002*z);
+        if(kind==='orbit'||kind==='mist'){
+          c.beginPath();c.arc(d*.7*Math.cos(angle),d*Math.sin(angle)-p*H*.1,H*(.001+.004*z),0,Math.PI*2);c.fill();
+        }else if(kind==='signal'){
+          c.fillRect(0,(u-.5)*H*.66,d*.78,H*.003);
+        }else{
+          c.beginPath();c.moveTo(d*.55*Math.cos(angle),d*.55*Math.sin(angle));
+          c.lineTo(d*Math.cos(angle),d*Math.sin(angle));c.stroke();
+        }
+      }
+      c.restore();
+    }
+    c.restore();
+  }
+
+  // Shared by the two lyric depth planes and the lightweight canvas player.
+  // The playhead comes from the current syllable, never from the frame clock.
+  function drawBacking(c,words,time,cx,cy,maxWidth,h,gain,reduced,pan=0){
+    if(!words.length || !(maxWidth>0))return;
+    c.save();
+    c.font='italic 650 '+h+'px "Be Vietnam Pro",system-ui,sans-serif';
+    c.textAlign='left';c.textBaseline='middle';c.lineJoin='round';c.lineCap='round';
+    c.shadowBlur=0;
+    const gap=words.some(w=>CJK_CHAR_RE.test(w.text))?h*.035:h*.255;
+    const widths=words.map(w=>c.measureText(w.text).width);
+    const width=widths.reduce((sum,v)=>sum+v,0)+(words.length-1)*gap;
+    const fit=Math.min(1,maxWidth/(width+1.46*h));
+    const start=words[0].start, end=words.at(-1).end;
+    const progress=Math.min(1,Math.max(0,(time-start)/Math.max(.001,end-start)));
+    const voice=words.findIndex(w=>time>=w.start && time<w.end);
+    const current=words[voice];
+    const phase=current?(time-current.start)/Math.max(.001,current.end-current.start):0;
+    const accent=current?.cue?.kind;
+    const [ice,rose]=accent && accent!=='trace'?WORD_INKS[accent]:['#8cffff','#ffade4'];
+    const energy=reduced||!accent?0:Math.sin(Math.PI*phase)*gain;
+    const alpha=c.globalAlpha;
+    const sway=energy*Math.sin(phase*Math.PI*2);
+    c.translate(cx+fit*h*(.10*sway+.12*pan),cy-.075*h*fit*energy);
+    c.scale(fit,fit);
+    const grad=c.createLinearGradient(-width/2,0,width/2,0);
+    grad.addColorStop(0,ice);grad.addColorStop(.54,'#fffaff');grad.addColorStop(1,rose);
+    let x=-width/2,head=x+width*progress;
+    for(let i=0;i<words.length;i++){
+      const w=words[i],len=widths[i];
+      const live=voice===i, upcoming=time<w.start;
+      if(live)head=x+len*phase;
+      c.save();
+      c.translate(x,live?-energy*h*.057:0);
+      if(live && !reduced){
+        drawWordAccent(c,w,time,len,h,gain,false,true);
+        singTrail(c,w,time,len,h,gain*.65,true);
+      }
+      c.globalAlpha=alpha*(upcoming ? .64:1);
+      if(w.censored){
+        c.fillStyle='#c6b5e8';
+        for(let j=0;j<len-h*.06;j+=h*.18)c.fillRect(j,-h*.2,h*.12,h*.4);
+      }else{
+        c.lineWidth=h*.093;c.strokeStyle='#120d30df';
+        c.strokeText(w.text,0,0);
+        c.fillStyle=upcoming?'#ded8fa':live?'#ddd0ff':'#fff5ff';
+        c.fillText(w.text,0,0);
+        if(live){
+          c.beginPath();c.rect(-h*.12,-h,len*phase+h*.12,2*h);c.clip();
+          c.fillStyle=grad;c.fillText(w.text,0,0);
+        }
+      }
+      c.restore();x+=len+gap;
+    }
+    // Paired curved brackets and reflected stereo ripples.
+    for(const side of [-1,1]){
+      c.save();c.scale(side,1);c.translate(width/2+h*.24,0);
+      const amplitude=energy*(1+side*.3*pan);
+      const bracket=()=>{
+        c.beginPath();c.moveTo(0,-h*.55);
+        c.bezierCurveTo(h*.28,-h*.25,h*.28,h*.25,0,h*.55);
+      };
+      bracket();c.lineWidth=h*.092;c.strokeStyle='#150d38d9';c.stroke();
+      c.lineWidth=h*.046;c.strokeStyle=side<0?ice:rose;c.stroke();
+      if(amplitude>.015){
+        c.translate(h*(.08+amplitude*.12),0);c.scale(.8,.78);
+        c.globalAlpha=alpha*.72*Math.min(1,amplitude);
+        bracket();c.stroke();
+        c.translate(h*.16,0);c.scale(.8,.68);
+        c.globalAlpha*=.58;bracket();c.stroke();
+      }
+      c.restore();
+    }
+    if(energy>.001){
+      c.strokeStyle=grad;
+      for(const dir of [1,-1]){
+        c.globalAlpha=alpha*energy*(dir===1 ? .94:.56);
+        c.lineWidth=Math.max(1,h*.024);
+        c.beginPath();
+        for(let i=0;i<=52;i++){
+          const u=i/52,px=(u-.5)*width;
+          const d=(px-head)/h;
+          const wave=Math.exp(-2*d*d)*Math.sin(d*10+phase*6.28)*Math.sin(u*Math.PI);
+          c.lineTo(px,h*(.59+dir*.13*wave));
+        }
+        c.stroke();
+      }
+      c.globalAlpha=alpha*energy;
+      c.translate(head,h*.59);
+      c.rotate(Math.PI*.25);c.fillStyle='#fff';
+      c.fillRect(-h*.045,-h*.045,h*.09,h*.09);
+    }
+    c.restore();
+  }
+
+  function setupCueEditor(host,apply){
+    const target=document.createElement('select'),type=document.createElement('select');
+    const button=document.createElement('button');
+    button.type='button';button.textContent='Gán hiệu ứng';button.className='btn btn-sm';
+    const titles={auto:'Tự động',trace:'Đốm sáng',orbit:'Quỹ đạo',glass:'Kính vỡ',signal:'Tín hiệu',
+      flare:'Tia sáng',mist:'Tan sương',prism:'Quang phổ',volt:'Tia điện',off:'Tắt'};
+    target.setAttribute('aria-label','Từ và thời điểm');
+    type.setAttribute('aria-label','Kiểu hiệu ứng');
+    for(const select of [target,type])
+      select.style.cssText='font:12px system-ui;border:0;border-radius:6px;padding:6px;max-width:160px;background:#28203e;color:#f5efff';
+    for(const [key,label] of Object.entries(titles))type.add(new Option(label,key));
+    host.append(target,type,button);
+    let list=[];
+    function sync(){type.value=list[target.selectedIndex]?.cue?.kind||'off'}
+    target.onchange=sync;
+    button.onclick=()=>{
+      const w=list[target.selectedIndex];
+      if(w && apply(w,type.value))sync();
+    };
+    return lines=>{
+      list=[...new Set(lines.flatMap(vocalWords))].filter(w=>!w.censored).sort((a,b)=>a.start-b.start);
+      target.replaceChildren();
+      for(const w of list)target.add(new Option(wcFmtT(w.start)+'  ·  '+(w.echo?'('+w.text+')':w.text),String(w.start)+(w.echo?'-echo':'')));
+      button.disabled=!list.length;
+      sync();
+    };
+  }
+  const refreshCueEditor=setupCueEditor(document.getElementById('cueEditor'),(word,kind)=>{
+    const field=document.getElementById('lrcTextarea');
+    if(field.value.replace(/\r/g,'')!==lyricState.rawLrc.replace(/\r/g,'')){
+      showToast('Áp dụng lời trước khi gán hiệu ứng');return false;
+    }
+    field.value=lyricState.rawLrc=stampWord(field.value,word.start,kind,!!word.echo);
+    scoreWords(lyricState.lines,lyricState.scoreId,field.value);
+    showToast('Đã gán · '+wcFmtT(word.start)+' · '+word.text);
+    return true;
+  });
+  const previewParams=new URLSearchParams(location.search);
+  const previewTrack=BUILTIN_TRACKS.find(bt=>bt.id===previewParams.get('track'))||BUILTIN_TRACKS.find(bt=>bt.id==='riddance');
+  function seekPreview(audio,track){
+    const at=Number(previewParams.get('t'));
+    if(at>0 && at<track.durationSec)audio.currentTime=at;
+  }
   const glCanvas = document.getElementById('glCanvas');
   const fxCanvas = document.getElementById('fxCanvas');
   const fxCtx = fxCanvas.getContext('2d');
@@ -6942,17 +7644,163 @@ lines:
   }
   const CIN_LAYERS=CIN_ART.flatMap(splitCinLayer);
   const cinPoseState={};
-  function tapCin(u,v){
-    const key = v<.32 && u>.43 && u<.54 ? 'ear_l'
+  // Cin stage coordinates are the source illustration's 1600 × 900 pixels.
+  const CIN_LOOKS={
+    riddance:['#7af5ff','#b689ff','rain'],
+    naive:['#ffbdce','#b7e1ff','snow'],
+    pupstar:['#ff66bf','#43ffdc','clear'],
+    livelearn:['#ffc083','#87e6ea','snow'],
+    spellcaster:['#f56487','#a77aff','fog'],
+    heavensays:['#ffac60','#f44576','rain'],
+    magicaldoctor:['#54efce','#ff85a4','snow']
+  };
+  function cinWorld(id,seconds,frame,bins,low,high,weather='auto',power=1){
+    const [cold,warm,sky]=CIN_LOOKS[id]||CIN_LOOKS.riddance;
+    const cuts=MV_CUTS[id],key=frame?.key;
+    const age=frame?seconds-cuts[frame.i][0]:0;
+    const left=frame?(cuts[frame.i+1]?.[0]??Infinity)-seconds:Infinity;
+    const building=frame && cuts[frame.i+1]?.[1]==='drop';
+    const charge=key==='drop'?1-smoothstep(0,.28,age):building?1-smoothstep(0,4,left):0;
+    const flare=key==='drop'?smoothstep(0,.28,age)*(1-smoothstep(.7,4.8,age)):0;
+    const bass=Math.max(0,Math.min(1,low||0)),air=Math.max(0,Math.min(1,high||0));
+    return {cold,warm,charge,flare,age,bass,air,bins,weather:weather==='auto'?sky:weather,
+      power:Math.min(1,Math.max(0,power)),wave:Math.min(1,bass*bass*.8+flare*.62)};
+  }
+  function cinGlow(c,x,y,r,hue,a){
+    if(a<=.001)return;
+    c.save();c.globalAlpha*=Math.min(1,a);
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,hue);g.addColorStop(1,hue+'00');c.fillStyle=g;
+    c.fillRect(x-r,y-r,r*2,r*2);c.restore();
+  }
+  function cinStar(c,x,y,r,hue){
+    c.save();c.translate(x,y);c.scale(r,r);c.fillStyle=hue;
+    c.beginPath();c.moveTo(0,-1);
+    c.quadraticCurveTo(.06,-.08,.84,0);c.quadraticCurveTo(.06,.08,0,1);
+    c.quadraticCurveTo(-.06,.08,-.84,0);c.quadraticCurveTo(-.06,-.08,0,-1);
+    c.fill();c.restore();
+  }
+  function cinSky(c,w,t,particles){
+    c.save();
+    c.beginPath();
+    for(const [x,r] of [[10,312],[352,573],[602,709],[826,929],[954,1074],[1102,1153]])c.rect(x,0,r-x,726);
+    c.clip();
+    cinGlow(c,449,72,166+w.bass*65,w.cold,.22+.35*w.bass+.31*w.flare);
+    if(w.weather==='rain' && w.power){
+      const flash=Math.max(0,1-Math.abs((t%14)-9)*3.5);
+      cinGlow(c,666,32,595,'#def4ff',w.power*flash*(.12+w.bass*.2));
+    }
+    if(particles){
+      for(let i=0;i<46;i++){
+        const x=52+(i*137.4)%1070,y=(i*71.57)%415;
+        c.globalAlpha=.32+.25*Math.sin(t*1.7+i)+w.air*.36;
+        cinStar(c,x,y,(2+i%6)*(1+w.air),i%3?'#fffaff':w.warm);
+      }
+      c.globalAlpha=1;
+      if(w.weather==='rain'||w.weather==='snow'){
+        const snow=w.weather==='snow';
+        for(let i=0;i<110;i++){
+          const f=(t*(snow?.037:.35)*(1+(i%7)*.095)+i*.618)%1;
+          const x=(i*117.23)%1180+(snow?28*Math.sin(t*.73+i): -15*f),y=f*740;
+          c.globalAlpha=(.23+.11*(i%4))*w.power;
+          c.fillStyle='#ddf8ff';c.beginPath();c.arc(x,y,(snow?1.2:.65)+(i%3)*.52,0,6.29);c.fill();
+          if(!snow){
+            c.strokeStyle='#c6dbff';c.lineWidth=.85;
+            c.beginPath();c.moveTo(x,y);c.lineTo(x+1,y-13-i%20);c.stroke();
+          }
+        }
+      }
+    }
+    c.globalAlpha=1;
+    for(let j=0;j<4;j++){
+      c.save();c.translate(380+j*139+130*Math.sin(t*.105+j*3),132+j*69);c.scale(1,.27);
+      cinGlow(c,0,0,245,w.warm,w.weather==='fog'?.32*w.power:.085);
+      c.restore();
+    }
+    c.restore();
+  }
+  function cinAngel(c,w,t,pose,particles){
+    c.save();
+    c.translate(969,28+pose.halo);c.rotate(-.285+pose.bones.halo[0][2]);
+    c.scale(1,.236);c.lineWidth=2.4;
+    for(let j=0;j<3;j++){
+      const a=t*.52+j*2.094;
+      c.strokeStyle=j===1?w.cold:'#fffaff';c.globalAlpha=.6+.34*w.flare;
+      c.beginPath();c.arc(0,0,207+w.flare*12,a,a+1.39);c.stroke();
+      c.save();c.translate(Math.cos(a)*207,Math.sin(a)*207);c.scale(1,4.24);
+      cinStar(c,0,0,9+8*w.bass,'#ffffff');c.restore();
+    }
+    c.restore();
+    if(!particles||!w.flare)return;
+    for(let i=0;i<17;i++){
+      const f=(i*.729+w.age*.18)%1,side=i%2?1:-1;
+      const x=(side>0?1380:245)+side*130*f+65*Math.sin(i*2+f*6);
+      c.save();c.translate(x,630-628*f);c.rotate(side*(1+.65*Math.sin(i+f*7)));
+      c.globalAlpha=w.flare*Math.sin(f*Math.PI)*.89;
+      const r=9+i%5*4;c.scale(r,r);
+      c.fillStyle=i%3?'#f5f0ff':w.cold;c.beginPath();c.moveTo(0,1);
+      c.bezierCurveTo(-.55,.43,-.44,-.44,.19,-1);c.bezierCurveTo(.42,-.34,.32,.28,0,1);c.fill();
+      c.lineWidth=.04;c.strokeStyle='#998ff1';c.beginPath();c.moveTo(-.09,1.24);c.lineTo(.11,-.55);c.stroke();
+      c.restore();
+    }
+  }
+  function cinDetails(c,w,pose,blink,lookX,lookY,eyes,phones){
+    if(eyes && blink<.98){
+      for(const [cx,cy,r,color] of [[1033,410,24,'#70dcff'],[1200,356,29,'#eb96ff']]){
+        const [u,v]=pose.point('head',cx/1600,cy/900);
+        c.save();c.translate(u*1600,v*900);c.rotate(-.24+pose.bones.head[0][2]);
+        c.globalAlpha=(1-blink)**2;
+        cinGlow(c,0,0,r*2.3,color,.12+.42*w.flare+.12*w.air);
+        c.beginPath();c.ellipse(0,0,r,r*.48,0,0,6.29);c.clip();
+        c.translate(lookX*r*.18,lookY*r*.105);
+        const pupil=r*(.17+.047*w.bass-.04*w.flare);
+        c.fillStyle='#3221706b';c.beginPath();c.ellipse(0,0,pupil,pupil*1.4,0,0,6.29);c.fill();
+        cinGlow(c,0,6,r,color,.32+w.flare*.6);
+        cinStar(c,-6,-3,4+3*w.air,'#ffffff');cinStar(c,6,4,2.4,'#ffffff');c.restore();
+      }
+    }
+    if(!phones)return;
+    const [u,v]=pose.point('body',1286/1600,593/900);
+    c.save();c.translate(1600*u,900*v);c.rotate(.32);
+    cinGlow(c,0,0,70,w.cold,.17+w.bass*.42);
+    c.shadowColor=w.cold;c.shadowBlur=4;
+    for(let j=0;j<12;j++){
+      const a=Math.min(1,Math.max(w.bins[j*2]||0,w.bins[j*2+1]||0));
+      const h=2+a*(11+14*Math.sin(j/11*Math.PI));
+      c.fillStyle=j<4?w.cold:j<8?'#ffffff':w.warm;
+      c.fillRect(j*4.4-25,-h*.5,2.5,h);
+    }
+    c.restore();
+  }
+  function cinGrade(c,W,H,w){
+    c.save();
+    const tone=c.createLinearGradient(0,H,W,0);
+    tone.addColorStop(0,w.cold);tone.addColorStop(.51,w.cold+'00');tone.addColorStop(1,w.warm);
+    c.globalAlpha=.21+.08*w.bass+.17*w.flare;c.fillStyle=tone;c.fillRect(0,0,W,H);
+    c.globalAlpha=w.charge*.28;c.fillStyle='#120c2f';c.fillRect(0,0,W,H);c.restore();
+  }
+
+  function cinPart(u,v){
+    return v<.32 && u>.43 && u<.54 ? 'ear_l'
       : v<.21 && u>.686 && u<.88 ? 'ear_r'
       : v>.59 && v<.81 && u>.44 && u<.74 ? 'plush'
       : u<.33 && v>.39 ? 'wing_l' : u>.94 && v>.17 && v<.69 ? 'wing_r'
       : v<.15 ? 'halo' : 'nod';
+  }
+  function cinDrag(state,key,dx,dy){
+    const limit=x=>Math.max(-1,Math.min(1,x));
+    state.pullL=key==='wing_l'?limit(-dy*7):0;
+    state.pullR=key==='wing_r'?limit(dy*7):0;
+    state.squeeze=key==='plush'?1:0;
+    state.stroke=key==='nod'?limit(dx*7):0;
+  }
+  function tapCin(u,v){
+    const key=cinPart(u,v);
     cinPoseState[key+'Kick']=1;
   }
   // Critically damped local joint targets. Rotations are in artwork pixels,
   // independent of viewport aspect ratio. Children inherit the neck transform.
-  function cinPose(s,t,dt,beat,voice,high,touch,tilt,wind,reduced,breathing=1){
+  function cinPose(s,t,dt,beat,voice,high,touch,tilt,wind,reduced,breathing=1,angel=0){
     const step=Math.min(.065,Math.max(0,dt));
     function joint(key,target,speed,impulse){
       const k=key+'Kick', pulse=s[k]||0;
@@ -6965,16 +7813,16 @@ lines:
     }
     const breath=joint('breath',(Math.sin(t*1.45)*2.2-voice*1.4)*breathing,9,0);
     const nod=joint('nod',beat*3+touch*2,15,8);
-    const neck=joint('neck',Math.sin(t*.83)*.006+tilt*.46,9,0);
+    const neck=joint('neck',Math.sin(t*.83)*.006+tilt*.46+.023*(s.stroke||0),9,0);
     const sway=joint('sway',wind*(Math.sin(t*1.2)*.009-neck*.55+high*.008),6,0);
-    const hug=joint('plush',.25*beat+.36*touch+.14*voice,14,1);
-    const halo=joint('halo',3*Math.sin(t*1.28)-beat*3,10,-9);
+    const hug=joint('plush',.25*beat+.36*touch+.14*voice+.72*(s.squeeze||0),14,1);
+    const halo=joint('halo',3*Math.sin(t*1.28)-beat*3-6*angel,10,-9);
     const local={
       ear_l:[806,198,joint('ear_l',-.015*Math.sin(2*t)-.031*high,21,-.105)],
       ear_r:[1240,129,joint('ear_r',.012*Math.sin(1.77*t+.6)+.026*high,18,.095)],
-      wing_l:[470,554,joint('wing_l',.013*Math.sin(t*1.1)+.013*voice,6,.045)],
-      wing_r:[1576,485,joint('wing_r',-.009*Math.sin(t*1.1-.35)-.009*voice,7,-.025)],
-      plush:[945,686,hug*.026],halo:[960,83,neck*.38]
+      wing_l:[470,554,joint('wing_l',.013*Math.sin(t*1.1)+.013*voice+.089*angel+.092*(s.pullL||0),8,.045)],
+      wing_r:[1576,485,joint('wing_r',-.009*Math.sin(t*1.1-.35)-.009*voice-.053*angel+.076*(s.pullR||0),8,-.025)],
+      plush:[945,686,hug*.026],halo:[960,83,neck*.38+joint('orbit',.046*angel+.015*high,7,0)]
     };
     const face=[1100,482,neck];
     const bones={
@@ -7036,20 +7884,91 @@ lines:
   }
   if (!gl) {
     // Canvas playback on systems without a WebGL context.
-    const track=BUILTIN_TRACKS.find(x=>x.id==='riddance');
-    const lines=parseEnhancedLrc(track.lyrics);
+    let track=previewTrack;
+    function readTrack(bt){
+      const raw=parseLrclibYamlLyricsfile(bt.lyrics)||bt.lyrics;
+      return buildLyricChunks(scoreWords(parseEnhancedLrc(raw),bt.id,raw));
+    }
+    let lines=readTrack(track);
     const stage=document.createElement('main');
     stage.style.cssText='position:fixed;inset:0;background:#0d0b22;display:grid;place-items:center;color:white;font-family:system-ui;z-index:999999;';
     const surface=document.createElement('canvas');
     surface.width=1536; surface.height=864;
     surface.style.cssText='width:min(100vw,177.77vh);height:auto;display:block';
-    const controls=document.createElement('div');
-    controls.style.cssText='position:absolute;bottom:3%;display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px 16px;background:#100d28cf;border-radius:16px;font-size:12px;letter-spacing:.08em';
-    controls.textContent='GOOD RIDDANCE   ·   2D';
+    const controls=document.createElement('section');
+    controls.setAttribute('aria-label','Trình phát nhạc');
+    controls.className='playback-panel';
+    const toolbar=document.createElement('div');
+    toolbar.className='playback-row';
+    const pick=document.createElement('select');
+    pick.setAttribute('aria-label','Chọn bài hát');
+    pick.style.cssText='max-width:min(50vw,260px);font:600 13px system-ui;color:#f1ebff;background:#211a38;border:0;border-radius:6px;padding:4px';
+    for(const bt of BUILTIN_TRACKS)pick.add(new Option(bt.title,bt.id));
+    pick.value=track.id;
+    const intensity=document.createElement('input');
+    intensity.type='range';intensity.min='0';intensity.max='1';intensity.step='0.05';intensity.value=String(cfg.wordAccent);
+    intensity.style.cssText='width:min(18vw,82px);accent-color:#b3abff';
+    intensity.setAttribute('aria-label','Hiệu ứng từng từ');
+    intensity.title='Hiệu ứng từng từ';
+    intensity.oninput=()=>cfg.wordAccent=Number(intensity.value);
+    const controlLabel=document.createElement('label');
+    controlLabel.append('Hiệu ứng ',intensity);
+    controlLabel.style.cssText='display:flex;align-items:center;gap:7px;white-space:nowrap';
+    toolbar.append(pick,controlLabel);
+    controls.append(toolbar);
     const player=new Audio(track.src);
+    seekPreview(player,track);
+    pick.onchange=()=>{
+      const resume=!player.paused;
+      track=BUILTIN_TRACKS.find(bt=>bt.id===pick.value);
+      lines=readTrack(track);
+      player.src=track.src;
+      if(resume)player.play().catch(()=>{});
+    };
     player.controls=true;
-    player.style.cssText='width:min(82vw,440px);height:36px';
-    controls.append(player);
+    player.style.cssText='color-scheme:dark;width:100%;height:34px';
+    const edit=document.createElement('details');
+    const summary=document.createElement('summary');
+    summary.textContent='Chỉnh từng từ';
+    summary.style.cssText='cursor:pointer;color:#d5c8ff';
+    const tools=document.createElement('div');
+    tools.style.cssText='display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:6px;max-width:100%';
+    edit.append(summary,tools);
+    const changes=new Map();
+    const refreshLite=setupCueEditor(tools,(w,kind)=>{
+      const raw=stampWord(changes.get(track.id)||'',w.start,kind,!!w.echo);
+      changes.set(track.id,raw);
+      scoreWords(lines,track.id,raw);
+      player.currentTime=w.start+(w.end-w.start)*.35;
+      return true;
+    });
+    refreshLite(lines);
+    pick.addEventListener('change',()=>{
+      scoreWords(lines,track.id,changes.get(track.id)||'');
+      refreshLite(lines);
+    });
+    const rail=document.createElement('div');
+    const syncMV=mvTimeline(rail,player);
+    syncMV(track);
+    player.addEventListener('timeupdate',()=>syncMV(track));
+    pick.addEventListener('change',()=>syncMV(track));
+    controls.append(player,rail,edit);
+    const collapse=document.createElement('button');
+    collapse.type='button';
+    collapse.className='playback-toggle';
+    const fold=hidden=>{
+      controls.classList.toggle('folded',hidden);
+      collapse.textContent=hidden?'Trình phát':'Thu gọn';
+      collapse.setAttribute('aria-expanded',String(!hidden));
+      collapse.title='Ẩn hoặc hiện trình phát (H)';
+    };
+    fold(false);
+    collapse.onclick=()=>fold(!controls.classList.contains('folded'));
+    window.addEventListener('keydown',e=>{
+      if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('select,input,textarea'))return;
+      if(e.key.toLowerCase()==='h'){collapse.click();collapse.focus()}
+    });
+    controls.append(collapse);
     stage.append(surface,controls);
     document.body.replaceChildren(stage);
     const c=surface.getContext('2d');
@@ -7060,9 +7979,44 @@ lines:
       return layer;
     });
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    surface.addEventListener('pointerdown',e=>{
+    let camZoom=0,camX=0,camY=0;
+    let drag=null,lookX=0,lookY=0;
+    function pointer(e){
       const box=surface.getBoundingClientRect();
-      tapCin((e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height);
+      return [((e.clientX-box.left)/box.width-camX)/(1+camZoom),
+        ((e.clientY-box.top)/box.height-camY)/(1+camZoom)];
+    }
+    surface.style.touchAction='none';
+    surface.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      const [u,v]=pointer(e);
+      surface.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,u,v,key:cinPart(u,v)};
+      tapCin(u,v);cinDrag(cinPoseState,drag.key,0,0);
+    });
+    surface.addEventListener('pointermove',e=>{
+      const [u,v]=pointer(e);
+      lookX=Math.min(1,Math.max(-1,(u-.67)*2));lookY=Math.min(1,Math.max(-1,(v-.42)*2));
+      if(drag?.id===e.pointerId)cinDrag(cinPoseState,drag.key,u-drag.u,v-drag.v);
+    });
+    surface.addEventListener('lostpointercapture',e=>{
+      if(e.pointerId===drag?.id){drag=null;cinDrag(cinPoseState,null,0,0)}
+    });
+    surface.addEventListener('pointerleave',()=>{lookX=lookY=0});
+
+    let context,fft,data;
+    player.addEventListener('play',()=>{
+      if(still)return;
+      try{
+        if(!context){
+          context=new AudioContext();
+          const meter=context.createAnalyser();meter.fftSize=1024;meter.smoothingTimeConstant=.71;
+          const source=context.createMediaElementSource(player);
+          source.connect(context.destination);source.connect(meter);
+          fft=meter;data=new Uint8Array(fft.frequencyBinCount);
+        }
+        context.resume().catch(()=>{});
+      }catch{ /* Keep native media playback when Web Audio is unavailable. */ }
     });
     let prev=-100;
     function paint(ms){
@@ -7070,10 +8024,21 @@ lines:
       if(ms-prev<32)return;
       const dt=(ms-prev)/1000;prev=ms;
       const now=player.currentTime,time=still?0:ms/1000;
-      const line=lines.find(l=>l.start<=now && now<l.end);
-      const beat=player.paused||still?0:Math.exp(-(now%.375)*11);
-      const pose=cinPose(cinPoseState,time,dt,beat,line && !player.paused ? .45 : 0,beat,0,0,1,still);
+      const line=lines.findLast(l=>l.start<=now && now<l.end);
+      if(fft&&!player.paused)fft.getByteFrequencyData(data);
+      const spectrum=extractSpectrum24(player.paused?null:data,null);
+      const beat=spectrum.zones.sub;
+      const mv=cfg.mvMode&&!still?mvFrame(track.id,now):null;
+      const world=cinWorld(track.id,now,mv,spectrum.bins,beat,spectrum.zones.air,cfg.cinWeather);
+      const blink=Math.max(0,1-Math.abs(time%4.4-2.1)*9);
+      const pose=cinPose(cinPoseState,time,dt,beat,spectrum.zones.vocal,world.air,0,0,1,still,1,world.flare);
+      const damp=1-Math.exp(-dt*10);
+      camZoom+=((mv?.zoom||0)-camZoom)*damp;
+      const clampView=x=>Math.max(-camZoom,Math.min(0,x));
+      camX=clampView(camX+(clampView(-camZoom*.69+(mv?.x||0))-camX)*damp);
+      camY=clampView(camY+(clampView(-camZoom*.39+(mv?.y||0))-camY)*damp);
       c.clearRect(0,0,1536,864);
+      c.save();c.translate(camX*1536,camY*864);c.scale(1+camZoom,1+camZoom);
       for(const layer of layers){
         if(!layer.image)continue;
         const [x,y]=layer.box;
@@ -7081,7 +8046,7 @@ lines:
         c.save();
         c.scale(.96,.96);
         if(id==='signature')c.globalAlpha=0.88+Math.sin(time*2.1)*0.10;
-        if(id==='blink')c.globalAlpha=Math.max(0,1-Math.abs(time%4.4-2.1)*9);
+        if(id==='blink')c.globalAlpha=blink;
         if(id==='x_glitch')c.globalAlpha=.54+.46*beat;
         const chain=pose.bones[id]||[];
         if(['head','blink','bangs','ear_l','ear_r'].includes(id))c.translate(0,pose.breath+pose.nod);
@@ -7103,35 +8068,86 @@ lines:
           c.scale(1+.025*pose.hug,1-.07*pose.hug);
           c.translate(-945,-693);
         }
-        c.drawImage(layer.image,Math.round(x*1600),Math.round(y*900));
+        if(id==='bg'&&mv&&world.wave>.025){
+          // Refract only the scenery, with padded source strips at both borders.
+          for(let j=0;j<900;j+=15){
+            const shift=world.wave*6*Math.sin(.025*j-now*6);
+            c.drawImage(layer.image,0,j,1600,15,-7+shift,j,1614,15.4);
+          }
+        }else c.drawImage(layer.image,Math.round(x*1600),Math.round(y*900));
         c.restore();
+        if(!still && (id==='bg'||id==='head')){
+          c.save();c.scale(.96,.96);
+          if(id==='bg'){
+            cinSky(c,world,time,true);
+            if(mv)cinRearType(c,line,now,cfg.wordAccent);
+            cinAngel(c,world,time,pose,true);
+          }else cinDetails(c,world,pose,blink,lookX+camX,lookY+camY,true,true);
+          c.restore();
+        }
       }
+      c.restore();
+      if(mv)cinGrade(c,1536,864,world);
+      mvLens(c,1536,864,mv,cfg.wordAccent);
       if(line){
         const words=line.words;
-        c.save(); c.font='bold 50px system-ui'; c.textBaseline='middle';
-        const rows=[[]]; let width=0;
-        for(const word of words){
-          const len=c.measureText(word.text).width+15;
-          if(width && width+len>535){rows.push([]);width=0}
-          rows[rows.length-1].push(word);width+=len;
+        if(!still && !line.adlibOnly)drawWordWings(c,1536,864,words,now,cfg.wordAccent,true);
+        c.save();
+        c.textBaseline='middle';
+        const gap=line.isCjk?0:17;
+        const measure=size=>{
+          c.font='800 '+size+'px system-ui';
+          return words.reduce((sum,w)=>sum+c.measureText(w.text).width+gap,-gap);
+        };
+        const preferred=words.length===1?96:68;
+        const size=Math.min(preferred,preferred*570/Math.max(1,measure(preferred)));
+        const width=measure(size),y=511;
+        const shade=c.createRadialGradient(0,0,0,0,0,1);
+        shade.addColorStop(0,'#0a0825ed');shade.addColorStop(.59,'#100e33bb');shade.addColorStop(1,'#15143500');
+        c.save();c.translate(63+width*.39,y);c.scale(300+width*.45,170);
+        c.fillStyle=shade;c.fillRect(-1,-1,2,2);c.restore();
+        if(line.adlibOnly){
+          drawBacking(c,words,now,343,y,600,words.length===1?94:74,cfg.wordAccent,still);
+          c.restore();
+          return;
         }
-        const shade=c.createLinearGradient(0,0,630,0);
-        shade.addColorStop(0,'rgba(14,9,41,.86)');shade.addColorStop(1,'rgba(14,9,41,0)');
-        c.fillStyle=shade;c.fillRect(0,200,630,rows.length*65+46);
-        rows.forEach((row,j)=>{
-          let x=56;
-          for(const word of row){
-            const y=252+j*65,len=c.measureText(word.text).width;
-            const p=Math.max(0,Math.min(1,(now-word.start)/Math.max(.01,word.end-word.start)));
-            c.fillStyle=p===1?'#ece3ff':'#b19fdb'; c.fillText(word.text,x,y);
-            if(p>0&&p<1){
-              c.save();c.beginPath();c.rect(x,y-38,len*p,76);c.clip();
-              c.fillStyle='#91ffff';c.fillText(word.text,x,y);c.restore();
-              c.fillStyle='#91ffff';c.fillRect(x,y+32,len*p,3);
-            }
-            x+=len+15;
+        const response=activeResponse(line,now);
+        if(response){
+          c.save();
+          c.globalAlpha=Math.max(0,Math.min(1,(now-response.start)/.06,(response.end-now)/.12));
+          drawBacking(c,response.words,now,346,y+101,510,54,cfg.wordAccent,still);
+          c.restore();
+        }
+        let x=60;
+        for(const word of words){
+          const len=c.measureText(word.text).width;
+          const p=Math.max(0,Math.min(1,(now-word.start)/Math.max(.01,word.end-word.start)));
+          if(!still && p>0 && p<1){
+            c.save();c.translate(x,y);
+            drawWordAccent(c,word,now,len,size,cfg.wordAccent,false,line.adlibOnly);
+            c.restore();
           }
-        });c.restore();
+          c.save();
+          c.translate(x,y);
+          kineticType(c,word,now,len,size,cfg.wordAccent,mv,true);
+          c.translate(-x,-y);
+          if(word.censored && now>=word.start+.11){
+            c.fillStyle='#e3ceff';
+            for(let k=0;k<len-3;k+=10)c.fillRect(x+k,y-size*.27,7,size*.54);
+          }else{
+            c.lineJoin='round';c.lineWidth=size*.087;c.strokeStyle='#120e2dcc';
+            c.strokeText(word.text,x,y);
+            c.fillStyle=p===1?'#ece3ff':'#c9bcec';c.fillText(word.text,x,y);
+            if(p>0&&p<1){
+              c.save();c.beginPath();c.rect(x-2,y-size,len*p+2,size*2);c.clip();
+              c.fillStyle=WORD_INKS[word.cue?.kind]?.[0]||'#91ffff';
+              c.fillText(word.text,x,y);c.restore();
+            }
+          }
+          c.restore();
+          x+=len+gap;
+        }
+        c.restore();
       }
     }
     requestAnimationFrame(paint);
@@ -8427,14 +9443,12 @@ lines:
       soloShiroFx.lanternVel += (Math.random() > 0.5 ? 1 : -1) * 1.15;
       spawnSoloShiroRing(0.136, 0.295, '253, 230, 138', 0.22);
       spawnSoloShiroBurst(0.136, 0.295, 'star', 10);
-      if (typeof showToast === 'function') showToast('Shiro · Đèn ngôi sao khẽ đung đưa ✨');
       return true;
     }
     if (hs === 'plush') {
       soloShiroFx.plushSquish = 1.0;
       spawnSoloShiroRing(0.595, 0.785, '255, 192, 221', 0.21);
       spawnSoloShiroBurst(0.595, 0.770, 'heart', 9);
-      if (typeof showToast === 'function') showToast('Shiro · Gấu thỏ ôm chặt ấm áp ♡');
       return true;
     }
     if (hs === 'clips') {
@@ -8443,7 +9457,6 @@ lines:
       soloShiroFx.earLVel += 0.75;
       spawnSoloShiroRing(0.735, 0.215, '255, 182, 213', 0.15);
       spawnSoloShiroBurst(0.735, 0.215, 'star', 8);
-      if (typeof showToast === 'function') showToast('Shiro · Kẹp tóc hồng lấp lánh ✨');
       return true;
     }
     if (hs === 'earL' || hs === 'earR') {
@@ -8454,21 +9467,18 @@ lines:
       const ev = hs === 'earL' ? 0.335 : 0.205;
       spawnSoloShiroRing(eu, ev, '244, 212, 255', 0.16);
       spawnSoloShiroBurst(eu, ev, 'star', 8);
-      if (typeof showToast === 'function') showToast('Shiro · Tai thỏ rủ khẽ rung rinh ✨');
       return true;
     }
     if (hs === 'cat') {
       soloShiroFx.catPulse = 1.0;
       spawnSoloShiroRing(0.295, 0.435, '233, 213, 255', 0.16);
       spawnSoloShiroBurst(0.295, 0.435, 'star', 8);
-      if (typeof showToast === 'function') showToast('Shiro · Mèo pixel bên cửa sổ mưa 🐾');
       return true;
     }
     if (hs === 'photo') {
       soloShiroFx.photoPulse = 1.0;
       spawnSoloShiroRing(0.955, 0.390, '255, 214, 232', 0.15);
       spawnSoloShiroBurst(0.955, 0.390, 'star', 6);
-      if (typeof showToast === 'function') showToast('Shiro · Ảnh Polaroid thỏ nhỏ ✨');
       return true;
     }
     return false;
@@ -8500,9 +9510,7 @@ lines:
         soloState.transitionFlash = Math.max(soloState.transitionFlash, 0.45);
         spawnSoloReiRing(0.874, 0.165, '233, 213, 255', 0.25);
         spawnSoloReiBurst(0.62, 0.45, 'butterfly', 8);
-        if (typeof showToast === 'function') {
-          showToast(soloReiFx.moonBoost ? 'Rei · Đã bật chế độ Trăng Tím mộng mơ' : 'Rei · Chế độ Đêm Tĩnh dịu nhẹ');
-        }
+        soloSideXBtn.setAttribute('aria-pressed',String(soloSideXBtn.classList.contains('active')));
         return;
       }
       if (curSolo === 'left') {
@@ -8512,9 +9520,7 @@ lines:
         soloState.transitionFlash = Math.max(soloState.transitionFlash, 0.42);
         spawnSoloShiroRing(0.136, 0.295, '253, 230, 138', 0.26);
         spawnSoloShiroBurst(0.136, 0.295, 'star', 12);
-        if (typeof showToast === 'function') {
-          showToast(soloShiroFx.starlightBoost ? 'Shiro · Đã bật chế độ Đèn Sao ấm áp' : 'Shiro · Chế độ Phòng Mưa dịu mắt');
-        }
+        soloSideXBtn.setAttribute('aria-pressed',String(soloSideXBtn.classList.contains('active')));
       }
     });
   }
@@ -8634,13 +9640,15 @@ lines:
     const holdFade = holdState.active
       ? Math.max(0, 1 - holdState.progress * 1.2)
       : (activeHubId ? Math.max(0.24, 1 - holdState.progress * 0.72) : 1.0);
-    const chunkDur = Math.max(0.25, (frame.chunk.end || 0) - (frame.chunk.start || 0));
-    const chunkAge = Math.max(0, frame.adjT - frame.chunk.start);
+    const segment=sec.response||frame.chunk;
+    const chunkDur = Math.max(0.08,segment.end-segment.start);
+    const chunkAge = Math.max(0,frame.adjT-segment.start);
     const chunkProg = Math.max(0, Math.min(1, chunkAge / chunkDur));
-    const inFade = Math.min(1, chunkAge / 0.24);
+    const inFade = Math.min(1,chunkAge/(sec.response ? .075:.24));
     const inEase = 1 - Math.pow(1 - inFade, 3);
     const exitP = frame.exitP ?? 1.0;
-    const alpha = frame.chunkAlpha * holdFade * inEase * (sec.role === 'adlib' ? 0.84 : 0.88);
+    const tail=sec.response?Math.min(1,Math.max(0,(segment.end-frame.adjT)/.11)):1;
+    const alpha = frame.chunkAlpha * holdFade * inEase * tail * (sec.role === 'adlib' ? .98 : .88);
     if (alpha < 0.01) {
       if (vpEl) vpEl.dataset.subLyricSlot = 'none';
       return false;
@@ -8702,6 +9710,15 @@ lines:
     subLyricCtx.globalAlpha = alpha;
     subLyricCtx.translate(ax, ay);
     if (isAdlib) subLyricCtx.rotate(adlibDrift.tilt * 0.85);
+    if(sec.response){
+      drawBacking(subLyricCtx,segment.words,frame.adjT,0,0,maxW,fontSize*1.15,
+        cfg.filtersMaster?cfg.wordAccent:0,prefersReducedMotion,stereoPan);
+      subLyricCtx.restore();
+      subLyricHasContent=true;
+      subLyricDepthSlot=sec.slot;
+      if(vpEl)vpEl.dataset.subLyricSlot=String(subLyricDepthSlot);
+      return true;
+    }
     subLyricCtx.scale(fitScale, fitScale);
     subLyricCtx.translate(-rawW * 0.5, 0);
 
@@ -8981,12 +9998,13 @@ lines:
     weatherCtx.restore();
   }
 
-  function drawWindowWeatherLayer(offX, offY, scale, timeSec) {
+  function drawWindowWeatherLayer(offX, offY, scale, timeSec, layer=null) {
+    const canvas=layer?.canvas||weatherCanvas;
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, weatherTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, weatherCanvas);
+    gl.bindTexture(gl.TEXTURE_2D, layer?.tex||weatherTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
 
-    gl.bindBuffer(gl.ARRAY_BUFFER, weatherPosBuf);
+    gl.bindBuffer(gl.ARRAY_BUFFER, layer?.pos||weatherPosBuf);
     gl.enableVertexAttribArray(locPos);
     gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
 
@@ -9003,7 +10021,7 @@ lines:
     gl.uniform1f(locHover, 0.0);
     gl.uniform1f(locDim, 0.0);
     gl.uniform3f(locRim, 1.0, 1.0, 1.0);
-    gl.uniform2f(locTexel, 1.0 / weatherCanvas.width, 1.0 / weatherCanvas.height);
+    gl.uniform2f(locTexel, 1.0 / canvas.width, 1.0 / canvas.height);
     gl.uniform1f(locGlitch, 0.0);
     gl.uniform1f(locTime, timeSec);
     gl.uniform1f(locBgPulse, 0.0);
@@ -9013,7 +10031,7 @@ lines:
     gl.uniform1f(locEyeGlow, 0.0);
     gl.uniform1f(locWindowSky, 0.0);
     gl.uniform1f(locLyricNeon, 0.0);
-    if (lastOpticalDof && lastOpticalDof.enabled && lastOpticalDof.bg && lastOpticalDof.bg.screenRadius > 0.0001) {
+    if (!layer && lastOpticalDof && lastOpticalDof.enabled && lastOpticalDof.bg && lastOpticalDof.bg.screenRadius > 0.0001) {
       const [wRadU, wRadV] = computeLayerDofUvRadius(lastOpticalDof.bg.screenRadius, [0.58, 0.0, 1.0, 0.67], scale, ASPECT);
       gl.uniform2f(locDofRad, wRadU, wRadV);
       gl.uniform1f(locDofBokeh, lastOpticalDof.bg.bokehBoost);
@@ -9028,6 +10046,25 @@ lines:
     gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
   }
 
+  function cinPass(x,y,width,height,resolution){
+    const canvas=document.createElement('canvas');
+    canvas.width=width*resolution;canvas.height=height*resolution;
+    const ctx=canvas.getContext('2d'),tex=gl.createTexture(),pos=gl.createBuffer();
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+    for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+    for(const filter of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,filter,gl.LINEAR);
+    gl.bindBuffer(gl.ARRAY_BUFFER,pos);
+    const l=x/800-1,r=(x+width)/800-1,a=1-y/450,b=1-(y+height)/450;
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([l,a,r,a,l,b,r,b]),gl.STATIC_DRAW);
+    return (plane,t,paint)=>{
+      ctx.setTransform(resolution,0,0,resolution,-x*resolution,-y*resolution);
+      ctx.clearRect(x,y,width,height);
+      paint(ctx);
+      drawWindowWeatherLayer(plane.offX,plane.offY,plane.scale,t,{canvas,tex,pos});
+    };
+  }
+  const cinWindowPass=cinPass(0,0,1600,740,.6);
+  const cinDetailPass=cinPass(920,260,470,430,1);
   // Aurora room: rear wings behind everyone, middle pair behind Cin,
   // two foreground pollinators with matching light sources on the meshes.
   function createAuroraState() {
@@ -9450,6 +10487,7 @@ lines:
     uniform float uRackFocus;
     uniform float uPerLayerDof;
     uniform float uMist;
+    uniform vec4 uWordOptics; // envelope, word progress, optical mode, seed
     uniform float uVibrance;
     varying vec2 vUv;
 
@@ -9503,6 +10541,32 @@ lines:
       // 3. Radial 3-Channel Prism Chromatic Dispersion + 180-deg Optical Shutter Motion Blur + Cinema Focus-Pull Bokeh DOF
       float edgeMask = smoothstep(0.08, 0.62, length(centered));
       vec2 caOff = centered * (0.0020 + uKick * 0.013 + uBass * 0.0045 + uDrop * 0.0032 + uFocus * 0.0038 + uIntroFlash * 0.0065) * edgeMask * uChroma;
+      // Peripheral lens response. Reuse the existing RGB taps, keeping faces still.
+      float aperture = smoothstep(0.32, 0.5, abs(centered.x));
+      float strength = aperture * uWordOptics.x;
+      if (strength > 0.001) {
+        float phase = uWordOptics.y;
+        float mode = uWordOptics.z;
+        float seed = uWordOptics.w;
+        if (mode < 1.5) {
+          // Fixed triangular facets slide apart without noise between frames.
+          vec2 cell = vec2(uv.x*aspect+uv.y*.42,uv.y)*13.0;
+          vec2 f = fract(cell);
+          float facet = hash12(floor(cell)+vec2(step(f.x,f.y),seed))-.5;
+          uv += strength*facet*vec2(.029,.018);
+          caOff += strength*facet*.03*centered;
+        } else if (mode < 2.5) {
+          float band = hash12(vec2(floor(uv.y*68.0),seed));
+          uv.x += strength*.019*smoothstep(.64,.99,band)*sin(phase*6.283+band*11.0);
+          caOff.x += strength*.006*band;
+        } else {
+          float ridge = length(p)-mix(.36,1.04,phase);
+          float ring = 1.0-smoothstep(.0,.155,abs(ridge));
+          uv -= strength*centered*ring*.021;
+          caOff += strength*centered*(.006+.016*ring);
+        }
+        uv=clamp(uv,.0005,.9995);
+      }
       vec3 centerSample = texture2D(uScene, clamp(uv, 0.0, 1.0)).rgb;
       float rCh = texture2D(uScene, clamp(uv + caOff, 0.0, 1.0)).r;
       float gCh = (uChroma > 0.01) ? texture2D(uScene, clamp(uv - caOff * 0.14, 0.0, 1.0)).g : centerSample.g;
@@ -9891,6 +10955,7 @@ lines:
   const pLocCineEdge   = gl.getUniformLocation(postProg, 'uCineEdge');
   const pLocRackFocus    = gl.getUniformLocation(postProg, 'uRackFocus');
   const pLocPerLayerDof  = gl.getUniformLocation(postProg, 'uPerLayerDof');
+  const pLocWordOptics=gl.getUniformLocation(postProg,'uWordOptics');
   const pLocMist         = gl.getUniformLocation(postProg, 'uMist');
   const pLocVibrance     = gl.getUniformLocation(postProg, 'uVibrance');
 
@@ -10847,6 +11912,9 @@ lines:
     shiroAct: { type: 'number', min: 0, max: 1 },
     reiAct: { type: 'number', min: 0, max: 1 },
     prismRoom: { type: 'number', min: 0, max: 1 },
+    cinWeather: { type: 'enum', values: ['auto','rain','snow','fog','clear'] },
+    mvMode: { type: 'boolean' },
+    wordAccent: { type: 'number', min: 0, max: 1 },
     wordTrail: { type: 'number', min: 0, max: 1 },
     fxAurora:          { type: 'number', min: 0, max: 1 },
     fxDepthAtmos:      { type: 'number', min: 0, max: 2 },
@@ -11397,7 +12465,7 @@ lines:
       };
     }
 
-    const idx = Number.isFinite(chunk.idx) ? chunk.idx : 0;
+    const idx = chunk.adlibOnly ? (chunk.voiceIndex??chunk.idx??0) : (chunk.idx??0);
     const isWhisper = Boolean(chunk.adlibOnly);
     if (isWhisper) {
       const whisperSlot = lyricBehind ? (idx % 2 === 0 ? 1 : 2) : 3;
@@ -12730,7 +13798,7 @@ lines:
       dirSign: 1,
       title: '',
       artist: '',
-      eyebrow: 'NOW PLAYING · 35MM',
+      eyebrow: 'Đang phát',
       coverUrl: ''
     };
   }
@@ -12743,7 +13811,7 @@ lines:
     state.dirSign = -(state.dirSign || 1);
     state.title = String(meta.title || 'Unknown Track').trim() || 'Unknown Track';
     state.artist = String(meta.artist || '').trim();
-    state.eyebrow = String(meta.eyebrow || 'NOW PLAYING · 35MM').trim();
+    state.eyebrow = String(meta.eyebrow || 'Đang phát').trim();
     if (typeof meta.coverUrl === 'string' && meta.coverUrl) {
       state.coverUrl = meta.coverUrl;
     }
@@ -16017,11 +17085,18 @@ lines:
       wind:express*(side<0 ? .024*Math.sin(phase*2)+.012*vocal : .036*Math.sin(phase*3)+.02*treble),
       aura:express*(.26+.46*vocal+.26*treble)
     };
+    if(input.mv && mode===1 && cam){
+      const m=input.mv;
+      targets.zoom=strength*(m.zoom+.009*vocal);
+      targets.x=strength*swing*(m.x+.005*arc);
+      targets.y=strength*(m.y-.005*vocal);
+      targets.roll=strength*swing*m.roll;
+    }
     const change = s.side!==side || s.char!==input.char;
     s.char=input.char;
     for(const key in targets) {
       const motion = key==='x'||key==='y'||key==='roll'||key==='zoom';
-      const speed = motion ? (input.hold || !cam ? 7 : 2.5) : key==='ear' ? 13 : key==='hug' ? 4 : 8;
+      const speed = motion ? (input.hold || !cam ? 7 : input.mv && mode===1 ? 6 : 2.5) : key==='ear' ? 13 : key==='hug' ? 4 : 8;
       const old = change && !motion ? 0 : s[key]||0;
       s[key]=input.reduced || (!motion && !solo)
         ? 0 : old+(targets[key]-old)*(-Math.expm1(-delta*speed));
@@ -16201,8 +17276,19 @@ lines:
     const stereoRBoost = 1.0 + audioState.stereoPan * 0.28;
     const dFx = lastDropFx;
 
+    if(cfg.mvMode&&cfg.filtersMaster&&!prefersReducedMotion&&!hasCustomAudio&&!(weMedia.active&&!audioState.playing)){
+      const frame=mvFrame(activeBuiltinTrackId,audioEl.currentTime);
+      const tint=cinWorld(activeBuiltinTrackId,audioEl.currentTime,frame,audioState.spec24,bass,high);
+      cinGrade(fxCtx,W,H,tint);
+      mvLens(fxCtx,W,H,frame,cfg.wordAccent*(1-holdState.progress));
+    }
     paintPortraitLights(fxCtx,W,H,t,portraitShot);
     paintPrismRoom(fxCtx,W,H,t,audioState,lyricFrame);
+    if(lyricFrame && cfg.filtersMaster && cfg.showLyrics && cfg.particles && !prefersReducedMotion &&
+        !lyricFrame.isWhisper && !lyricFrame.isIdleDemo){
+      drawWordWings(fxCtx,W,H,lyricFrame.chunk.words,lyricFrame.adjT,
+        cfg.wordAccent*lyricFrame.chunkAlpha*(1-holdState.progress),IS_SOFTWARE_GL);
+    }
     const isSoloView = Boolean(soloState.displayChar);
     if (soloState.displayChar === 'right') {
       renderSoloReiOverlayFX(W, H, t, dt, bass, vocal, high, drop);
@@ -17163,6 +18249,8 @@ lines:
 
   function activateCharacterHold(press) {
     if (!press || press.holdActivated) return;
+    // Local wing / plush gestures must not initiate the portrait zoom.
+    if(press.cinPart?.startsWith('wing_')||press.cinPart==='plush')return;
     press.holdActivated = true;
     const hit = press.char;
     // Hold mode is pure cinematic showcase (Logo + Character Name ONLY, zero hub controls)
@@ -17248,6 +18336,10 @@ lines:
     const overStage = (e.target === fxCanvas) && u >= 0 && u <= 1 && v >= 0 && v <= 1;
     mouse.overStage = overStage;
 
+    if(pendingPress?.cinPart){
+      const [pu,pv]=screenToCharUv(e.clientX,e.clientY);
+      cinDrag(cinPoseState,pendingPress.cinPart,pu-pendingPress.startU,pv-pendingPress.startV);
+    }
     if (pendingPress && !pendingPress.holdActivated) {
       const movedPx = Math.hypot(e.clientX - pendingPress.startX, e.clientY - pendingPress.startY);
       if (movedPx > 14) {
@@ -17344,6 +18436,10 @@ lines:
         holdActivated: false,
         timer: null
       };
+      if(inSoloMode && hit==='center'){
+        press.cinPart=cinPart(cu,cv);
+        cinDrag(cinPoseState,press.cinPart,0,0);
+      }
       press.timer = setTimeout(() => {
         if (pendingPress === press) activateCharacterHold(press);
       }, HOLD_ACTIVATION_MS);
@@ -17357,6 +18453,7 @@ lines:
   });
 
   function releaseCharacterHold(e) {
+    cinDrag(cinPoseState,null,0,0);
     const press = pendingPress;
     pendingPress = null;
     if (press) {
@@ -17645,6 +18742,8 @@ lines:
     const isPlayingForDirector = audioState.playing || audioState.weActive || (weMedia.active && weMedia.playing);
     const usingWeForStruct = weMedia.active && !audioState.playing;
     const structCurSec = Number(audioEl.currentTime) || 0;
+    const mv=cfg.mvMode&&!prefersReducedMotion&&!hasCustomAudio&&!usingWeForStruct
+      ?mvFrame(activeBuiltinTrackId,structCurSec):null;
     lastStructureSnap = (!usingWeForStruct && activeSongStructure)
       ? lookupStructureAtTime(activeSongStructure, structCurSec)
       : lookupStructureAtTime(null, 0);
@@ -17826,6 +18925,7 @@ lines:
     const activeTransRoll = lastSoloTrans.swapped ? lastSoloTrans.inRoll : lastSoloTrans.outRoll;
 
     const shotMotion = advancePortraitShot(portraitShot, {
+      mv:cfg.autoDirector&&cfg.cinemaMode?mv:null,
       char:soloState.displayChar, mode:cfg.shotMode, auto:cfg.autoCam && (cfg.cinemaShotMode==="auto" || !cfg.cinemaMode),
       expression:soloState.displayChar==='center'?1:soloState.displayChar==='left'?cfg.shiroAct:cfg.reiAct,
       reduced:prefersReducedMotion, playing:isAudioPlayingForLife,
@@ -18179,8 +19279,16 @@ lines:
       const beat=Math.min(1,audioState.kickHit*A), voice=Math.min(1,vocal);
       const touch=holdState.vals.center||0;
       const pulse=Math.min(1,beat*.6+voice*.3+drop*.4);
+      const worldOn=cfg.filtersMaster&&!prefersReducedMotion;
+      const world=cinWorld(hasCustomAudio||usingWeForStruct?null:activeBuiltinTrackId,structCurSec,
+        worldOn?mv:null,audioState.spec24,Math.max(beat,bass*.74),high,
+        cfg.cinWeather==='auto'&&!mv?effectiveWeatherMode:cfg.cinWeather,effectiveWeatherIntensity);
+      if(worldOn&&cfg.mvMode&&(hasCustomAudio||usingWeForStruct)){
+        world.flare=Math.min(1,Math.max(drop,directorState.dropShowMix));
+        world.age=effAudioTime;
+      }
       const pose=cinPose(cinPoseState,t,dt,beat,voice,high,touch,
-        mouse.x*.018+shotMotion.tilt+lastSoloMicroLife.headTilt,Hflow,prefersReducedMotion,B);
+        mouse.x*.018+shotMotion.tilt+lastSoloMicroLife.headTilt,Hflow,prefersReducedMotion,B,world.flare);
       const bgZoom = 1.054 + soloBgZoomAdd + lastSoloTrans.inBgZoom + lastSoloTrans.outZoom * 0.65;
       const charZoom = 1.046 + soloCineZoomAdd + lastSoloTrans.inCharZoom + lastSoloTrans.outZoom;
       const bg=clampLayerTransformForEdges([0,0,1,1],
@@ -18214,7 +19322,14 @@ lines:
       const still=(u,v)=>[u,v];
       const bone=id=>(u,v)=>pose.point(id,u,v);
       const part=(id,fn,light,alpha=1,p=plane)=>updateMesh('solo_cin_'+id,fn,p.offX,p.offY,p.scale,light*cfg.glow,0,0,0,t,0,alpha);
-      part('bg',still,.09+voice*.18,1,bg);
+      const refract=(u,v)=>[u+Math.sin(22*v-effAudioTime*6)*world.wave*.005*4*u*(1-u),v];
+      part('bg',worldOn&&cfg.mvMode?refract:still,.09+voice*.18,1,bg);
+      if(worldOn)cinWindowPass(bg,t,c=>{
+        if(layerVisible.solo_cin_bg)cinSky(c,world,t,cfg.particles);
+        if(cfg.mvMode&&cfg.lyricBehind&&lyricFrame&&!lyricFrame.isIdleDemo&&!lyricFrame.isShortBgMode&&cfg.showLyrics)
+          cinRearType(c,lyricFrame.chunk,lyricFrame.adjT,cfg.wordAccent*lyricFrame.chunkAlpha);
+        if(layerVisible.solo_cin_halo)cinAngel(c,world,t,pose,cfg.particles);
+      });
       drawDepthAtmosPlane(0,bg.offX,bg.offY,bg.scale,t);
       const neon=soloPrepareLyrics(bg,plane,0,t);
       // Decorative Cin neon signature stays permanently visible with gentle glow breathing regardless of lyrics
@@ -18231,6 +19346,12 @@ lines:
         const [nu,nv]=deformEyeSocketNarrowing(u,v,SOLO_EYE_RIG.center,cBlinkSolo.headNarrow);
         return pose.point('head',nu,nv);
       },.11+voice*.13);
+      if(worldOn){
+        const details={...plane,scale:plane.scale+hoverState.vals.center*.012+touch*.022};
+        cinDetailPass(details,t,c=>cinDetails(c,world,pose,cBlinkSolo.blinkAlpha,
+          mouse.x*.72+plane.offX,mouse.y*.72-plane.offY,
+          cfg.eyeLife&&layerVisible.solo_cin_head,layerVisible.solo_cin_body));
+      }
       part('blink',bone('blink'),.11+voice*.13,cBlinkSolo.blinkAlpha);
       part('bangs',bone('bangs'),.11+.13*voice);
       drawDepthAtmosPlane(1,plane.offX,plane.offY,plane.scale,t);
@@ -19130,6 +20251,15 @@ lines:
         ? (lastCineParams.vibrance || ((cp.vibrance ?? 0.10) * Math.min(1.0, cfg.fxGrade)))
         : 0;
       gl.uniform1f(pLocMist, effMist);
+      const optical=lyricFrame && !lyricFrame.isWhisper && !lyricFrame.isIdleDemo &&
+        cfg.showLyrics && cfg.filtersMaster && !prefersReducedMotion
+        ? wordMoment(lyricFrame.chunk.words.find(w=>lyricFrame.adjT>=w.start && lyricFrame.adjT<w.end),
+          lyricFrame.adjT,cfg.wordAccent*lyricFrame.chunkAlpha*(1-holdState.progress)) : null;
+      if(optical && optical.kind!=='trace'){
+        const mode={glass:1,signal:2,volt:2}[optical.kind]||3;
+        gl.uniform4f(pLocWordOptics,optical.strength*(optical.kind==='mist' ? .38:1),optical.p,mode,optical.seed);
+      }else gl.uniform4f(pLocWordOptics,0,0,0,0);
+      if(vpNode)vpNode.dataset.wordFx=optical?.kind||'none';
       gl.uniform1f(pLocVibrance, effVibrance);
       if (vpNode) vpNode.dataset.mist = effMist.toFixed(2);
       if (locUv >= 0 && locUv !== pLocQuad) gl.disableVertexAttribArray(locUv);
@@ -19388,6 +20518,7 @@ lines:
     }
   }
 
+  const updateMV=mvTimeline(document.getElementById('npMV'),audioEl,()=>scheduleSettingsSave());
   const npStructureBarEl = document.getElementById('npStructureBar');
   const npSectionCurEl = document.getElementById('npSectionCur');
   const npSectionNextEl = document.getElementById('npSectionNext');
@@ -19927,7 +21058,7 @@ lines:
       triggerTrackChangeIntroNow({
         title: meta.title,
         artist: meta.artist,
-        eyebrow: `TRACK 0${bt.index} / 0${BUILTIN_TRACKS.length} · 35MM`,
+        eyebrow: `Bài ${bt.index} / ${BUILTIN_TRACKS.length}`,
         coverUrl: cachedArt ? cachedArt.url : ''
       });
     } else {
@@ -19980,7 +21111,7 @@ lines:
     triggerTrackChangeIntroNow({
       title: meta.title,
       artist: meta.artist || 'Custom Audio',
-      eyebrow: 'NOW PLAYING · AUDIO',
+      eyebrow: 'Tệp âm thanh',
       coverUrl: ''
     });
     loadEmbeddedCoverForTrack(fileKey, file);
@@ -20209,6 +21340,7 @@ lines:
     ['slFxRimLight',   'valFxRimLight',   'fxRimLight',   v => v.toFixed(2)],
     ['slFxPrismRoom', 'valFxPrismRoom', 'prismRoom', v => v.toFixed(2)],
     ['slFxWordTrail', 'valFxWordTrail', 'wordTrail', v => v.toFixed(2)],
+    ['slFxWordAccent', 'valFxWordAccent', 'wordAccent', v => v.toFixed(2)],
     ['slFxAurora', 'valFxAurora', 'fxAurora', v => v.toFixed(2)],
     ['slFxDepthAtmos', 'valFxDepthAtmos', 'fxDepthAtmos', v => v.toFixed(2)],
     ['slFxSketch',   'valFxSketch',   'fxSketch',   v => Math.round(v * 100) + '%'],
@@ -20226,6 +21358,7 @@ lines:
     ['hubSlRimLight',   'hubValRimLight',   'fxRimLight',   v => v.toFixed(2)],
     ['hubSlPrismRoom', 'hubValPrismRoom', 'prismRoom', v => v.toFixed(2)],
     ['hubSlWordTrail', 'hubValWordTrail', 'wordTrail', v => v.toFixed(2)],
+    ['hubSlWordAccent', 'hubValWordAccent', 'wordAccent', v => v.toFixed(2)],
     ['hubSlAurora', 'hubValAurora', 'fxAurora', v => v.toFixed(2)],
     ['hubSlDepthAtmos', 'hubValDepthAtmos', 'fxDepthAtmos', v => v.toFixed(2)],
     ['hubSlDropShow',   'hubValDropShow',   'dropShowIntensity', v => Math.round(v * 100) + '%'],
@@ -20442,7 +21575,7 @@ lines:
     chkLyricBehind.checked = cfg.lyricBehind;
     if (lyricDepthBtn) {
       lyricDepthBtn.classList.toggle('active', cfg.lyricBehind);
-      lyricDepthBtn.textContent = cfg.lyricBehind ? 'Sau NV' : 'Trước mặt';
+      lyricDepthBtn.textContent = cfg.lyricBehind ? 'Phân lớp' : 'Trước mặt';
     }
     syncHubToggles();
     scheduleSettingsSave();
@@ -20450,17 +21583,17 @@ lines:
   if (lyricDepthBtn) {
     lyricDepthBtn.addEventListener('click', () => {
       setLyricBehind(!cfg.lyricBehind);
-      showToast(cfg.lyricBehind ? 'Chữ ngắn giãn kín nền sau · Chữ còn lại random lớp & vị trí' : 'Toàn bộ chữ luôn hiển thị trước mặt nhân vật');
+      showToast(cfg.lyricBehind ? 'Lời hát phân lớp' : 'Lời hát ở trước nhân vật');
     });
   }
   lyricToggleBtn.addEventListener('click', () => {
     setShowLyrics(!cfg.showLyrics);
-    showToast(cfg.showLyrics ? 'Đã bật Lyric 1–3 chữ' : 'Đã tắt Lyric');
+    showToast(cfg.showLyrics ? 'Đã bật lời hát' : 'Đã tắt lời hát');
   });
   chkLyrics.addEventListener('change', () => setShowLyrics(chkLyrics.checked));
   chkLyricBehind.addEventListener('change', () => {
     setLyricBehind(chkLyricBehind.checked);
-    showToast(cfg.lyricBehind ? 'Chữ ngắn giãn kín nền sau · Chữ còn lại random lớp & vị trí' : 'Toàn bộ chữ luôn nổi trước toàn bộ nhân vật');
+    showToast(cfg.lyricBehind ? 'Lời hát phân lớp' : 'Lời hát ở trước nhân vật');
   });
 
   document.getElementById('lrcSearchBtn').addEventListener('click', () => searchLrclib(lrcQueryInput.value, false));
@@ -20523,7 +21656,7 @@ lines:
     hasCustomAudio = false;
     loadLrcText(bt.lyrics, bt.statusMsg, 'sample');
     syncBuiltinTrackButtons();
-    showToast(`Đã nạp lại bản sync mẫu ${bt.title}`);
+    showToast(`Đã khôi phục lời hát của ${bt.title}`);
   });
   document.getElementById('lrcCopyBtn').addEventListener('click', () => {
     const txt = document.getElementById('lrcTextarea').value || lyricState.rawLrc;
@@ -20742,7 +21875,7 @@ lines:
   }
   nightToggleBtn.addEventListener('click', () => {
     setNightTheme(!cfg.nightTheme, true);
-    showToast(cfg.nightTheme ? 'Đã bật Theme Đêm' : 'Đã chuyển sang Ban ngày');
+    showToast(cfg.nightTheme ? 'Đã chuyển sang ban đêm' : 'Đã chuyển sang ban ngày');
   });
   chkNightTheme.addEventListener('change', () => setNightTheme(chkNightTheme.checked, true));
 
@@ -20758,7 +21891,7 @@ lines:
   }
   filterToggleBtn.addEventListener('click', () => {
     setFiltersMaster(!cfg.filtersMaster);
-    showToast(cfg.filtersMaster ? 'Đã bật Filter hậu kỳ' : 'Đã tắt Filter hậu kỳ');
+    showToast(cfg.filtersMaster ? 'Đã bật hậu kỳ' : 'Đã tắt hậu kỳ');
   });
   chkFiltersMaster.addEventListener('change', () => setFiltersMaster(chkFiltersMaster.checked));
 
@@ -21007,6 +22140,7 @@ lines:
       if (npTimeCur && !npSeeking) npTimeCur.textContent = formatTime(curSec);
       if (npTimeDur) npTimeDur.textContent = formatTime(durSec);
       if (npSeek && !npSeeking) npSeek.value = String(Math.round(Math.max(0, Math.min(1, curSec / durSec)) * 1000));
+      updateMV(usingWeMedia||hasCustomAudio?null:BUILTIN_TRACKS.find(b=>b.id===activeBuiltinTrackId));
       updateNowPlayingStructureActive(usingWeMedia ? lookupStructureAtTime(null, 0) : lastStructureSnap);
       const npVals = [audioState.bassEnv, audioState.midEnv, audioState.energy, audioState.highEnv, (audioState.bassEnv + audioState.highEnv) * 0.5];
       npBars.forEach((sp, i) => { sp.style.height = Math.max(4, Math.round((isActuallyPlaying ? (0.15 + npVals[i] * 0.85) : 0.16) * 18)) + 'px'; });
@@ -21075,13 +22209,14 @@ lines:
   syncCinemaUI();
   applyLyricStyle();
   const cinPreview = new URLSearchParams(location.search).get('scene')==='cin';
-  selectBuiltinTrack(cinPreview?'riddance':activeBuiltinTrackId, { autoPlay: false, silent: true });
+  selectBuiltinTrack(cinPreview?previewTrack.id:activeBuiltinTrackId, { autoPlay: false, silent: true });
   if(cinPreview) {
+    seekPreview(audioEl,previewTrack);
     setShowLyrics(true);
     enterSoloCharacter('center');
     const play=document.createElement('button');
     play.type='button';
-    play.textContent='▶   GOOD RIDDANCE';
+    play.textContent='▶   '+previewTrack.title;
     play.style.cssText='position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:#18132de8;border:1px solid #cec3ff90;color:white;padding:13px 24px;font:600 13px system-ui;letter-spacing:2px;border-radius:10px;cursor:pointer;z-index:130';
     play.onclick=()=>togglePlay();
     audioEl.addEventListener('playing',()=>play.remove(),{once:true});

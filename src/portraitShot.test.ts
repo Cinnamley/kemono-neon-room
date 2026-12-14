@@ -40,3 +40,14 @@ test('Bounded output even when dropped frames and fast tracks coincide',()=>{
     assert.ok(Math.abs(s.x)<.074 && Math.abs(s.y)<.033 && s.zoom<.154 && Math.abs(s.roll)<.009);
   }
 });
+
+test('MV camera opens at drops and yields to manual framing, holds and reduced motion',()=>{
+  const mv={x:.02,y:-.006,zoom:.12,roll:.003};
+  const push=run({mv});
+  assert.ok(push.zoom>run({mv:{...mv,zoom:.016}}).zoom+.09);
+  assert.deepEqual(run({mv,mode:2}),run({mode:2}));
+  for(const state of [{auto:false},{hold:1},{reduced:true},{mode:0}]){
+    const s=run({mv,...state});
+    assert.equal(s.zoom,0);assert.equal(s.x,0);
+  }
+});

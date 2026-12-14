@@ -1,30 +1,23 @@
 # Kemono Neon Room
 
-32-Layer Live2D Audio-Reactive Wallpaper Engine with optical motion blur, cinematic anamorphic film pipeline, hierarchical spring physics, and kinetic lyrics.
+Hình nền tương tác với Cin, Shiro và Rei. Bảy bài nhạc đi kèm có lời đồng bộ và các cảnh được đặt theo từng đoạn nhạc.
 
-## Wallpaper Engine
+## Dùng trong Wallpaper Engine
 
-This is a web wallpaper for Wallpaper Engine (`index.html` + `project.json`).
+1. Chép thư mục dự án vào `wallpaper_engine/projects/myprojects/kemono-neon-room`. Giữ `index.html`, `project.json`, `preview.jpg` và thư mục `assets` cạnh nhau.
+2. Chọn **Kemono Neon Room** trong Wallpaper Engine.
+3. Bấm Cin để mở trình phát, Shiro để chỉnh chuyển động hoặc Rei để chỉnh đồ họa. Bấm đúp để vào cảnh riêng. Nhấn **Esc** để về phòng chính.
 
-1. Copy this folder to `.../wallpaper_engine/projects/myprojects/kemono-neon-room`
-2. Open Wallpaper Engine and select "Kemono Neon Room"
+## Nhạc và lời hát
 
-## Aurora lighting
+- **MV** bật hoặc tắt chuyển cảnh theo bài. Bấm một đoạn màu để tua đến cảnh đó.
+- Trong cảnh Cin, chọn **Theo bài** hoặc đổi thời tiết. Kéo cánh hoặc nhấn giữ gấu bông để tương tác.
+- Trong **Sửa lời**, nạp LRC hoặc YAML rồi chọn **Áp dụng lời**. Lời trong ngoặc là giọng bè. Nếu chỉ có mốc theo dòng, thời điểm từng từ được ước lượng.
+- Chọn từ và hiệu ứng rồi bấm **Gán hiệu ứng**. Sao chép LRC để giữ các thay đổi.
+- **H** ẩn hoặc hiện thanh điều khiển. Khi trình duyệt thiếu WebGL, bản Canvas hiển thị riêng cảnh Cin với trình phát thu gọn được.
 
-Select **Cực quang** in the graphics panel for a wide shot of the main room. The aurora moves to the bass, and the wing lights respond to higher frequencies. Move the pointer over the scene to guide the blue butterfly. It returns to its path after a few seconds of inactivity.
+## Chạy trên máy
 
-- **Cực quang · Phòng chính** controls the sky, reflected light and framing. Select **Night** to return to the previous look.
-- Turn off particles to hide the butterflies. Reduced motion holds the sky and wings still.
-- The GPU renderer diffuses highlights at three resolutions. Software rendering skips these extra passes.
-- Existing saved presets retain their previous lighting. New profiles start with Aurora.
+Dùng Node.js 24. Chạy `npm install` rồi `npm run dev`. Mở địa chỉ Vite hiển thị và thêm `?scene=cin&track=riddance&t=55` để xem đoạn trước drop.
 
-Run the tests with `node --test src/*.test.ts` on Node 24.
-
-## Run Locally (preview)
-
-**Prerequisites:** Node.js
-
-1. Install dependencies:
-   `npm install`
-2. Run the app:
-   `npm run dev`
+Chạy `npm test` để kiểm thử, `npm run lint` để kiểm tra TypeScript và `npm run build` để tạo bản web trong `dist/`.

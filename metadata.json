@@ -1,8 +1,6 @@
 {
   "name": "Kemono Neon Room",
-  "description": "32-Layer Live2D Audio-Reactive Wallpaper Engine with optical motion blur, cinematic anamorphic film pipeline, hierarchical spring physics, and kinetic lyrics.",
+  "description": "Hình nền tương tác với Cin, Shiro và Rei. Chọn bài hát để xem ánh sáng, chuyển động và lời hát thay đổi theo nhạc.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }

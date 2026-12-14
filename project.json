@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "32-layer ultra-detailed anatomical Live2D audio-reactive wallpaper featuring procedural cozy ambient soundscapes, drowsy night-owl companion life cycle, Kemono paper-sketch mode, 24-band spectrum scene triggers, filmic cinema director with rack-focus DOF & 2.39:1 scope bars, independent saccadic eyes & blinks, true dual-channel stereo BPM groove, circadian sky & window weather, and kinetic karaoke lyrics.",
+  "description": "Hình nền tương tác với Cin, Shiro và Rei. Chọn bài hát để xem ánh sáng, chuyển động và lời hát thay đổi theo nhạc.",
   "file": "index.html",
   "general": {
     "properties": {
@@ -168,13 +168,13 @@
       },
       "show_lyrics": {
         "order": 117,
-        "text": "Hiển thị Lyric chạy từng chữ",
+        "text": "Hiện lời bài hát",
         "type": "bool",
         "value": true
       },
       "lyric_scale": {
         "order": 118,
-        "text": "Cỡ chữ Lyric",
+        "text": "Cỡ chữ",
         "type": "slider",
         "value": 1.0,
         "min": 0.7,
@@ -185,7 +185,7 @@
       },
       "lyric_offset": {
         "order": 119,
-        "text": "Độ lệch đồng bộ Lyric (ms)",
+        "text": "Độ lệch lời hát (ms)",
         "type": "slider",
         "value": 0,
         "min": -1000,
@@ -195,13 +195,13 @@
       },
       "lyric_behind": {
         "order": 120,
-        "text": "Lyric nền sau (chữ ngắn giãn full cao) & Random lớp",
+        "text": "Cho phép chữ sau nhân vật",
         "type": "bool",
         "value": true
       },
       "split_sub_lyrics": {
         "order": 121,
-        "text": "Tách tầng chiều sâu cho câu thì thầm & ad-lib",
+        "text": "Tách lời bè",
         "type": "bool",
         "value": true
       },
@@ -295,7 +295,7 @@
       },
       "night_theme": {
         "order": 199,
-        "text": "Theme Đêm (Midnight Moonlight)",
+        "text": "Ban đêm (Midnight Moonlight)",
         "type": "bool",
         "value": true
       },
@@ -525,7 +525,7 @@
     "Music",
     "Relaxing"
   ],
-  "title": "Kemono Neon Room — 32-Layer Live2D Audio-Reactive",
+  "title": "Kemono Neon Room — 32-Layer",
   "type": "web",
   "version": 8
 }

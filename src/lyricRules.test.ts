@@ -805,7 +805,7 @@ test('BG-lyric glowing eyes stay bright on dimmed silhouettes, extinguish cleanl
 test('Test Track #2 (fur:trash - NAIVE) inline-tag YAML parses word-sync, silence breaks, clean parens, and stutter effects', () => {
   const naiveTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'naive');
   assert.ok(naiveTrack, 'Expected built-in NAIVE track in BUILTIN_TRACKS');
-  assert.equal(naiveTrack.src, '/assets/aistudio/NAIVE_1bf0ae5d.mp3');
+  assert.equal(naiveTrack.src, 'assets/music/naive.mp3');
 
   const lrc = helpers.parseLrclibYamlLyricsfile(helpers.SAMPLE_NAIVE_YAML);
   assert.ok(lrc, 'Inline <mm:ss.xx> YAML format must convert to Enhanced LRC');
@@ -1592,9 +1592,9 @@ test('27. Test Track #3 (INTERNET PUPSTAR feat. pawcord) word sync, silence brea
   assert.equal(pupTrack.durationSec, 216);
   assert.equal(
     pupTrack.src,
-    '/assets/aistudio/fur_trash__pawcord__Miko_Kaila_-_INTERNET_PUPSTAR__feat._pawcord___1__b83f7d0a.mp3'
+    'assets/music/internet-pupstar.mp3'
   );
-  const audioDiskPath = path.resolve(process.cwd(), 'public', pupTrack.src.replace(/^\//, ''));
+  const audioDiskPath = path.resolve(process.cwd(), pupTrack.src.replace(/^\//, ''));
   assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
 
   // Parse YAML -> Enhanced LRC -> Lines -> Chunks
@@ -1816,8 +1816,8 @@ test('30. Embedded Audio Cover Art Extraction (3 real MP3s + MP4), Track-Change 
   // 1. Extract real embedded ID3v2 APIC cover art from all 3 bundled MP3 tracks on disk
   const bundledTracks = [
     { file: 'assets/SPARKLEWOLF RADIO - Spellcaster!.mp3', expectedMime: 'image/jpeg', magic: [0xFF, 0xD8, 0xFF] },
-    { file: 'public/assets/aistudio/NAIVE_1bf0ae5d.mp3', expectedMime: 'image/png', magic: [0x89, 0x50, 0x4E, 0x47] },
-    { file: 'public/assets/aistudio/fur_trash__pawcord__Miko_Kaila_-_INTERNET_PUPSTAR__feat._pawcord___1__b83f7d0a.mp3', expectedMime: 'image/jpeg', magic: [0xFF, 0xD8, 0xFF] },
+    { file: 'assets/music/naive.mp3', expectedMime: 'image/png', magic: [0x89, 0x50, 0x4E, 0x47] },
+    { file: 'assets/music/internet-pupstar.mp3', expectedMime: 'image/jpeg', magic: [0xFF, 0xD8, 0xFF] },
   ];
   for (const item of bundledTracks) {
     const abs = path.resolve(process.cwd(), item.file);
@@ -2361,11 +2361,11 @@ test('34. Test Track #4 (LIVE & LEARN Interlude) word-level sync, speedcore drop
   assert.equal(llTrack.durationSec, 189);
   assert.equal(
     llTrack.src,
-    '/assets/aistudio/fur_trash__Miko_Kailaste_-_LIVE___LEARN__Interlude__d91c29c0.mp3'
+    'assets/music/live-and-learn.mp3'
   );
 
   // Audio file exists on disk and contains embedded ID3 APIC album cover art
-  const audioDiskPath = path.resolve(process.cwd(), 'public', llTrack.src.replace(/^\//, ''));
+  const audioDiskPath = path.resolve(process.cwd(), llTrack.src.replace(/^\//, ''));
   assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
   const mp3Buf = fs.readFileSync(audioDiskPath);
   const cover = helpers.extractEmbeddedAudioCover(
@@ -2645,11 +2645,11 @@ test('Track #6 (HEAVEN SAYS MANDELA MIX) LRCLIB sync, instrumental drop breaks, 
   assert.ok(Math.abs(hsTrack.durationSec - 257.045) < 0.5);
   assert.equal(
     hsTrack.src,
-    '/assets/aistudio/Z_Sharp_Studios_-_HEAVEN_SAYS__MANDELA_MIX__30c168a8.mp3'
+    'assets/music/heaven-says.mp3'
   );
 
   // Audio file exists on disk and contains embedded ID3 APIC album cover art
-  const audioDiskPath = path.resolve(process.cwd(), 'public', hsTrack.src.replace(/^\//, ''));
+  const audioDiskPath = path.resolve(process.cwd(), hsTrack.src.replace(/^\//, ''));
   assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
   const mp3Buf = fs.readFileSync(audioDiskPath);
   const cover = helpers.extractEmbeddedAudioCover(
@@ -2704,11 +2704,11 @@ test('Track #7 (MARETU - マジカルドクター) LRCLIB sync, speedcore drop b
   assert.ok(Math.abs(mdTrack.durationSec - 220.238) < 0.5);
   assert.equal(
     mdTrack.src,
-    '/assets/aistudio/MARETU_-__________782d48c9.mp3'
+    'assets/music/magical-doctor.mp3'
   );
 
   // Audio file exists on disk and contains embedded ID3 APIC album cover art
-  const audioDiskPath = path.resolve(process.cwd(), 'public', mdTrack.src.replace(/^\//, ''));
+  const audioDiskPath = path.resolve(process.cwd(), mdTrack.src.replace(/^\//, ''));
   assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
   const mp3Buf = fs.readFileSync(audioDiskPath);
   const cover = helpers.extractEmbeddedAudioCover(
