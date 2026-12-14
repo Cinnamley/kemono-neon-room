@@ -1820,7 +1820,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    :where(html:not(.full-motion)) *, :where(html:not(.full-motion)) *::before, :where(html:not(.full-motion)) *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;

@@ -28,3 +28,11 @@ Hình nền tương tác với Cin, Shiro và Rei. Tám bài nhạc đi kèm có
 Dùng Node.js 24. Chạy `npm install` rồi `npm run dev`. Mở địa chỉ Vite hiển thị và thêm `?scene=cin&track=riddance&t=55` để xem đoạn trước drop.
 
 Chạy `npm test` để kiểm thử, `npm run lint` để kiểm tra TypeScript và `npm run build` để tạo bản web trong `dist/`.
+
+## v15 · Lively Wallpaper
+
+Kéo ZIP bản build vào Lively để nhập cả LivelyInfo.json và LivelyProperties.json.
+Nếu tự build, chạy npm run build rồi nén nội dung bên trong dist, để index.html ở gốc ZIP.
+Mở Customize để chỉnh tiết kiệm GPU, độ nhạy nhạc, parallax, ánh sáng và lời hát.
+
+Lively gửi phổ âm thanh và thông tin bài từ Windows. Tên bài và nghệ sĩ có thể được gửi tới LRCLIB để tìm lời như trong Wallpaper Engine. Thời gian lời nhạc ngoài chỉ ước tính từ lúc nhận tên bài, có thể lệch khi tua, tạm dừng hoặc mở giữa bài. Dùng trình phát tích hợp để đồng bộ theo thời gian thực của bài.

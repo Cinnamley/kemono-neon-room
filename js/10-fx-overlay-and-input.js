@@ -148,7 +148,7 @@
   let atmosClockAccum = 1.0;
   let lastClockKey = '';
   const dropShockwaves = [];
-  const reducedMotionMq = (typeof window !== 'undefined' && window.matchMedia)
+  const reducedMotionMq = !fullMotion && (typeof window !== 'undefined' && window.matchMedia)
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
   let prefersReducedMotion = Boolean(reducedMotionMq && reducedMotionMq.matches);

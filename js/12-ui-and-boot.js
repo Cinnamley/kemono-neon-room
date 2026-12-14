@@ -1786,7 +1786,7 @@
     const durSec = getActiveHubDuration();
     const isActuallyPlaying = usingWeMedia ? weMedia.playing : audioState.playing;
     timeDisplay.textContent = audioState.weActive
-      ? 'Wallpaper Engine Audio'
+      ? wallpaperHost + ' Audio'
       : `${formatTime(curSec)} / ${formatTime(durSec)}`;
 
     // Live 24-band Spectrum & Trigger Console (draws ONLY while Studio -> Hậu kỳ is visible, 0 idle overhead)

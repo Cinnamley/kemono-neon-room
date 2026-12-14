@@ -571,6 +571,8 @@
     return true;
   });
   const previewParams=new URLSearchParams(location.search);
+  const fullMotion = previewParams.get("fx") !== "0";
+  document.documentElement.classList.toggle("full-motion", fullMotion);
   const previewTrack=BUILTIN_TRACKS.find(bt=>bt.id===previewParams.get('track'))||BUILTIN_TRACKS.find(bt=>bt.id==='riddance');
   function seekPreview(audio,track){
     const at=Number(previewParams.get('t'));
@@ -1019,7 +1021,7 @@
       image.src=d.src;
       return layer;
     });
-    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still=!fullMotion && matchMedia('(prefers-reduced-motion: reduce)').matches;
     let camZoom=0,camX=0,camY=0;
     let drag=null,lookX=0,lookY=0,parallax=0;
     function pointer(e){
@@ -1067,7 +1069,8 @@
       const now=player.currentTime,time=still?0:ms/1000;
       const line=lines.findLast(l=>l.start<=now && now<l.end);
       if(fft&&!player.paused)fft.getByteFrequencyData(data);
-      const spectrum=extractSpectrum24(player.paused?null:data,null);
+      const systemAudio = player.paused && audioState.weActive && (wallpaperHost !== 'Lively' || performance.now() - lastLivelySound < 500);
+      const spectrum=extractSpectrum24(player.paused?null:data,systemAudio?audioState.eq14:null);
       const light=stepWindowLight(windowLight,dt,spectrum.zones.sub,spectrum.zones.vocal,spectrum.zones.air);
       const beat=light.low;
       const mv=cfg.mvMode&&!still?mvFrame(track.id,now):null;
@@ -1197,7 +1200,8 @@
         c.restore();
       }
     }
-    requestAnimationFrame(paint);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(paint), {once:true});
+    else requestAnimationFrame(paint);
 
     window.__KNR_NO_WEBGL = true;
     gl = new Proxy({}, { get: (_, p) => (p === "getProgramParameter" || p === "getShaderParameter") ? () => true : () => 0 });
@@ -1210,16 +1214,16 @@
     if (typeof showToast === 'function') showToast('Đang tạm khôi phục đồ họa WebGL...');
   }, false);
   glCanvas.addEventListener('webglcontextrestored', () => {
-    glContextLost = false;
-    resize();
-    if (typeof showToast === 'function') showToast('Đã khôi phục đồ họa WebGL');
+    // All existing programs, buffers and textures are invalid after restoration.
+    // Re-run the full initialization before allowing another frame.
+    window.location.reload();
   }, false);
 
   const IS_SOFTWARE_GL = (() => {
     try {
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
       const r = String((dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || '');
-      return /swiftshader|llvmpipe|software|angle.*google/i.test(r);
+      return /swiftshader|llvmpipe|software|microsoft basic render driver/i.test(r);
     } catch (_) { return false; }
   })();
 
@@ -1851,6 +1855,7 @@
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
   const meshes = {};
+  const localTextures = IS_HTTP ? {} : /* LOCAL_TEXTURES */ {};
   let loadedCount = 0;
 
   function createLayerMesh(def) {
@@ -1929,7 +1934,7 @@
       mesh.texH = source.height;
       loadedCount++;
     };
-    img.src = src;
+    img.src = localTextures[src] || src;
 
     meshes[id] = mesh;
   }

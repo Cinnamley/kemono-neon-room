@@ -74,8 +74,7 @@
     }
   }
 
-  if (typeof window.wallpaperRegisterAudioListener === 'function') {
-    window.wallpaperRegisterAudioListener((arr) => {
+  function receiveSpectrum(arr) {
       if (!arr || arr.length < 64) return;
       audioState.weActive = true;
       let sb = 0, b = 0, m = 0, vc = 0, h = 0;
@@ -105,7 +104,9 @@
         const vr = hasStereo ? (arr[idx + 64] || 0) : vl;
         audioState.eq14[k] = Math.min(1.15, 0.5 * (vl + vr) * 1.48);
       }
-    });
+  }
+  if (typeof window.wallpaperRegisterAudioListener === 'function') {
+    window.wallpaperRegisterAudioListener(receiveSpectrum);
   }
 
   // Smoothly interpolate Wallpaper Engine / Windows SMTC playback time between sparse browser/YouTube timeline events
@@ -536,8 +537,7 @@
   };
   let onWeMediaUpdate = null;
 
-  if (typeof window.wallpaperRegisterMediaPropertiesListener === 'function') {
-    window.wallpaperRegisterMediaPropertiesListener((ev) => {
+  function receiveTrack(ev) {
       if (!ev || !ev.title) {
         weMedia.active = false;
         weMedia.playing = false;
@@ -589,7 +589,9 @@
         }
       }
       if (typeof onWeMediaUpdate === 'function') onWeMediaUpdate();
-    });
+  }
+  if (typeof window.wallpaperRegisterMediaPropertiesListener === 'function') {
+    window.wallpaperRegisterMediaPropertiesListener(receiveTrack);
   }
   if (typeof window.wallpaperRegisterMediaPlaybackListener === 'function') {
     window.wallpaperRegisterMediaPlaybackListener((ev) => {
@@ -711,7 +713,72 @@
     }
   };
 
+  // Hosts announce themselves through their callbacks. Leave browser audio local.
+  const nativeEngine = typeof window.wallpaperRegisterAudioListener === 'function'
+    || typeof window.wallpaperRegisterMediaPropertiesListener === 'function';
+  let wallpaperHost = nativeEngine ? 'Wallpaper Engine' : 'Browser';
+  let lastLivelySound = -Infinity;
+  const livelyBands = new Float32Array(64);
+  function parseLively(value) {
+    if (typeof value !== 'string') return value;
+    try { return JSON.parse(value); } catch { return undefined; }
+  }
+  if (!nativeEngine) {
+    window.livelyAudioListener = data => {
+      const bins = parseLively(data);
+      if (!bins || bins.length !== 128) return;
+      wallpaperHost = 'Lively';
+      if (audioState.playing && analyser) {
+        audioState.weActive = false;
+        return;
+      }
+      // Lively supplies one spectrum, not two 64-band stereo channels.
+      let peak = 0;
+      for (let i = 0; i < 64; i++) {
+        const v = Math.max(0, Number(bins[i*2]), Number(bins[i*2+1]));
+        livelyBands[i] = Number.isFinite(v) ? Math.min(1.5, v) : 0;
+        peak = Math.max(peak, livelyBands[i]);
+      }
+      if (peak > 0.001) lastLivelySound = performance.now();
+      if (performance.now() - lastLivelySound < 500) receiveSpectrum(livelyBands);
+      else audioState.weActive = false;
+    };
+    window.livelyCurrentTrack = data => {
+      const track = parseLively(data);
+      if (track === undefined || (track && typeof track.Title !== 'string')) return;
+      wallpaperHost = 'Lively';
+      if (audioState.playing) return;
+      if (!track?.Title) {
+        weMedia.lastQuery = weMedia.thumbnail = '';
+        receiveTrack(null);
+        return;
+      }
+      weMedia.thumbnail = track.Thumbnail ? 'data:image/png;base64,' + track.Thumbnail : '';
+      weMedia.playing = track.IsPlaying ?? true;
+      receiveTrack({title: track.Title, artist: track.Artist || track.AlbumArtist,
+        albumTitle: track.AlbumTitle, subTitle: track.Subtitle});
+    };
+    window.livelyWallpaperPlaybackChanged = data => {
+      const state = parseLively(data);
+      if (typeof state?.IsPaused !== 'boolean') return;
+      wallpaperHost = 'Lively';
+      wallpaper.pause(state.IsPaused);
+    };
+    window.livelyPropertyListener = (key, value) => {
+      wallpaperHost = 'Lively';
+      if (key === 'eco_mode' || key === 'show_lyrics') {
+        value = [true, 1, 'true', '1'].includes(value);
+      } else if (['audio_reactivity','glow_intensity','parallax_strength'].includes(key)) {
+        value = Number(value);
+        if (!Number.isFinite(value)) return;
+      } else return;
+      window.wallpaperPropertyListener.applyUserProperties({[key]: {value}});
+    };
+  }
+
   function updateAudioAnalysis(dt) {
+    if (wallpaperHost === 'Lively' && performance.now() - lastLivelySound >= 500)
+      audioState.weActive = false;
     if (!audioState.weActive) {
       if (analyser && audioState.playing) {
         analyser.getByteFrequencyData(freqData);

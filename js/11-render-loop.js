@@ -7,7 +7,11 @@
   function resize() {
     const vp = document.getElementById('viewport');
     const dpr = Math.min(window.devicePixelRatio || 1, wallpaper.eco ? 1 : 2);
-    const glScale = IS_SOFTWARE_GL ? 0.48 : wallpaper.eco ? dpr * .8 : dpr;
+    // Cap software rasterization by pixels, preserving native detail on small displays.
+    const pixelBudget = wallpaper.eco ? 480 * 270 : 960 * 540;
+    const area = Math.max(1, vp.clientWidth * vp.clientHeight);
+    const glScale = IS_SOFTWARE_GL ? Math.min(dpr, Math.sqrt(pixelBudget / area))
+      : wallpaper.eco ? dpr * .8 : dpr;
     const w = Math.max(320, Math.round(vp.clientWidth * dpr));
     const h = Math.max(180, Math.round(vp.clientHeight * dpr));
     const gw = Math.max(320, Math.round(vp.clientWidth * glScale));
@@ -29,7 +33,7 @@
   let fisheyeEnv = 0.0;
 
   function tick(now) {
-    if (IS_SOFTWARE_GL) setTimeout(() => requestAnimationFrame(tick), 380);
+    if (IS_SOFTWARE_GL) setTimeout(() => requestAnimationFrame(tick), wallpaper.eco ? 100 : 50);
     else requestAnimationFrame(tick);
     const music = audioState.playing || (audioState.weActive && audioState.energy > .01) || (weMedia.active && weMedia.playing);
     if (glContextLost || !wallpaper.due(now, music)) return;

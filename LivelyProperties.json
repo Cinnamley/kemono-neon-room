@@ -1,0 +1,36 @@
+{
+  "eco_mode": {
+    "type": "checkbox",
+    "text": "Tiết kiệm GPU · 20–30 FPS",
+    "value": false
+  },
+  "audio_reactivity": {
+    "text": "Độ nhạy phản ứng nhạc",
+    "type": "slider",
+    "value": 1.0,
+    "min": 0.0,
+    "max": 2.2,
+    "step": 0.05
+  },
+  "parallax_strength": {
+    "text": "Độ sâu Parallax 2.5D",
+    "type": "slider",
+    "value": 1.0,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.05
+  },
+  "glow_intensity": {
+    "text": "Ánh sáng Halo, LED & EQ",
+    "type": "slider",
+    "value": 1.0,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.05
+  },
+  "show_lyrics": {
+    "text": "Hiện lời bài hát",
+    "type": "checkbox",
+    "value": true
+  }
+}
