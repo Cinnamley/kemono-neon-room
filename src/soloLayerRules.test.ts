@@ -54,6 +54,7 @@ const {
   getLayerRimProfile,
   getLayerGoboWeight,
   SOLO_EYE_RIG,
+  computeBlinkMaskFactor,
   deformEyeSocketNarrowing,
   SOLO_TRANSITION_META,
   SOLO_PORTRAIT_ANCHORS,
@@ -161,19 +162,30 @@ test('computeSoloCharacterPlane prevents cropped edges from entering viewport un
 });
 
 test('Solo 2.5D rim lighting profiles & cloud-shadow gobo weights match Main Room parity with scene-accurate light directions', () => {
-  // Emitters, BGs & eyelids stay rim/gobo-free
+  // Emitters & BGs stay rim/gobo-free
   for (const id of [
-    'solo_cin_bg', 'solo_cin_signature', 'solo_cin_halo', 'solo_cin_x_glitch', 'solo_cin_blink',
-    'solo_rei_bg', 'solo_rei_signature', 'solo_rei_blink',
-    'solo_shiro_bg', 'solo_shiro_window_cat', 'solo_shiro_blink'
+    'solo_cin_bg', 'solo_cin_signature', 'solo_cin_halo', 'solo_cin_x_glitch',
+    'solo_rei_bg', 'solo_rei_signature',
+    'solo_shiro_bg', 'solo_shiro_window_cat'
   ]) {
     assert.equal(getLayerRimProfile(id).enabled, false, `${id} must have rim lighting disabled`);
     assert.equal(getLayerGoboWeight(id), 0, `${id} must have zero gobo weight`);
   }
 
+  // Solo closed eyelids stay rim-free (no neon cutout outline inside the face) while matching
+  // their parent *_head cloud-shadow gobo weight identically so no tinted patch border appears!
+  for (const [blinkId, headId] of [
+    ['solo_cin_blink', 'solo_cin_head'],
+    ['solo_rei_blink', 'solo_rei_head'],
+    ['solo_shiro_blink', 'solo_shiro_head']
+  ]) {
+    assert.equal(getLayerRimProfile(blinkId).enabled, false, `${blinkId} must have rim lighting disabled`);
+    assert.equal(getLayerGoboWeight(blinkId), getLayerGoboWeight(headId), `${blinkId} gobo must match ${headId}`);
+  }
+
   // Active character & prop layers receive lush 2.5D rim lighting & face-safe gobo
   for (const id of [
-    'solo_cin_wings_hair', 'solo_cin_body', 'solo_cin_head', 'solo_cin_bangs', 'solo_cin_plush',
+    'solo_cin_wing_l', 'solo_cin_wing_r', 'solo_cin_wings_hair', 'solo_cin_body', 'solo_cin_ear_l', 'solo_cin_ear_r', 'solo_cin_head', 'solo_cin_bangs', 'solo_cin_plush',
     'solo_rei_chime', 'solo_rei_backhair', 'solo_rei_body', 'solo_rei_head', 'solo_rei_bangs', 'solo_rei_fg_blossoms',
     'solo_shiro_fg_leaves', 'solo_shiro_lantern', 'solo_shiro_body', 'solo_shiro_ear_left', 'solo_shiro_ear_right', 'solo_shiro_head', 'solo_shiro_bangs', 'solo_shiro_plush'
   ]) {
@@ -182,6 +194,16 @@ test('Solo 2.5D rim lighting profiles & cloud-shadow gobo weights match Main Roo
     assert.ok(rim.thicknessPx >= 3.0, `${id} rim thickness should suit portrait scale`);
     assert.ok(getLayerGoboWeight(id) >= 0.40, `${id} must receive cloud-shadow gobo`);
   }
+
+  // Split Cin wing/ear meshes match their parent rim & gobo lighting seamlessly
+  assert.deepEqual(getLayerRimProfile('solo_cin_wing_l'), getLayerRimProfile('solo_cin_wings_hair'));
+  assert.deepEqual(getLayerRimProfile('solo_cin_wing_r'), getLayerRimProfile('solo_cin_wings_hair'));
+  assert.deepEqual(getLayerRimProfile('solo_cin_ear_l'), getLayerRimProfile('solo_cin_head'));
+  assert.deepEqual(getLayerRimProfile('solo_cin_ear_r'), getLayerRimProfile('solo_cin_head'));
+  assert.equal(getLayerGoboWeight('solo_cin_wing_l'), getLayerGoboWeight('solo_cin_wings_hair'));
+  assert.equal(getLayerGoboWeight('solo_cin_wing_r'), getLayerGoboWeight('solo_cin_wings_hair'));
+  assert.equal(getLayerGoboWeight('solo_cin_ear_l'), getLayerGoboWeight('solo_cin_head'));
+  assert.equal(getLayerGoboWeight('solo_cin_ear_r'), getLayerGoboWeight('solo_cin_head'));
 
   // Heads stay face-safe (<= 0.50); hair/clothes/props receive richer gobo (>= 0.80)
   for (const headId of ['solo_cin_head', 'solo_rei_head', 'solo_shiro_head']) {
@@ -200,6 +222,8 @@ test('Solo 2.5D rim lighting profiles & cloud-shadow gobo weights match Main Roo
   assert.ok(getLayerRimProfile('solo_rei_backhair').win >= 1.1);
   // Cin's overhead halo delivers strong overhead rim on bangs & wings
   assert.ok(getLayerRimProfile('solo_cin_bangs').halo >= 1.0);
+  // Cin Solo applies SOLO_EYE_RIG.center eye-socket narrowing
+  assert.ok(html.includes('deformEyeSocketNarrowing(u,v,SOLO_EYE_RIG.center'));
 });
 
 test('SOLO_EYE_RIG eye-socket narrowing deforms solo portrait eyes cleanly without disturbing distant vertices', () => {
@@ -444,3 +468,31 @@ test('Room return masks the frame swap without a reverse zoom, shake or overlays
     assert.equal(st.active,false);
   }
 });
+
+test('Solo Cin decorative signature stays permanently visible during lyrics, blink texture mask eliminates stray corner halos, and Main Room draws blink under bangs', () => {
+  // 1. Solo Cin decorative signature must never fade out when lyrics are active
+  assert.equal(html.includes("part('signature',still,.32+high*.37,lyricFrame ? .03 : .96,bg)"), false, 'Solo Cin signature must not drop to 0.03 when lyrics are active');
+  assert.equal(html.includes("if(id==='signature')c.globalAlpha=line?0:1;"), false, '2D fallback Cin signature must not hide on active lyric line');
+  assert.ok(html.includes("part('signature',still,.36+high*.40+pulse*.24,cSigAlpha,bg)"), 'Solo Cin signature should breathe smoothly on every frame');
+
+  // 2. computeBlinkMaskFactor preserves 100% eye-center opacity while erasing box edges & stray corner smudges
+  const cinBox = [0.57375, 0.31556, 0.81937, 0.52222];
+  const cinEye0 = SOLO_EYE_RIG.center.eyes[0];
+  const cinEyeLu = (cinEye0.cx - cinBox[0]) / (cinBox[2] - cinBox[0]);
+  const cinEyeLv = (cinEye0.cy - cinBox[1]) / (cinBox[3] - cinBox[1]);
+  assert.equal(computeBlinkMaskFactor(cinEyeLu, cinEyeLv, cinBox, SOLO_EYE_RIG.center, 1.0, true), 1, 'Eye center must stay 100% opaque');
+  assert.equal(computeBlinkMaskFactor(0.09, 0.14, cinBox, SOLO_EYE_RIG.center, 1.0, true), 0, 'Stray Cin top-left hairclip circle must be erased');
+  assert.equal(computeBlinkMaskFactor(0.0, 0.5, cinBox, SOLO_EYE_RIG.center, 1.0, true), 0, 'Box border must be strictly zero alpha');
+  assert.equal(computeBlinkMaskFactor(cinEyeLu, cinEyeLv, cinBox, SOLO_EYE_RIG.center, 0.15, true), 0, 'Low-alpha lavender airbrush fringe must be stripped');
+
+  const reiBox = [0.53875, 0.35556, 0.73813, 0.56778];
+  assert.equal(computeBlinkMaskFactor(0.96, 0.13, reiBox, SOLO_EYE_RIG.right, 1.0, true), 0, 'Stray Rei top-right corner smudge must be erased');
+
+  // 3. Main Room draws *_blink strictly BEFORE *_bangs for all 3 characters
+  for (const ch of ['left', 'right', 'center']) {
+    const bIdx = html.indexOf(`updateMesh('${ch}_blink'`);
+    const fIdx = html.indexOf(`updateMesh('${ch}_bangs'`);
+    assert.ok(bIdx > 0 && fIdx > bIdx, `Main Room ${ch}_blink must draw before ${ch}_bangs`);
+  }
+});
+

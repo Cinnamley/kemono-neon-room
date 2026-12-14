@@ -1854,7 +1854,7 @@
     <span class="solo-bar-divider" aria-hidden="true"></span>
     <div class="solo-char-switcher" role="group" aria-label="Chọn nhân vật riêng">
       <button type="button" class="solo-char-chip" data-solo-switch="left" title="Shiro · Mưa Đêm & Đèn Sao (← / →)"><img src="assets/shiro/shiro_avatar.webp" alt="Shiro" />Shiro</button>
-      <button type="button" class="solo-char-chip" data-solo-switch="center" title="Cin · Trăng tím"><img src="assets/cin/cin_avatar.webp" alt="" />Cin</button>
+      <button type="button" class="solo-char-chip" data-solo-switch="center" title="Cin · Trăng tím"><img src="assets/cin/cin_avatar.webp" alt="Cin" />Cin</button>
       <button type="button" class="solo-char-chip" data-solo-switch="right" title="Rei · Ánh Trăng & Chuông Gió (← / →)"><img src="assets/rei/rei_avatar.webp" alt="Rei" />Rei</button>
     </div>
     <span class="solo-bar-divider solo-only" aria-hidden="true"></span>
@@ -1924,12 +1924,15 @@
     </div>
 
     <div class="we-sub-block">
-      <div class="we-sub-label">Tông màu</div>
+      <div class="we-sub-label">Tông màu &amp; Filter phim</div>
       <div class="we-seg compact" id="hubCinemaLookRow">
         <button class="active" data-cinemalook="anime">Anime</button>
         <button data-cinemalook="kodak">Kodak</button>
         <button data-cinemalook="fuji">Fuji</button>
         <button data-cinemalook="noir">Noir</button>
+        <button data-cinemalook="velvet">Velvet</button>
+        <button data-cinemalook="cyber">Cyber</button>
+        <button data-cinemalook="golden">Golden</button>
       </div>
     </div>
 
@@ -1986,6 +1989,10 @@
       <div class="we-slider-row">
         <div class="we-slider-top"><span>Điện ảnh (Cinematic)</span><span class="we-slider-val" id="hubValCinematic">0.65</span></div>
         <input type="range" id="hubSlCinematic" min="0" max="2" step="0.05" value="0.65" />
+      </div>
+      <div class="we-slider-row">
+        <div class="we-slider-top"><span>Mờ sương Pro-Mist</span><span class="we-slider-val" id="hubValMist">0.42</span></div>
+        <input type="range" id="hubSlMist" min="0" max="1.5" step="0.05" value="0.42" />
       </div>
       <div class="we-slider-row">
         <div class="we-slider-top"><span>Xoá phông 4 tầng (f/1.4)</span><span class="we-slider-val" id="hubValDof">0.85</span></div>
@@ -2214,7 +2221,9 @@
       <button class="preset-btn" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
       <button class="preset-btn" data-builtin-track="pupstar" title="Test 3 · fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
       <button class="preset-btn active" data-builtin-track="livelearn" title="Test 4 · fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
-      <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="riddance">5 · GOOD RIDDANCE</button>
+      <button class="preset-btn" data-builtin-track="riddance" title="Test 5 · fur:trash, Miko Kailaste - GOOD RIDDANCE">5 · GOOD RIDDANCE</button>
+      <button class="preset-btn" data-builtin-track="heavensays" title="Test 6 · Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)">6 · HEAVEN SAYS</button>
+      <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="magicaldoctor" title="Test 7 · MARETU - マジカルドクター (Magical Doctor)">7 · マジカルドクター</button>
     </div>
     <div class="np-controls">
       <div class="np-transport">
@@ -2457,7 +2466,9 @@
             <button class="preset-btn" data-builtin-track="naive" title="Test 2 · fur:trash - NAIVE">2 · NAIVE</button>
             <button class="preset-btn" data-builtin-track="pupstar" title="Test 3 · fur:trash, pawcord, Miko Kaila - INTERNET PUPSTAR (feat. pawcord)">3 · PUPSTAR</button>
             <button class="preset-btn active" data-builtin-track="livelearn" title="Test 4 · fur:trash, Miko Kailaste - LIVE &amp; LEARN (Interlude)">4 · LIVE &amp; LEARN</button>
-            <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="riddance">5 · GOOD RIDDANCE</button>
+            <button class="preset-btn" data-builtin-track="riddance" title="Test 5 · fur:trash, Miko Kailaste - GOOD RIDDANCE">5 · GOOD RIDDANCE</button>
+            <button class="preset-btn" data-builtin-track="heavensays" title="Test 6 · Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)">6 · HEAVEN SAYS</button>
+            <button class="preset-btn" style="grid-column:1/-1" data-builtin-track="magicaldoctor" title="Test 7 · MARETU - マジカルドクター (Magical Doctor)">7 · マジカルドクター</button>
           </div>
         </div>
 
@@ -2519,12 +2530,15 @@
         </div>
 
         <div>
-          <div class="section-label">Màu phim điện ảnh (35mm LUT)</div>
+          <div class="section-label">Màu phim điện ảnh (35mm LUT &amp; Filter)</div>
           <div class="preset-row compact" id="studioCinemaLookRow">
             <button class="preset-btn active" data-cinemalook="anime">Anime</button>
             <button class="preset-btn" data-cinemalook="kodak">Kodak 2383</button>
             <button class="preset-btn" data-cinemalook="fuji">Fujifilm</button>
             <button class="preset-btn" data-cinemalook="noir">Noir</button>
+            <button class="preset-btn" data-cinemalook="velvet">Velvet Mist</button>
+            <button class="preset-btn" data-cinemalook="cyber">Neon Cyber</button>
+            <button class="preset-btn" data-cinemalook="golden">Golden 35mm</button>
           </div>
         </div>
 
@@ -2659,6 +2673,11 @@
           </div>
 
           <div class="slider-item">
+            <div class="slider-top"><span>Mờ sương ống kính (Black Pro-Mist)</span><span class="slider-val" id="valFxMist">0.42</span></div>
+            <input type="range" id="slFxMist" min="0" max="1.5" step="0.05" value="0.42" />
+          </div>
+
+          <div class="slider-item">
             <div class="slider-top"><span>Xoá phông quang học 4 tầng (f/1.4)</span><span class="slider-val" id="valFxDof">0.85</span></div>
             <input type="range" id="slFxDof" min="0" max="2" step="0.05" value="0.85" />
           </div>
@@ -2789,12 +2808,12 @@
   LAYER_DEFS.forEach(d => { layerVisible[d.id] = true; });
 
   const FX_PRESETS = {
-    aurora:    { fxAurora: 1, nightTheme: true, fxFisheye: 0.06, fxChroma: 0.24, fxRays: 0.38, fxGlitch: 0.0, fxGrade: 0.74, fxGrain: 0.28, fxSketch: 0.00, fxMotionBlur: 0.40, fxCinematic: 0.48, fxDof: 0.45, fxRimLight: 1.12, fxDepthAtmos: 0.95 },
-    clean:     { fxAurora: 0, nightTheme: false, fxFisheye: 0.00, fxChroma: 0.25, fxRays: 0.55, fxGlitch: 0.00, fxGrade: 0.55, fxGrain: 0.35, fxSketch: 0.00, fxMotionBlur: 0.35, fxCinematic: 0.25, fxDof: 0.45, fxRimLight: 0.55, fxDepthAtmos: 0.65 },
-    night:     { fxAurora: 0, nightTheme: true,  fxFisheye: 0.55, fxChroma: 0.75, fxRays: 0.70, fxGlitch: 0.55, fxGrade: 0.85, fxGrain: 0.60, fxSketch: 0.00, fxMotionBlur: 0.75, fxCinematic: 0.65, fxDof: 0.85, fxRimLight: 0.90, fxDepthAtmos: 0.95 },
-    cinematic: { fxAurora: 0, nightTheme: true,  fxFisheye: 0.22, fxChroma: 0.55, fxRays: 0.90, fxGlitch: 0.12, fxGrade: 1.15, fxGrain: 0.85, fxSketch: 0.00, fxMotionBlur: 1.25, fxCinematic: 1.35, fxDof: 1.35, fxRimLight: 1.15, fxDepthAtmos: 1.25 },
-    breakcore: { fxAurora: 0, nightTheme: true,  fxFisheye: 0.85, fxChroma: 1.40, fxRays: 0.90, fxGlitch: 1.35, fxGrade: 1.10, fxGrain: 0.90, fxSketch: 0.00, fxMotionBlur: 1.45, fxCinematic: 0.80, fxDof: 0.65, fxRimLight: 1.25, fxDepthAtmos: 1.10 },
-    sketch:    { fxAurora: 0, nightTheme: false, fxFisheye: 0.08, fxChroma: 0.12, fxRays: 0.42, fxGlitch: 0.00, fxGrade: 0.48, fxGrain: 0.25, fxSketch: 0.72, fxMotionBlur: 0.20, fxCinematic: 0.15, fxDof: 0.25, fxRimLight: 0.35, fxDepthAtmos: 0.45 }
+    aurora:    { fxAurora: 1, nightTheme: true, fxFisheye: 0.06, fxChroma: 0.24, fxRays: 0.38, fxGlitch: 0.0, fxGrade: 0.74, fxGrain: 0.28, fxSketch: 0.00, fxMotionBlur: 0.40, fxCinematic: 0.48, fxMist: 0.42, fxDof: 0.45, fxRimLight: 1.12, fxDepthAtmos: 0.95 },
+    clean:     { fxAurora: 0, nightTheme: false, fxFisheye: 0.00, fxChroma: 0.25, fxRays: 0.55, fxGlitch: 0.00, fxGrade: 0.55, fxGrain: 0.35, fxSketch: 0.00, fxMotionBlur: 0.35, fxCinematic: 0.25, fxMist: 0.18, fxDof: 0.45, fxRimLight: 0.55, fxDepthAtmos: 0.65 },
+    night:     { fxAurora: 0, nightTheme: true,  fxFisheye: 0.55, fxChroma: 0.75, fxRays: 0.70, fxGlitch: 0.55, fxGrade: 0.85, fxGrain: 0.60, fxSketch: 0.00, fxMotionBlur: 0.75, fxCinematic: 0.65, fxMist: 0.45, fxDof: 0.85, fxRimLight: 0.90, fxDepthAtmos: 0.95 },
+    cinematic: { fxAurora: 0, nightTheme: true,  fxFisheye: 0.22, fxChroma: 0.55, fxRays: 0.90, fxGlitch: 0.12, fxGrade: 1.15, fxGrain: 0.85, fxSketch: 0.00, fxMotionBlur: 1.25, fxCinematic: 1.35, fxMist: 0.62, fxDof: 1.35, fxRimLight: 1.15, fxDepthAtmos: 1.25 },
+    breakcore: { fxAurora: 0, nightTheme: true,  fxFisheye: 0.85, fxChroma: 1.40, fxRays: 0.90, fxGlitch: 1.35, fxGrade: 1.10, fxGrain: 0.90, fxSketch: 0.00, fxMotionBlur: 1.45, fxCinematic: 0.80, fxMist: 0.35, fxDof: 0.65, fxRimLight: 1.25, fxDepthAtmos: 1.10 },
+    sketch:    { fxAurora: 0, nightTheme: false, fxFisheye: 0.08, fxChroma: 0.12, fxRays: 0.42, fxGlitch: 0.00, fxGrade: 0.48, fxGrain: 0.25, fxSketch: 0.72, fxMotionBlur: 0.20, fxCinematic: 0.15, fxMist: 0.14, fxDof: 0.25, fxRimLight: 0.35, fxDepthAtmos: 0.45 }
   };
 
   const cfg = {
@@ -3612,6 +3631,7 @@
       if (props.fx_sketch) { cfg.fxSketch = Math.max(0, Math.min(1, Number(props.fx_sketch.value) || 0)); syncSliders(); }
       if (props.fx_motion_blur) { cfg.fxMotionBlur = Math.max(0, Math.min(2, Number(props.fx_motion_blur.value) || 0)); syncSliders(); }
       if (props.fx_cinematic) { cfg.fxCinematic = Math.max(0, Math.min(2, Number(props.fx_cinematic.value) || 0)); syncSliders(); }
+      if (props.fx_mist) { cfg.fxMist = Math.max(0, Math.min(1.5, Number(props.fx_mist.value) || 0)); syncSliders(); }
       if (props.fx_dof) { cfg.fxDof = Math.max(0, Math.min(2, Number(props.fx_dof.value) || 0)); syncSliders(); }
       if (props.fx_rim_light) { cfg.fxRimLight = Math.max(0, Math.min(2, Number(props.fx_rim_light.value) || 0)); syncSliders(); }
       if (props.fx_aurora) { cfg.fxAurora = Math.max(0, Math.min(1, Number(props.fx_aurora.value) || 0)); syncSliders(); }
@@ -4266,107 +4286,107 @@ metadata:
   duration_ms: 189440
   instrumental: false
 lines:
-- text: <00:18.18>I <00:18.52>was <00:19.00>too <00:20.82>naive
-  start_ms: 18180
-  end_ms: 22580
-- text: <00:22.58>Didn't <00:23.04>see <00:23.38>the <00:23.74>warning <00:24.54>signs
-  start_ms: 22580
-  end_ms: 25840
-- text: <00:25.84>No <00:26.12>I <00:26.44>can't <00:27.00>trust <00:27.52>my <00:27.98>gut
-  start_ms: 25840
-  end_ms: 29220
-- text: <00:29.22>At <00:29.70>all
-  start_ms: 29220
-  end_ms: 31420
-- text: <00:31.42>And <00:31.76>I'm <00:32.24>too <00:34.06>afraid
-  start_ms: 31420
-  end_ms: 35820
-- text: <00:35.82>That <00:36.16>I'll <00:36.50>make <00:36.84>the <00:37.18>same <00:37.74>mistakes
-  start_ms: 35820
-  end_ms: 39080
-- text: <00:39.08>So <00:39.36>I <00:39.68>can't <00:40.18>get <00:40.60>out <00:40.90>of <00:41.18>bed
-  start_ms: 39080
-  end_ms: 42460
-- text: <00:42.46>At <00:42.94>all
-  start_ms: 42460
-  end_ms: 44660
-- text: <00:44.66>Oh <00:45.00>I'm <00:45.48>still <00:47.30>alive
-  start_ms: 44660
-  end_ms: 49060
-- text: <00:49.06>Gotta <00:49.56>show <00:49.96>them <00:50.38>I <00:50.92>survived
-  start_ms: 49060
-  end_ms: 52320
-- text: <00:52.32>And <00:52.68>prove <00:53.16>that <00:53.56>they <00:53.98>were <00:54.42>wrong
-  start_ms: 52320
-  end_ms: 55600
-- text: <00:55.60>After <00:56.18>all
-  start_ms: 55600
-  end_ms: 57900
-- text: <00:57.90>Yeah <00:58.24>I'm <00:58.72>still <01:00.54>alive
-  start_ms: 57900
-  end_ms: 62300
-- text: <01:02.30>And <01:02.64>I'm <01:03.00>better <01:03.50>than <01:03.86>you <01:04.28>thought
-  start_ms: 62300
-  end_ms: 65560
-- text: <01:05.56>Maybe <01:06.12>I'm <01:06.52>not <01:07.02>so <01:07.58>bad
-  start_ms: 65560
-  end_ms: 68840
-- text: <01:08.84>After <01:09.42>all
-  start_ms: 68840
-  end_ms: 70450
+- text: <00:18.23>I <00:18.65>was <00:19.06>too <00:20.92>naive
+  start_ms: 18230
+  end_ms: 22370
+- text: <00:22.37>Didn't <00:22.79>see <00:22.99>the <00:23.20>warning <00:23.92>signs
+  start_ms: 22370
+  end_ms: 25680
+- text: <00:25.68>No <00:25.89>I <00:26.10>can't <00:26.51>trust <00:26.92>my <00:27.34>gut
+  start_ms: 25680
+  end_ms: 29410
+- text: <00:29.41>At <00:29.82>all
+  start_ms: 29410
+  end_ms: 31480
+- text: <00:31.48>And <00:31.89>I'm <00:32.30>too <00:34.17>afraid
+  start_ms: 31480
+  end_ms: 35410
+- text: <00:35.41>That <00:35.61>I'll <00:35.92>make <00:36.23>the <00:36.44>same <00:37.06>mistakes
+  start_ms: 35410
+  end_ms: 38720
+- text: <00:38.72>So <00:38.92>I <00:39.13>can't <00:39.54>get <00:39.75>out <00:40.17>of <00:40.58>bed
+  start_ms: 38720
+  end_ms: 42650
+- text: <00:42.65>At <00:43.06>all
+  start_ms: 42650
+  end_ms: 44720
+- text: <00:44.72>Oh <00:45.13>I'm <00:45.54>still <00:47.41>alive
+  start_ms: 44720
+  end_ms: 48860
+- text: <00:48.86>Gotta <00:49.27>show <00:49.48>them <00:49.68>I <00:50.30>survived
+  start_ms: 48860
+  end_ms: 52170
+- text: <00:52.17>And <00:52.37>prove <00:52.79>that <00:52.99>they <00:53.41>were <00:53.82>wrong
+  start_ms: 52170
+  end_ms: 55890
+- text: <00:55.89>After <00:56.30>all
+  start_ms: 55890
+  end_ms: 57960
+- text: <00:57.96>Yeah <00:58.37>I'm <00:58.79>still <01:00.65>alive
+  start_ms: 57960
+  end_ms: 61890
+- text: <01:01.89>And <01:02.10>I'm <01:02.30>better <01:02.72>than <01:02.92>you <01:03.54>thought
+  start_ms: 61890
+  end_ms: 65410
+- text: <01:05.41>Maybe <01:05.82>I'm <01:06.23>not <01:06.65>so <01:07.06>bad
+  start_ms: 65410
+  end_ms: 69130
+- text: <01:09.13>After <01:09.54>all
+  start_ms: 69130
+  end_ms: 70460
 - text: ''
-  start_ms: 70450
-  end_ms: 124110
-- text: <02:04.11>I <02:04.45>was <02:04.93>too <02:06.75>naive
-  start_ms: 124110
-  end_ms: 128510
-- text: <02:08.51>Didn't <02:08.97>see <02:09.31>the <02:09.67>warning <02:10.47>signs
-  start_ms: 128510
-  end_ms: 131770
-- text: <02:11.77>No <02:12.05>I <02:12.37>can't <02:12.93>trust <02:13.45>my <02:13.91>gut
-  start_ms: 131770
-  end_ms: 135150
-- text: <02:15.15>At <02:15.63>all
-  start_ms: 135150
-  end_ms: 137350
-- text: <02:17.35>And <02:17.69>I'm <02:18.17>too <02:19.99>afraid
-  start_ms: 137350
-  end_ms: 141750
-- text: <02:21.75>That <02:22.09>I'll <02:22.43>make <02:22.77>the <02:23.11>same <02:23.67>mistakes
-  start_ms: 141750
-  end_ms: 145010
-- text: <02:25.01>So <02:25.29>I <02:25.61>can't <02:26.11>get <02:26.53>out <02:26.83>of <02:27.11>bed
-  start_ms: 145010
-  end_ms: 148390
-- text: <02:28.39>At <02:28.87>all
-  start_ms: 148390
-  end_ms: 150590
-- text: <02:30.59>Oh <02:30.93>I'm <02:31.41>still <02:33.23>alive
-  start_ms: 150590
-  end_ms: 154990
-- text: <02:34.99>Gotta <02:35.49>show <02:35.89>them <02:36.31>I <02:36.85>survived
-  start_ms: 154990
-  end_ms: 158250
-- text: <02:38.25>And <02:38.61>prove <02:39.09>that <02:39.49>they <02:39.91>were <02:40.35>wrong
-  start_ms: 158250
-  end_ms: 161530
-- text: <02:41.53>After <02:42.11>all
-  start_ms: 161530
-  end_ms: 163840
-- text: <02:43.84>Yeah <02:44.18>I'm <02:44.66>still <02:46.48>alive
-  start_ms: 163840
-  end_ms: 168240
-- text: <02:48.24>And <02:48.58>I'm <02:48.94>better <02:49.44>than <02:49.80>you <02:50.22>thought
-  start_ms: 168240
-  end_ms: 171500
-- text: <02:51.50>Maybe <02:52.06>I'm <02:52.46>not <02:52.96>so <02:53.52>bad
-  start_ms: 171500
-  end_ms: 174780
-- text: <02:54.78>After <02:55.36>all
-  start_ms: 174780
-  end_ms: 176400
+  start_ms: 70460
+  end_ms: 124170
+- text: <02:04.17>I <02:04.58>was <02:04.99>too <02:06.86>naive
+  start_ms: 124170
+  end_ms: 128300
+- text: <02:08.30>Didn't <02:08.72>see <02:08.92>the <02:09.13>warning <02:09.86>signs
+  start_ms: 128300
+  end_ms: 131610
+- text: <02:11.61>No <02:11.82>I <02:12.03>can't <02:12.44>trust <02:12.86>my <02:13.27>gut
+  start_ms: 131610
+  end_ms: 135340
+- text: <02:15.34>At <02:15.75>all
+  start_ms: 135340
+  end_ms: 137410
+- text: <02:17.41>And <02:17.82>I'm <02:18.23>too <02:20.10>afraid
+  start_ms: 137410
+  end_ms: 141340
+- text: <02:21.34>That <02:21.54>I'll <02:21.86>make <02:22.17>the <02:22.37>same <02:22.99>mistakes
+  start_ms: 141340
+  end_ms: 144650
+- text: <02:24.65>So <02:24.86>I <02:25.06>can't <02:25.48>get <02:25.68>out <02:26.10>of <02:26.51>bed
+  start_ms: 144650
+  end_ms: 148580
+- text: <02:28.58>At <02:28.99>all
+  start_ms: 148580
+  end_ms: 150650
+- text: <02:30.65>Oh <02:31.06>I'm <02:31.48>still <02:33.34>alive
+  start_ms: 150650
+  end_ms: 154790
+- text: <02:34.79>Gotta <02:35.20>show <02:35.41>them <02:35.61>I <02:36.23>survived
+  start_ms: 154790
+  end_ms: 158100
+- text: <02:38.10>And <02:38.30>prove <02:38.72>that <02:38.92>they <02:39.34>were <02:39.75>wrong
+  start_ms: 158100
+  end_ms: 161820
+- text: <02:41.82>After <02:42.23>all
+  start_ms: 161820
+  end_ms: 163890
+- text: <02:43.89>Yeah <02:44.30>I'm <02:44.72>still <02:46.58>alive
+  start_ms: 163890
+  end_ms: 167820
+- text: <02:47.82>And <02:48.03>I'm <02:48.23>better <02:48.65>than <02:48.86>you <02:49.48>thought
+  start_ms: 167820
+  end_ms: 171340
+- text: <02:51.34>Maybe <02:51.75>I'm <02:52.17>not <02:52.58>so <02:52.99>bad
+  start_ms: 171340
+  end_ms: 175060
+- text: <02:55.06>After <02:55.48>all
+  start_ms: 175060
+  end_ms: 176390
 - text: ''
-  start_ms: 176400`;
+  start_ms: 176390`;
 
   const BUILTIN_TRACKS = [
     {
@@ -4423,81 +4443,269 @@ lines:
       lyrics:`[ti:GOOD RIDDANCE]
 [ar:fur:trash, Miko Kailaste]
 [length:03:50]
-[00:00.78]<00:00.78>Underdog
-[00:01.62]
-[00:02.63]<00:02.63>na <00:03.05>na <00:03.56>na
-[00:04.28]
-[00:05.51]<00:05.51>na <00:05.95>na <00:06.43>na <00:06.87>na
-[00:07.32]
-[00:08.43]<00:08.43>na <00:08.91>na <00:09.41>na
-[00:10.24]
-[00:12.82]<00:12.82>I <00:13.44>feel <00:14.03>your <00:14.59>hands <00:15.72>on <00:16.21>mine
-[00:17.66]
-[00:18.92]<00:18.92>Were <00:19.39>they <00:19.86>always <00:21.32>this <00:21.91>cold?
-[00:23.34]
-[00:24.81]<00:24.81>Or <00:25.42>have <00:25.94>I <00:26.58>made <00:27.73>up <00:28.12>my <00:28.66>mind?
-[00:29.83]
-[00:30.87]<00:30.87>Is <00:31.18>it <00:31.55>time <00:32.55>to <00:32.94>let <00:33.50>it <00:33.87>go?
-[00:34.84]
-[00:35.76]<00:35.76>Good <00:36.66>riddance <00:38.49>to <00:39.00>old <00:40.03>me
-[00:41.45]
-[00:41.79]<00:41.79>You <00:42.39>uncovered <00:44.45>everything
-[00:47.38]
-[00:47.77]<00:47.77>Bone <00:48.76>by <00:49.22>bone
-[00:50.27]
-[00:50.51]<00:50.51>Revealed <00:51.82>my <00:52.25>soul
-[00:53.55]
-[00:53.66]<00:53.66>And <00:54.04>now <00:54.56>I <00:54.95>know
-[00:56.28]
-[00:57.39]<00:57.39>It's <00:57.75>time <00:58.17>to <00:58.40>let <00:58.72>go
-[00:59.49]
-[01:24.79]<01:24.79>I <01:25.35>can <01:25.81>see <01:26.60>without <01:27.79>opening <01:29.02>my <01:29.44>eyes
-[01:30.69]
-[01:30.93]<01:30.93>Vivid <01:31.94>colors <01:32.95>fill <01:33.62>my <01:34.26>mind
-[01:35.44]
-[01:36.79]<01:36.79>It <01:37.34>wasn't <01:38.02>my <01:38.41>fault <01:39.16>though <01:39.55>it <01:39.87>hurts <01:40.52>like <01:41.04>so
-[01:42.16]
-[01:42.48]<01:42.48>The <01:42.74>growing <01:43.65>pains <01:44.40>are <01:44.84>getting <01:46.13>old
-[01:47.65]
-[01:48.99]<01:48.99>I <01:49.50>feel <01:50.06>your <01:50.63>bruises <01:51.99>on <01:52.50>me
-[01:53.82]
-[01:54.94]<01:54.94>They <01:55.51>cover <01:56.88>every <01:58.17>part
-[01:59.57]
-[02:00.91]<02:00.91>They <02:01.48>haven't <02:02.55>healed <02:03.74>but <02:04.27>I'm <02:04.88>still
-[02:05.84]
-[02:06.87]<02:06.87>Ripping <02:07.99>up <02:08.72>every <02:10.12>scar
-[02:11.54]
-[02:11.76]<02:11.76>Good <02:12.66>riddance <02:14.49>to <02:15.00>old <02:16.03>me
-[02:17.45]
-[02:17.79]<02:17.79>You <02:18.39>uncovered <02:20.45>everything
-[02:23.38]
-[02:23.77]<02:23.77>Bone <02:24.76>by <02:25.22>bone
-[02:26.27]
-[02:26.51]<02:26.51>Revealed <02:27.82>my <02:28.25>soul
-[02:29.55]
-[02:29.66]<02:29.66>And <02:30.04>now <02:30.56>I <02:30.95>know
-[02:32.28]
-[02:33.39]<02:33.39>It's <02:33.75>time <02:34.17>to <02:34.40>let <02:34.72>go
-[02:35.49]
-[03:00.79]<03:00.79>I <03:01.35>can <03:01.81>see <03:02.60>without <03:03.79>opening <03:05.02>my <03:05.44>eyes
-[03:06.69]
-[03:06.93]<03:06.93>Vivid <03:07.94>colors <03:08.95>fill <03:09.62>my <03:10.26>mind
-[03:11.44]
-[03:12.79]<03:12.79>It <03:13.34>wasn't <03:14.02>my <03:14.41>fault <03:15.16>though <03:15.55>it <03:15.87>hurts <03:16.52>like <03:17.04>so
-[03:18.16]
-[03:18.48]<03:18.48>The <03:18.74>growing <03:19.65>pains <03:20.40>are <03:20.84>getting <03:22.13>old
-[03:23.65]
-[03:26.63]<03:26.63>na <03:27.08>na <03:27.59>na
-[03:28.26]
-[03:29.51]<03:29.51>na <03:29.96>na <03:30.47>na
-[03:31.14]
-[03:32.43]<03:32.43>na <03:32.88>na <03:33.39>na
-[03:34.06]
-[03:35.10]<03:35.10>na <03:35.55>na <03:36.06>na
-[03:36.73]
-[03:37.00]<03:37.00>na <03:37.45>na <03:37.96>na
-[03:38.63]
+[00:00.80]<00:00.80>Underdog
+[00:01.65]
+[00:02.66]<00:02.66>na <00:03.06>na <00:03.56>na
+[00:04.35]
+[00:05.52]<00:05.52>na <00:05.92>na <00:06.36>na <00:06.80>na
+[00:07.45]
+[00:08.52]<00:08.52>na <00:08.94>na <00:09.44>na
+[00:10.35]
+[00:12.62]<00:12.62>I <00:13.38>feel <00:13.94>your <00:14.50>hands <00:15.64>on <00:16.10>mine
+[00:17.60]
+[00:18.62]<00:18.62>Were <00:19.16>they <00:19.72>always <00:21.38>this <00:21.96>cold?
+[00:23.50]
+[00:24.62]<00:24.62>Or <00:25.24>have <00:25.80>I <00:26.42>made <00:27.42>up <00:27.88>my <00:28.38>mind?
+[00:29.70]
+[00:30.62]<00:30.62>Is <00:30.98>it <00:31.36>time <00:32.48>to <00:32.86>let <00:33.34>it <00:33.72>go?
+[00:35.10]
+[00:36.36]<00:36.36>Good <00:37.16>riddance <00:38.86>to <00:39.36>old <00:40.26>me
+[00:41.90]
+[00:42.36]<00:42.36>You <00:43.06>uncovered <00:44.96>everything
+[00:47.90]
+[00:48.40]<00:48.40>Bone <00:49.30>by <00:49.76>bone
+[00:50.90]
+[00:51.26]<00:51.26>Revealed <00:52.46>my <00:52.92>soul
+[00:54.00]
+[00:54.30]<00:54.30>And <00:54.76>now <00:55.26>I <00:55.66>know
+[00:57.10]
+[00:57.68]<00:57.68>It's <00:58.04>time <00:58.42>to <00:58.72>let <00:59.06>go
+[00:59.95]
+[01:24.60]<01:24.60>I <01:25.16>can <01:25.56>see <01:26.38>without <01:27.60>opening <01:28.74>my <01:29.24>eyes
+[01:30.35]
+[01:30.62]<01:30.62>Vivid <01:31.72>colors <01:32.84>fill <01:33.60>my <01:34.14>mind
+[01:35.60]
+[01:36.60]<01:36.60>It <01:37.16>wasn't <01:37.74>my <01:38.26>fault <01:39.00>though <01:39.38>it <01:39.72>hurts <01:40.44>like <01:40.90>so
+[01:42.00]
+[01:42.30]<01:42.30>The <01:42.62>growing <01:43.50>pains <01:44.26>are <01:44.70>getting <01:46.00>old
+[01:47.60]
+[01:48.62]<01:48.62>I <01:49.36>feel <01:49.88>your <01:50.46>bruises <01:51.74>on <01:52.26>me
+[01:53.70]
+[01:54.62]<01:54.62>They <01:55.36>cover <01:56.70>every <01:57.96>part
+[01:59.60]
+[02:00.62]<02:00.62>They <02:01.36>haven't <02:02.48>healed <02:03.60>but <02:04.10>I'm <02:04.64>still
+[02:05.90]
+[02:06.62]<02:06.62>Ripping <02:07.80>up <02:08.60>every <02:09.90>scar
+[02:11.70]
+[02:12.36]<02:12.36>Good <02:13.16>riddance <02:14.86>to <02:15.36>old <02:16.26>me
+[02:17.90]
+[02:18.36]<02:18.36>You <02:19.06>uncovered <02:20.96>everything
+[02:23.90]
+[02:24.40]<02:24.40>Bone <02:25.30>by <02:25.76>bone
+[02:26.90]
+[02:27.26]<02:27.26>Revealed <02:28.46>my <02:28.92>soul
+[02:30.00]
+[02:30.30]<02:30.30>And <02:30.76>now <02:31.26>I <02:31.66>know
+[02:33.10]
+[02:33.68]<02:33.68>It's <02:34.04>time <02:34.42>to <02:34.72>let <02:35.06>go
+[02:35.95]
+[03:00.60]<03:00.60>I <03:01.16>can <03:01.56>see <03:02.38>without <03:03.60>opening <03:04.74>my <03:05.24>eyes
+[03:06.35]
+[03:06.62]<03:06.62>Vivid <03:07.72>colors <03:08.84>fill <03:09.60>my <03:10.14>mind
+[03:11.60]
+[03:12.60]<03:12.60>It <03:13.16>wasn't <03:13.74>my <03:14.26>fault <03:15.00>though <03:15.38>it <03:15.72>hurts <03:16.44>like <03:16.90>so
+[03:18.00]
+[03:18.30]<03:18.30>The <03:18.62>growing <03:19.50>pains <03:20.26>are <03:20.70>getting <03:22.00>old
+[03:23.60]
+[03:26.66]<03:26.66>na <03:27.06>na <03:27.56>na
+[03:28.35]
+[03:29.52]<03:29.52>na <03:29.92>na <03:30.36>na <03:30.80>na
+[03:31.45]
+[03:32.52]<03:32.52>na <03:32.94>na <03:33.44>na
+[03:34.35]
+[03:35.52]<03:35.52>na <03:35.92>na <03:36.36>na <03:36.80>na
+[03:37.45]
+[03:38.52]<03:38.52>na <03:38.94>na <03:39.44>na
+[03:40.45]
 `, statusMsg:'GOOD RIDDANCE · Đồng bộ từng từ'
+    },
+    {
+      id: 'heavensays',
+      index: 6,
+      title: 'HEAVEN SAYS (MANDELA MIX)',
+      artist: 'Z Sharp Studios',
+      album: 'HEAVEN SAYS (MANDELA MIX)',
+      fullTitle: 'Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)',
+      src: '/assets/aistudio/Z_Sharp_Studios_-_HEAVEN_SAYS__MANDELA_MIX__30c168a8.mp3',
+      durationSec: 257.045,
+      lyrics: `[ti:HEAVEN SAYS (MANDELA MIX)]
+[ar:Z Sharp Studios]
+[al:HEAVEN SAYS (MANDELA MIX)]
+[length:04:17]
+[00:11.48]Angel
+[00:14.44]Priests
+[00:17.44]Mirror
+[00:20.44]Thieves
+[00:23.44]Bullet
+[00:24.96](Bullet)
+[00:26.48]Counties
+[00:28.00](Counties)
+[00:29.48]Heaven says
+[00:30.96]Heaven says
+[00:32.44]Turn on the TV!
+[00:34.65]
+[00:47.52]Dark days emerge
+[00:50.56]You will be purged
+[00:53.56]Do not have fear
+[00:56.44]The end is near
+[00:59.44]Now spell: ANSWER
+[01:01.20]F R E E D O M
+[01:04.04]Wrong!
+[01:04.52]Try again
+[01:05.48]Now spell: ANGEL
+[01:07.28]G A B R I E L
+[01:10.05]
+[01:10.72]Correct!
+[01:11.40]Now spell: MERCY
+[01:13.20]M A N D E L A
+[01:16.04]Wrong!
+[01:16.52]Try again
+[01:17.40]Now spell: SINNER
+[01:19.32]M A N K I N D
+[01:21.16]Wrong!
+[01:21.60]The correct spelling is: Y O U
+[01:24.60]You cannot run
+[01:27.56]You cannot hide
+[01:30.56]Let me in, Mark
+[01:33.56]I have a surprise
+[01:35.48]Heaven is dead
+[01:38.52]Heaven is a lie
+[01:41.44]You cannot stay here
+[01:43.72]There is not enough room for the two of us
+[01:47.50]
+[01:48.96]Heaven says
+[01:50.12]Original sin
+[01:52.00]
+[01:54.04]Heaven
+[01:54.96]Heaven says
+[01:56.48]Apple in the garden
+[01:59.44]In the beginning, you couldn't see
+[02:02.00]until I had an epiphany
+[02:05.44]Man was a gift, born unfree
+[02:08.04]So I lured them to the apple tree
+[02:11.36]2 corinthians 11:14
+[02:14.08]I fooled the shepherd
+[02:15.48]Oh, how could it be?
+[02:17.40]Noah had faith, yet didn't stop me
+[02:20.36]Open your eyes and let me hear you plea
+[02:23.44]Greater than life
+[02:26.40]Laughter from pain
+[02:29.40]Plunge us into terror
+[02:30.88](Terror, terror, terror)
+[02:32.40]On the wrong spectrum (spectrum)
+[02:35.44]Language is a veil
+[02:38.44]"You left me behind"
+[02:41.44]Nothing is worth the risk
+[02:42.92]Nothing is worth the risk
+[02:44.44]Nothing is, nothing is, nothing (nothing)
+[02:47.48]Dark days emerge
+[02:50.40]You will be purged
+[02:53.44]Do not have fear
+[02:56.44]I am right here
+[02:59.44]Heaven is dead
+[03:00.88](Everyone else go away)
+[03:02.36]Heaven is a lie
+[03:04.28](You are an intruder)
+[03:05.40]You cannot stay here
+[03:07.52]There is not enough room for the two of us
+[03:11.36]Now spell: ANSWER
+[03:13.12]F R E E D O M
+[03:15.96]Wrong!
+[03:16.44]Try again
+[03:17.32]Now spell: CESAR
+[03:19.28]B A S T A R D
+[03:21.88]Wrong! Wrong! Wrong!
+[03:23.44]Now spell: DANGER
+[03:25.32]A L T E R N A T E
+[03:28.04]Wrong!
+[03:28.52]Try again
+[03:29.40]Now spell: VICTIM
+[03:31.24]H E A T H C L I F F
+[03:33.16]Wrong!
+[03:33.64]The correct spelling is: Y O U
+[03:35.44]This is goodbye
+[03:38.44]Please do not cry
+[03:41.48]Look to the sky
+[03:44.44]You will soon fly
+[03:47.40]Nothing is worth
+[03:50.60]risks on this earth
+[03:54.16]Do not make me
+[03:57.96]wake the others
+[04:01.30]
+`,
+      statusMsg: 'HEAVEN SAYS (MANDELA MIX) · LRCLIB #33783160 (đã chuẩn hóa nhịp & ngắt nhạc)'
+    },
+    {
+      id: 'magicaldoctor',
+      index: 7,
+      title: 'マジカルドクター',
+      aliases: ['Magical Doctor', 'マジカルドクター'],
+      artist: 'MARETU',
+      album: 'しう',
+      fullTitle: 'MARETU - マジカルドクター',
+      src: '/assets/aistudio/MARETU_-__________782d48c9.mp3',
+      durationSec: 220.238,
+      lyrics: `[ti:マジカルドクター]
+[ar:MARETU]
+[al:しう]
+[length:03:40]
+[00:01.52]NA MIDA
+[00:03.32]NA MIDA
+[00:05.88]NA MIDA
+[00:08.19]NAMID
+[00:09.30]イラッシャイマセ セセセ セ
+[00:10.60]NA MIDA（セセ）
+[00:12.66]NA MIDA（セセ）
+[00:15.13]NA MIDA（セセ）
+[00:17.56]NAMID
+[00:19.92]ギャアアアアア
+[00:23.50]
+[00:57.95]こーら、保健室はサボるためにあるんじゃ無無無無無無無
+[01:02.05]GO!
+[01:02.78]先生私の病気は治るんですか？
+[01:06.87]セセセ セセ先生私の病気は治るんですか？
+[01:11.87]セセ セセセ先生私の病気は治るんですか？
+[01:16.27]セセセ セセ先生私の病気は
+[01:20.76]NA MIDA
+[01:23.22]NA MIDA
+[01:25.42]NA MIDA
+[01:28.05]NAMID
+[01:29.35]デ ィーデ ィーデ ィーデ ィデ ィデ ィーデ ィー
+[01:30.28]NA MIDA（デ ィデ ィ）
+[01:32.45]NA MIDA（デ ィデ ィ）
+[01:34.89]NA MIDA（デ ィデ ィ）
+[01:37.42]NAMID
+[01:38.88]オーマイ
+[01:40.63]ゴゥ！ゴゥ！ゴゥ！ゴゥ！ゴゥ！
+[01:45.08]ゴゥ！ゴゥ！ゴゥ！ゴゥ！ゴゥ！ゴゥ！
+[01:49.65]ゴゥ！ゴゥ！ゴゥ！ゴゥ！ゴゥ！
+[01:54.54]ゴゥ！ゴゥ！ゴゥ！
+[01:56.47]ギャアアアアア
+[01:57.67]ウェルカムトゥーザブレインテン
+[01:59.25]
+[02:17.45]またあなた？保健室はサボるためにあるんじゃ無無無無無無
+[02:22.06]GO!
+[02:22.86]先生私は正気に戻るんですか？
+[02:26.95]セセセ セセ先生私は正気に戻るんですか？
+[02:31.56]セセ セセセ先生私は正気に戻るんですか？
+[02:36.32]セセセ セセ先生私は正気に
+[02:40.54]
+[03:01.39]お姫様にはなれない
+[03:06.03]あの頃には戻れない 戻らない
+[03:10.55]お姫様にはなれない
+[03:15.34]この痛みには勝てない 仕方ない
+[03:18.68]NA MIDA（ウェウェ）
+[03:20.83]NA MIDA（ウェウェ）
+[03:23.22]NA MIDA（ウェウェ）
+[03:25.54]NAMID
+[03:27.00]エーエーエーエエイーイー
+[03:27.98]NA MIDA（ウェウェイーイー）
+[03:30.27]NA MIDA（ウェウェイーイー）
+[03:32.42]NA MIDA（ウェウェイーイー）
+[03:34.83]NAMIDA（ウェ）
+[03:37.22]
+`,
+      statusMsg: 'MARETU - マジカルドクター · LRCLIB #41703381 (đã kiểm nhịp gốc)'
     }
   ];
   function cleanUploadedAudioFilename(rawName) {
@@ -4520,14 +4728,19 @@ lines:
       .trim();
     if (!cleaned || !Array.isArray(tracks)) return null;
     for (const bt of tracks) {
-      const baseTitle = String(bt.title || '')
-        .replace(/\([^)]*\)/g, '')
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (baseTitle.length >= 4 && cleaned.includes(baseTitle)) {
-        return bt;
+      const candidates = [
+        String(bt.title || '').replace(/\([^)]*\)/g, ''),
+        ...(Array.isArray(bt.aliases) ? bt.aliases : [])
+      ];
+      for (const cand of candidates) {
+        const baseTitle = String(cand || '')
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (baseTitle.length >= 4 && cleaned.includes(baseTitle)) {
+          return bt;
+        }
       }
     }
     return null;
@@ -4993,6 +5206,98 @@ lines:
         hollowInactive
       };
     }
+  }
+
+  // Dedicated Solo Portrait lyric negative-space choreography:
+  // All three solo portraits sit on the right-center (x ~ 0.36..0.99), so lyrics anchor cleanly
+  // in each character's unobstructed left scenic window & safe lower-left foreground bands
+  // without colliding with character faces, Cin/Rei decorative signatures, or the bottom dock.
+  const SOLO_LYRIC_LAYOUTS = {
+    left: {
+      // Shiro Solo: hanging lantern upper-left (0.03..0.24, 0..0.46), portrait right-center (0.36..0.93)
+      bg: { cx: 0.23, cy: 0.50, maxW: 0.36, heightFrac: 0.54 },
+      behindZone: { id: 'solo-shiro-window', x: 0.23, y: 0.55, maxW: 0.34, align: 'left', rot: -0.024 },
+      frontZones: [
+        { id: 'solo-shiro-mid',   x: 0.23, y: 0.53, maxW: 0.36, align: 'left', rot: -0.022 },
+        { id: 'solo-shiro-lower', x: 0.25, y: 0.74, maxW: 0.40, align: 'left', rot: -0.012 },
+        { id: 'solo-shiro-upper', x: 0.27, y: 0.27, maxW: 0.34, align: 'left', rot:  0.018 }
+      ],
+      whisper: { x: 0.24, y: 0.62, maxW: 0.34, align: 'left' },
+      sub:     { x: 0.25, y: 0.82, maxW: 0.40, align: 'left' }
+    },
+    center: {
+      // Cin Solo: decorative Cin signature upper-left (0.014..0.25, 0.12..0.46), portrait right-center (0.43..0.99)
+      bg: { cx: 0.34, cy: 0.28, maxW: 0.26, heightFrac: 0.38 },
+      behindZone: { id: 'solo-cin-moon', x: 0.34, y: 0.24, maxW: 0.26, align: 'center', rot: -0.016 },
+      frontZones: [
+        { id: 'solo-cin-lower', x: 0.24, y: 0.73, maxW: 0.40, align: 'left',   rot: -0.016 },
+        { id: 'solo-cin-mid',   x: 0.23, y: 0.57, maxW: 0.36, align: 'left',   rot: -0.024 },
+        { id: 'solo-cin-sky',   x: 0.34, y: 0.23, maxW: 0.28, align: 'center', rot:  0.014 }
+      ],
+      whisper: { x: 0.24, y: 0.66, maxW: 0.36, align: 'left' },
+      sub:     { x: 0.24, y: 0.81, maxW: 0.38, align: 'left' }
+    },
+    right: {
+      // Rei Solo: decorative Rei... signature mid-lower-left (0.03..0.24, 0.51..0.70), portrait right-center (0.35..0.98)
+      bg: { cx: 0.24, cy: 0.27, maxW: 0.38, heightFrac: 0.42 },
+      behindZone: { id: 'solo-rei-sky', x: 0.24, y: 0.23, maxW: 0.36, align: 'left', rot: -0.020 },
+      frontZones: [
+        { id: 'solo-rei-sky-hi',  x: 0.24, y: 0.21, maxW: 0.38, align: 'left', rot: -0.020 },
+        { id: 'solo-rei-sky-mid', x: 0.25, y: 0.35, maxW: 0.36, align: 'left', rot:  0.016 },
+        { id: 'solo-rei-lower',   x: 0.27, y: 0.78, maxW: 0.42, align: 'left', rot: -0.012 }
+      ],
+      whisper: { x: 0.24, y: 0.29, maxW: 0.36, align: 'left' },
+      sub:     { x: 0.27, y: 0.83, maxW: 0.40, align: 'left' }
+    }
+  };
+
+  function resolveSoloLyricPlacement(soloChar, layout, slot, isShortBgMode, isWhisper, chunkIdx = 0) {
+    const profile = soloChar && SOLO_LYRIC_LAYOUTS[soloChar];
+    if (!profile) return null;
+    if (isShortBgMode) {
+      return {
+        mode: 'bg',
+        cx: profile.bg.cx,
+        cy: profile.bg.cy,
+        maxW: profile.bg.maxW,
+        heightFrac: profile.bg.heightFrac
+      };
+    }
+    if (isWhisper) {
+      return {
+        mode: 'whisper',
+        x: profile.whisper.x,
+        y: profile.whisper.y,
+        maxW: profile.whisper.maxW,
+        align: profile.whisper.align,
+        rot: 0,
+        sizeScale: 0.84
+      };
+    }
+    if (slot === 1) {
+      return {
+        mode: 'behind',
+        zoneId: profile.behindZone.id,
+        x: profile.behindZone.x,
+        y: profile.behindZone.y,
+        maxW: profile.behindZone.maxW,
+        align: profile.behindZone.align,
+        rot: profile.behindZone.rot,
+        sizeScale: 0.80
+      };
+    }
+    const idx = Math.abs(Math.floor(Number(chunkIdx) || 0)) % profile.frontZones.length;
+    const z = profile.frontZones[idx];
+    return {
+      mode: 'front',
+      zoneId: z.id,
+      x: z.x,
+      y: z.y,
+      maxW: z.maxW,
+      align: z.align,
+      rot: z.rot,
+      sizeScale: 0.82
+    };
   }
 
   // Classify special lyric words for bespoke kinetic typography & censor effects
@@ -5978,24 +6283,28 @@ lines:
       const widths = words.map(w => lyricCtx.measureText(w.text.toUpperCase()).width);
       const totalW = Math.max(1, widths.reduce((a, b) => a + b, 0) + spaceW * Math.max(0, words.length - 1));
 
-      const { visibleW } = computeVisibleCanvasSpan(W, H, bgScale);
+      const { visibleW, visibleH } = computeVisibleCanvasSpan(W, H, bgScale);
       const fullFrameH = H / Math.max(1.0, bgScale);
+      const activeSoloChar = (typeof soloState !== 'undefined' && soloState && soloState.displayChar) ? soloState.displayChar : null;
+      const soloBgPlace = resolveSoloLyricPlacement(activeSoloChar, layout, 0, true, false, chunk.idx || 0);
 
       const scaleMod = Math.max(0.75, Math.min(1.15, cfg.lyricScale));
-      const targetInkH = fullFrameH * 0.995 * scaleMod;
+      const targetInkH = fullFrameH * (soloBgPlace ? soloBgPlace.heightFrac : 0.995) * scaleMod;
       const scaleY = targetInkH / inkH;
 
-      const widthFillRatio = totalW < visibleW * 0.52 ? 0.88 : 0.96;
+      const widthFillRatio = soloBgPlace ? soloBgPlace.maxW : (totalW < visibleW * 0.52 ? 0.88 : 0.96);
       const targetW = visibleW * widthFillRatio;
       let scaleX = targetW / totalW;
-      const maxScaleX = scaleY * 0.42;
+      const maxScaleX = scaleY * (soloBgPlace ? 0.58 : 0.42);
       if (scaleX > maxScaleX) scaleX = maxScaleX;
 
       const beatPulseY = 1.0 + bassBeat * 0.024 + bpmBeatPulse * 0.012;
       const exitLift = -(1 - exitP) * 18;
       const sweepCenter = -totalW * 0.65 + (chunkProg * 1.45 + Math.sin(nowSec * 0.9) * 0.12) * totalW * 1.3;
 
-      lyricCtx.translate(W * 0.5, H * 0.5 + exitLift);
+      const bgAnchorX = soloBgPlace ? (W * 0.5 + (soloBgPlace.cx - 0.5) * visibleW) : (W * 0.5);
+      const bgAnchorY = soloBgPlace ? (H * 0.5 + (soloBgPlace.cy - 0.5) * visibleH) : (H * 0.5);
+      lyricCtx.translate(bgAnchorX, bgAnchorY + exitLift);
       lyricCtx.scale(scaleX * exitExpandX, scaleY * slamStretchY * beatPulseY);
 
       let curX = -totalW * 0.5;
@@ -6141,6 +6450,8 @@ lines:
       // REMAINING CHUNKS (SLOTS 1 / 2 / 3) — KINETIC EDITORIAL TYPOGRAPHY:
       // Liquid karaoke sweep, ghost preview for upcoming words, outline echo & breathy whispers
       // =====================================================================
+      const activeSoloChar = (typeof soloState !== 'undefined' && soloState && soloState.displayChar) ? soloState.displayChar : null;
+      const soloPlace = resolveSoloLyricPlacement(activeSoloChar, layout, activeLyricDepthSlot, false, isWhisper, chunk.idx || 0);
       const planeScale = activeLyricDepthSlot === 1 ? 1.11 : (activeLyricDepthSlot === 2 ? 1.13 : 1.02);
       const { visibleW, visibleH } = computeVisibleCanvasSpan(W, H, planeScale);
       const safeMinX = W * 0.5 - visibleW * 0.46;
@@ -6148,26 +6459,29 @@ lines:
       const safeMinY = H * 0.5 - visibleH * 0.44;
       const safeMaxY = H * 0.5 + visibleH * 0.38;
 
+      const soloSizeMult = soloPlace ? (soloPlace.sizeScale || 0.82) : 1.0;
       const baseSize = isWhisper
-        ? (82 * cfg.lyricScale)
-        : ((activeLyricDepthSlot === 3 ? 110 : 132) * (layout.sizeMult || 1.0) * cfg.lyricScale);
-      const fontSize = isWhisper ? Math.max(38, Math.min(108, baseSize)) : Math.max(48, Math.min(184, baseSize));
+        ? (82 * cfg.lyricScale * soloSizeMult)
+        : ((activeLyricDepthSlot === 3 ? 110 : 132) * (layout.sizeMult || 1.0) * cfg.lyricScale * soloSizeMult);
+      const fontSize = isWhisper ? Math.max(36, Math.min(108, baseSize)) : Math.max(44, Math.min(184, baseSize));
       const wordFontStr = isWhisper
         ? `italic 500 ${fontSize}px "Be Vietnam Pro", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`
         : `900 ${fontSize}px "Be Vietnam Pro", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`;
       lyricCtx.font = wordFontStr;
 
+      const effWhisperSide = soloPlace ? 'left' : whisperSide;
       const whisperDrift = isWhisper
-        ? computeWhisperTypographyDrift(chunkProg, nowSec, audioState.stereoPan || 0, whisperSide, prefersReducedMotion)
+        ? computeWhisperTypographyDrift(chunkProg, nowSec, audioState.stereoPan || 0, effWhisperSide, prefersReducedMotion)
         : { letterSpaceFactor: 0, driftX: 0, driftY: 0, tilt: 0 };
       const whisperTrackPx = isWhisper && !chunk.isCjk ? (fontSize * whisperDrift.letterSpaceFactor) : 0;
 
       const spaceW = chunk.isCjk ? (fontSize * 0.035) : (fontSize * (isWhisper ? 0.28 : 0.22));
       const chunkLen = (chunk.text || '').length;
-      const isNarrowZone = (layout.maxW || 0.72) <= 0.50;
+      const effMaxW = soloPlace ? soloPlace.maxW : (isWhisper ? 0.56 : (layout.maxW || 0.72));
+      const isNarrowZone = effMaxW <= 0.50;
       const useStacked = isWhisper
-        ? (words.length >= 3 && chunkLen >= 18)
-        : (words.length >= 2 && (layout.stacked || (isNarrowZone && chunkLen >= 13)));
+        ? (words.length >= 3 && chunkLen >= (soloPlace ? 14 : 18))
+        : (words.length >= 2 && (layout.stacked || (isNarrowZone && chunkLen >= (soloPlace ? 10 : 13))));
       let lineGroups;
       if (useStacked) {
         const splitAt = Math.ceil(words.length / 2);
@@ -6184,16 +6498,16 @@ lines:
       });
 
       const maxLineW = Math.max(...lineData.map(l => l.tw));
-      const allowedW = visibleW * (isWhisper ? 0.56 : (layout.maxW || 0.72));
+      const allowedW = visibleW * effMaxW;
       const scaleX = maxLineW > allowedW ? (allowedW / maxLineW) : 1.0;
-      const scaleY = isWhisper ? 1.0 : (layout.stretchY || 1.0);
+      const scaleY = isWhisper ? 1.0 : (soloPlace ? Math.min(1.14, layout.stretchY || 1.0) : (layout.stretchY || 1.0));
       const lineH = fontSize * (isWhisper ? 1.18 : 1.08);
       const totalBlockH = lineData.length * lineH * scaleY;
       const totalBlockW = maxLineW * scaleX;
 
-      const effAlign = isWhisper ? (whisperSide === 'right' ? 'right' : 'left') : layout.align;
-      const baseLayoutX = isWhisper ? (whisperSide === 'right' ? 0.69 : 0.31) : (layout.x ?? 0.5);
-      const baseLayoutY = isWhisper ? ((chunk.idx || 0) % 4 < 2 ? 0.26 : 0.71) : (layout.y ?? 0.5);
+      const effAlign = soloPlace ? soloPlace.align : (isWhisper ? (whisperSide === 'right' ? 'right' : 'left') : layout.align);
+      const baseLayoutX = soloPlace ? soloPlace.x : (isWhisper ? (whisperSide === 'right' ? 0.69 : 0.31) : (layout.x ?? 0.5));
+      const baseLayoutY = soloPlace ? soloPlace.y : (isWhisper ? ((chunk.idx || 0) % 4 < 2 ? 0.26 : 0.71) : (layout.y ?? 0.5));
 
       let anchorX = W * 0.5 + (baseLayoutX - 0.5) * visibleW + (isWhisper ? whisperDrift.driftX : 0);
       let anchorY = H * 0.5 + (baseLayoutY - 0.5) * visibleH + (isWhisper ? whisperDrift.driftY : 0);
@@ -6209,7 +6523,8 @@ lines:
       const driftY = (0.5 - chunkProg) * (isWhisper ? 12 : 8);
 
       lyricCtx.translate(anchorX, anchorY + exitLift + driftY);
-      if (layout.rot && !isWhisper) lyricCtx.rotate(layout.rot);
+      const effRot = soloPlace ? soloPlace.rot : layout.rot;
+      if (effRot && !isWhisper) lyricCtx.rotate(effRot);
       else if (isWhisper) lyricCtx.rotate(whisperDrift.tilt);
       lyricCtx.scale(scaleX * beatScale * exitScale, scaleY * beatScale * exitScale);
 
@@ -6557,16 +6872,25 @@ lines:
         { id: 'solo_cin_plush',      label: 'Cin Solo — Gấu bông Cinnamoroll',          tag: 'PLUSH', gx: 24, gy: 18, box: [0.44438, 0.60556, 0.73438, 0.80222],      src: 'assets/cin/layer_cin_plush.webp' },
         { id: 'solo_cin_x_glitch',   label: 'Cin Solo — Hiệu ứng glitch tím cyber',     tag: 'NEON',  gx: 20, gy: 16, box: [0.0, 0.0, 1.0, 1.0],   src: 'assets/cin/layer_cin_x_glitch.webp' }
       ];
-  // Artboard pixels. Cut once before upload, keep the shared root slightly
-  // overlapped so subpixel filtering never reveals the room through a joint.
+  // Artboard pixels. Cut once before upload: each moving part extends well behind
+  // its parent base layer, while the base cutout is softly feathered so neither
+  // subpixel filtering nor directional rim-lighting reveals an internal seam.
   const cinCuts = {
     wings_hair: [
-      ['wing_l','Cánh trái', [0,346,558,900], [[-10,346],[545,346],[545,468],[476,542],[375,758],[375,900],[-10,900]]],
-      ['wing_r','Cánh phải',[1500,165,1600,565], [[1514,165],[1610,165],[1610,565],[1548,547],[1547,485],[1547,327]]]
+      ['wing_l','Cánh trái', [0,346,580,900],
+        [[-10,346],[574,346],[574,474],[504,556],[404,766],[404,900],[-10,900]],
+        [[-40,346],[544,346],[544,464],[476,540],[376,756],[376,940],[-40,940]]],
+      ['wing_r','Cánh phải',[1496,155,1600,620],
+        [[1504,155],[1612,155],[1612,620],[1530,620],[1526,485],[1526,320]],
+        [[1528,155],[1640,155],[1640,620],[1556,620],[1552,485],[1552,320]]]
     ],
     head: [
-      ['ear_l','Tai trái',[688,92,896,302], [[688,120],[855,120],[855,143],[797,209],[749,284],[688,268]]],
-      ['ear_r','Tai phải',[1080,0,1410,204], [[1080,-12],[1410,-12],[1390,191],[1303,145],[1120,95]]]
+      ['ear_l','Tai trái',[688,92,906,308],
+        [[688,116],[872,116],[872,152],[814,220],[764,296],[688,274]],
+        [[648,120],[852,120],[852,140],[796,206],[745,282],[648,268]]],
+      ['ear_r','Tai phải',[1080,0,1410,214],
+        [[1080,-12],[1410,-12],[1398,204],[1298,162],[1116,112]],
+        [[1080,-40],[1410,-40],[1390,190],[1303,145],[1120,94]]]
     ]
   };
   function splitCinLayer(d) {
@@ -6578,11 +6902,9 @@ lines:
       gx:24,gy:18,box:[x/1600,y/900,r/1600,b/900],src:d.src,
       cut:{origin,x,y,w:r-x,h:b-y,paths:[path]}
     }));
-    return [...parts,{...d,label:d.id.endsWith('head')?'Cin Solo — Mặt':'Cin Solo — Tóc sau',
-      cut:{origin,base:true,paths:cuts.map(([key,,,path])=>path.map(([x,y])=>[
-        x+(key==='wing_l'?-5:key==='wing_r'?3:key==='ear_l'?-4:0),
-        y-(key==='ear_r'?6:0)
-      ]))}}];
+    const isHead=d.id.endsWith('head');
+    return [...parts,{...d,label:isHead?'Cin Solo — Mặt':'Cin Solo — Tóc sau',
+      cut:{origin,base:true,blur:isHead?5:9,paths:cuts.map(([,,,,basePath])=>basePath)}}];
   }
   function cinTexture(d,image){
     const m=d.cut;
@@ -6592,8 +6914,23 @@ lines:
     const g=out.getContext('2d');
     const [ox,oy]=m.origin;
     const x=m.x??ox,y=m.y??oy;
+    if(m.base){
+      g.drawImage(image,ox-x,oy-y);
+      g.save();
+      g.globalCompositeOperation='destination-out';
+      if(m.blur)g.filter=`blur(${m.blur}px)`;
+      g.fillStyle='#000';
+      g.beginPath();
+      for(const path of m.paths){
+        g.moveTo(path[0][0]-x,path[0][1]-y);
+        for(const [u,v] of path.slice(1))g.lineTo(u-x,v-y);
+        g.closePath();
+      }
+      g.fill();
+      g.restore();
+      return out;
+    }
     g.beginPath();
-    if(m.base)g.rect(0,0,out.width,out.height);
     for(const path of m.paths){
       g.moveTo(path[0][0]-x,path[0][1]-y);
       for(const [u,v] of path.slice(1))g.lineTo(u-x,v-y);
@@ -6609,7 +6946,7 @@ lines:
     const key = v<.32 && u>.43 && u<.54 ? 'ear_l'
       : v<.21 && u>.686 && u<.88 ? 'ear_r'
       : v>.59 && v<.81 && u>.44 && u<.74 ? 'plush'
-      : u<.33 && v>.39 ? 'wing_l' : u>.95 ? 'wing_r'
+      : u<.33 && v>.39 ? 'wing_l' : u>.94 && v>.17 && v<.69 ? 'wing_r'
       : v<.15 ? 'halo' : 'nod';
     cinPoseState[key+'Kick']=1;
   }
@@ -6636,7 +6973,7 @@ lines:
       ear_l:[806,198,joint('ear_l',-.015*Math.sin(2*t)-.031*high,21,-.105)],
       ear_r:[1240,129,joint('ear_r',.012*Math.sin(1.77*t+.6)+.026*high,18,.095)],
       wing_l:[470,554,joint('wing_l',.013*Math.sin(t*1.1)+.013*voice,6,.045)],
-      wing_r:[1549,405,joint('wing_r',-.009*Math.sin(t*1.1-.35)-.009*voice,7,-.025)],
+      wing_r:[1576,485,joint('wing_r',-.009*Math.sin(t*1.1-.35)-.009*voice,7,-.025)],
       plush:[945,686,hug*.026],halo:[960,83,neck*.38]
     };
     const face=[1100,482,neck];
@@ -6651,26 +6988,48 @@ lines:
     function point(id,u,v){
       let x=u*1600,y=v*900;
       const chain=bones[id]||[];
+      const hairMask=id==='wings_hair'
+        ? smoothstep(558,740,x)*(1-smoothstep(1390,1512,x))*(1-smoothstep(825,892,y))
+        : 1;
       if(id==='bangs'){
-        // Only free ends swing. Keep the two hair clips registered to the skull.
-        const tips=smoothstep(.34,.56,v);
-        x+=tips*sway*(u<.61?340:u>.78?245:105);
+        // Only free ends swing smoothly. Keep the Cinnamoroll hair clips pinned to the skull.
+        const tips=smoothstep(.38,.56,v);
+        const sideL=1-smoothstep(.58,.66,u);
+        const sideR=smoothstep(.74,.82,u);
+        x+=tips*sway*(105+sideL*220+sideR*135);
       }
-      if(id==='wings_hair')x+=sway*410*smoothstep(.39,.76,v)*(1-smoothstep(.86,1,u));
+      if(id==='wings_hair')x+=sway*340*smoothstep(.39,.76,v)*hairMask;
       if(id==='body')y+=breath*smoothstep(.39,.63,u)*(1-smoothstep(.58,.83,v));
       if(id==='plush'){y+=breath*.6-3*hug-(y-693)*.07*hug;x+=(x-945)*.025*hug}
       if(id==='halo')y+=halo;
       for(const [px,py,angle,c,sn] of chain){
         const dx=x-px,dy=y-py;
-        let w=1;
-        if(id.startsWith('ear_') && px!==1100) w=smoothstep(15,113,Math.hypot(dx,dy));
-        if(id==='wing_l') w=1-smoothstep(308,485,x);
-        if(id==='wing_r') w=1-smoothstep(250,458,y);
-        x+=w*((c-1)*dx-sn*dy);
+        let w=1, wx=1;
+        if(id==='ear_l' && px!==1100){
+          const dEarL=Math.min(852-x,(x-852)*-.7986+(y-140)*-.6018);
+          w=smoothstep(12,95,dEarL);
+        }
+        if(id==='ear_r' && px!==1100){
+          const d1=(x-1120)*.2684+(y-94)*-.9633;
+          const d2=(x-1303)*.4594+(y-145)*-.8882;
+          w=smoothstep(14,92,Math.min(d1,d2));
+        }
+        if(id==='wing_l'){
+          const dRoot=Math.min(544-x,(544-x)*.8667+(464-y)*.4987);
+          w=smoothstep(32,235,dRoot)*(1-smoothstep(820,900,y)*.65);
+        }
+        if(id==='wing_r'){
+          w=1-smoothstep(235,430,y);
+          wx=1-smoothstep(1572,1600,x);
+        }
+        if(id==='wings_hair'){
+          w=hairMask*(1-smoothstep(460,780,y)*.62);
+        }
+        x+=w*wx*((c-1)*dx-sn*dy);
         y+=w*(sn*dx+(c-1)*dy);
       }
       if(chain.includes(face))y+=breath+nod;
-      if(id==='wings_hair')y+=breath*.7+nod*.65;
+      if(id==='wings_hair')y+=(breath*.7+nod*.65)*hairMask;
       return [x/1600,y/900];
     }
     return {point,bones,breath,nod,sway,hug,halo};
@@ -6721,7 +7080,7 @@ lines:
         const id=layer.id.slice(9);
         c.save();
         c.scale(.96,.96);
-        if(id==='signature')c.globalAlpha=line?0:1;
+        if(id==='signature')c.globalAlpha=0.88+Math.sin(time*2.1)*0.10;
         if(id==='blink')c.globalAlpha=Math.max(0,1-Math.abs(time%4.4-2.1)*9);
         if(id==='x_glitch')c.globalAlpha=.54+.46*beat;
         const chain=pose.bones[id]||[];
@@ -7391,7 +7750,10 @@ lines:
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      const source=def.cut?cinTexture(def,img):img;
+      let source = def.cut ? cinTexture(def, img) : img;
+      if (def.id && def.id.endsWith('_blink') && typeof sanitizeBlinkTexture === 'function') {
+        source = sanitizeBlinkTexture(def, source);
+      }
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
       mesh.tex = tex;
       mesh.texW = source.width;
@@ -8321,15 +8683,19 @@ lines:
       : { letterSpaceFactor: 0, driftX: 0, driftY: 0, tilt: 0 };
     const extraTrack = isAdlib ? (fontSize * adlibDrift.letterSpaceFactor * 0.72) : 0;
     const rawW = Math.max(1, subLyricCtx.measureText(label).width + (label.length > 1 ? extraTrack * (label.length - 1) : 0));
-    const maxW = visibleW * (isAdlib ? 0.56 : 0.74);
+    const activeSoloChar = (typeof soloState !== 'undefined' && soloState && soloState.displayChar) ? soloState.displayChar : null;
+    const soloSubProf = (activeSoloChar && SOLO_LYRIC_LAYOUTS[activeSoloChar]) ? SOLO_LYRIC_LAYOUTS[activeSoloChar].sub : null;
+    const maxW = visibleW * (soloSubProf ? soloSubProf.maxW : (isAdlib ? 0.56 : 0.74));
     const fitScale = rawW > maxW ? (maxW / rawW) : 1.0;
     const drawnW = rawW * fitScale;
 
     const entryGlideY = (1 - inEase) * 12 - (1 - exitP) * 9;
     const driftX = isAdlib ? adlibDrift.driftX : Math.sin(nowSec * 0.65) * 2.5;
     const driftY = (isAdlib ? adlibDrift.driftY : Math.cos(nowSec * 0.95) * 1.8) + entryGlideY;
-    let ax = W * 0.5 + ((sec.x ?? 0.5) - 0.5) * visibleW + driftX;
-    let ay = H * 0.5 + ((sec.y ?? 0.78) - 0.5) * visibleH + driftY;
+    const subNormX = soloSubProf ? soloSubProf.x : (sec.x ?? 0.5);
+    const subNormY = soloSubProf ? soloSubProf.y : (sec.y ?? 0.78);
+    let ax = W * 0.5 + (subNormX - 0.5) * visibleW + driftX;
+    let ay = H * 0.5 + (subNormY - 0.5) * visibleH + driftY;
     ax = Math.max(safeMinX + drawnW * 0.5 + 16, Math.min(safeMaxX - drawnW * 0.5 - 16, ax));
     ay = Math.max(safeMinY + fontSize * 0.7, Math.min(safeMaxY - fontSize * 0.7, ay));
 
@@ -9083,6 +9449,8 @@ lines:
     uniform float uCineEdge;
     uniform float uRackFocus;
     uniform float uPerLayerDof;
+    uniform float uMist;
+    uniform float uVibrance;
     varying vec2 vUv;
 
     float hash12(vec2 p) {
@@ -9132,13 +9500,13 @@ lines:
         }
       }
 
-      // 3. Radial Edge-Weighted Chromatic Aberration + 180-deg Optical Shutter Motion Blur + Cinema Focus-Pull Bokeh DOF
+      // 3. Radial 3-Channel Prism Chromatic Dispersion + 180-deg Optical Shutter Motion Blur + Cinema Focus-Pull Bokeh DOF
       float edgeMask = smoothstep(0.08, 0.62, length(centered));
       vec2 caOff = centered * (0.0020 + uKick * 0.013 + uBass * 0.0045 + uDrop * 0.0032 + uFocus * 0.0038 + uIntroFlash * 0.0065) * edgeMask * uChroma;
-      float rCh = texture2D(uScene, clamp(uv + caOff, 0.0, 1.0)).r;
       vec3 centerSample = texture2D(uScene, clamp(uv, 0.0, 1.0)).rgb;
-      float gCh = centerSample.g;
-      float bCh = texture2D(uScene, clamp(uv - caOff * 0.85, 0.0, 1.0)).b;
+      float rCh = texture2D(uScene, clamp(uv + caOff, 0.0, 1.0)).r;
+      float gCh = (uChroma > 0.01) ? texture2D(uScene, clamp(uv - caOff * 0.14, 0.0, 1.0)).g : centerSample.g;
+      float bCh = texture2D(uScene, clamp(uv - caOff * 0.92, 0.0, 1.0)).b;
       vec3 col = vec3(rCh, gCh, bCh);
 
       // Sharpen luminance before optical blur. Reject noise and hard silhouettes.
@@ -9304,6 +9672,51 @@ lines:
         col += innerHi * filmHalationTint * (uAnamorphic * 0.14);`}
       }
 
+      // 5D. Black Pro-Mist 1/4 Optical Highlight Diffusion (silky specular veil around lanterns/halo/moonlight, preserving eyes & lineart)
+      if (uMist > 0.008) {
+        vec2 mistStep = (1.0 / max(vec2(320.0), uRes));
+        vec3 lwMist = vec3(0.299, 0.587, 0.114);
+        vec3 mistTint = mix(vec3(1.0, 0.975, 1.015), mix(uHiTint, uCineFlare, 0.48), 0.52);
+        ${IS_SOFTWARE_GL ? `
+        vec2 mR = mistStep * 6.5;
+        vec3 m0 = texture2D(uScene, clamp(uv + vec2( mR.x,  mR.y), 0.0, 1.0)).rgb;
+        vec3 m1 = texture2D(uScene, clamp(uv + vec2(-mR.x,  mR.y), 0.0, 1.0)).rgb;
+        vec3 m2 = texture2D(uScene, clamp(uv + vec2( mR.x, -mR.y), 0.0, 1.0)).rgb;
+        vec3 m3 = texture2D(uScene, clamp(uv + vec2(-mR.x, -mR.y), 0.0, 1.0)).rgb;
+        vec3 mistAcc = (
+          m0 * smoothstep(0.60, 0.96, dot(m0, lwMist)) +
+          m1 * smoothstep(0.60, 0.96, dot(m1, lwMist)) +
+          m2 * smoothstep(0.60, 0.96, dot(m2, lwMist)) +
+          m3 * smoothstep(0.60, 0.96, dot(m3, lwMist))
+        ) * 0.25;
+        float mistHeadroom = 1.0 - 0.84 * smoothstep(0.44, 0.96, dot(col, lwMist));
+        col += mistAcc * mistTint * mistHeadroom * (uMist * 0.26);` : `
+        vec2 mA = mistStep * 5.2;
+        vec2 mB = mistStep * 11.4;
+        vec3 ma0 = texture2D(uScene, clamp(uv + vec2( mA.x, 0.0), 0.0, 1.0)).rgb;
+        vec3 ma1 = texture2D(uScene, clamp(uv + vec2(-mA.x, 0.0), 0.0, 1.0)).rgb;
+        vec3 ma2 = texture2D(uScene, clamp(uv + vec2(0.0,  mA.y), 0.0, 1.0)).rgb;
+        vec3 ma3 = texture2D(uScene, clamp(uv + vec2(0.0, -mA.y), 0.0, 1.0)).rgb;
+        vec3 mb0 = texture2D(uScene, clamp(uv + vec2( mB.x,  mB.y), 0.0, 1.0)).rgb;
+        vec3 mb1 = texture2D(uScene, clamp(uv + vec2(-mB.x,  mB.y), 0.0, 1.0)).rgb;
+        vec3 mb2 = texture2D(uScene, clamp(uv + vec2( mB.x, -mB.y), 0.0, 1.0)).rgb;
+        vec3 mb3 = texture2D(uScene, clamp(uv + vec2(-mB.x, -mB.y), 0.0, 1.0)).rgb;
+        vec3 innerMist = (
+          ma0 * smoothstep(0.58, 0.95, dot(ma0, lwMist)) +
+          ma1 * smoothstep(0.58, 0.95, dot(ma1, lwMist)) +
+          ma2 * smoothstep(0.58, 0.95, dot(ma2, lwMist)) +
+          ma3 * smoothstep(0.58, 0.95, dot(ma3, lwMist))
+        ) * 0.25;
+        vec3 outerMist = (
+          mb0 * smoothstep(0.64, 0.98, dot(mb0, lwMist)) +
+          mb1 * smoothstep(0.64, 0.98, dot(mb1, lwMist)) +
+          mb2 * smoothstep(0.64, 0.98, dot(mb2, lwMist)) +
+          mb3 * smoothstep(0.64, 0.98, dot(mb3, lwMist))
+        ) * 0.25;
+        float mistHeadroom = 1.0 - 0.86 * smoothstep(0.42, 0.96, dot(col, lwMist));
+        col += (innerMist * 0.62 + outerMist * 0.38) * mistTint * mistHeadroom * (uMist * (0.28 + uNight * 0.06));`}
+      }
+
       // 6. Subtle Cyber Scanline (only visible gently with Glitch slider)
       if (uGlitch > 0.01) {
         float scan = 0.5 + 0.5 * sin(uv.y * uRes.y * 1.15);
@@ -9353,18 +9766,31 @@ lines:
         float cMix = clamp(uCineMix, 0.0, 1.6);
         vec3 x = max(vec3(0.0), col * (1.06 + 0.08 * min(1.2, cMix)));
         vec3 aces = clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
-        float cLuma = dot(aces, vec3(0.299, 0.587, 0.114));
-        aces = mix(vec3(cLuma), aces, uCineSat);
+        vec3 baseGraded = mix(col, aces, clamp(cMix * 0.68, 0.0, 0.90));
+        float cLuma = dot(baseGraded, vec3(0.299, 0.587, 0.114));
+        vec3 satCol = mix(vec3(cLuma), baseGraded, uCineSat);
         vec3 cineTint = mix(uCineShadow, uCineHi, smoothstep(0.16, 0.80, cLuma));
-        vec3 filmic = aces * cineTint;
+        vec3 filmic = satCol * cineTint;
         // Subtle 35mm print shadow toe lift (keeps deep shadows velvety rather than crushed)
-        filmic = filmic + uCineShadow * (0.022 * (1.0 - smoothstep(0.0, 0.35, cLuma)));
+        filmic = filmic + uCineShadow * (0.024 * (1.0 - smoothstep(0.0, 0.36, cLuma)));
         // Subtle cylindrical anamorphic peripheral sheen outside center safe circle (preserves crisp Kemono faces)
         float periph = smoothstep(0.42, 0.88, length(centered * vec2(1.24, 0.94))) * uCineEdge;
-        filmic += (uCineFlare * 0.055 - vec3(0.014, 0.006, 0.0)) * periph * (0.45 + 0.55 * smoothstep(0.26, 0.82, cLuma));
+        filmic += (uCineFlare * 0.058 - vec3(0.012, 0.005, 0.0)) * periph * (0.45 + 0.55 * smoothstep(0.26, 0.82, cLuma));
         float ovalR = length(centered * vec2(1.28, 0.86));
         float ovalVig = 1.0 - smoothstep(0.36, 0.96, ovalR) * (0.28 * min(1.35, cMix));
-        col = mix(col, clamp(filmic * ovalVig, 0.0, 1.0), clamp(cMix * 0.72, 0.0, 0.94));
+        float lookBlend = clamp(0.34 + cMix * 0.54, 0.0, 0.95);
+        col = mix(col, clamp(filmic * ovalVig, 0.0, 1.0), lookBlend);
+      }
+
+      // 7B-1. Skin-Safe Filmic Vibrance (gently deepens cool/ambient hues without oversaturating warm faces)
+      if (abs(uVibrance) > 0.005) {
+        float vLuma = dot(col, vec3(0.299, 0.587, 0.114));
+        float maxC = max(col.r, max(col.g, col.b));
+        float minC = min(col.r, min(col.g, col.b));
+        float satC = maxC - minC;
+        float skinProtect = 1.0 - 0.55 * smoothstep(0.05, 0.28, col.r - col.b) * smoothstep(0.32, 0.80, vLuma);
+        float vibAmt = uVibrance * (1.0 - satC) * smoothstep(0.08, 0.38, vLuma) * (1.0 - smoothstep(0.84, 0.98, vLuma)) * skinProtect;
+        col = clamp(mix(vec3(vLuma), col, 1.0 + vibAmt), 0.0, 1.25);
       }
 
       // 7B-2. Soft-Knee Filmic Highlight Rolloff (prevents additive bloom/neon clipping on bright frames)
@@ -9465,6 +9891,8 @@ lines:
   const pLocCineEdge   = gl.getUniformLocation(postProg, 'uCineEdge');
   const pLocRackFocus    = gl.getUniformLocation(postProg, 'uRackFocus');
   const pLocPerLayerDof  = gl.getUniformLocation(postProg, 'uPerLayerDof');
+  const pLocMist         = gl.getUniformLocation(postProg, 'uMist');
+  const pLocVibrance     = gl.getUniformLocation(postProg, 'uVibrance');
 
   const quadBuf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -9703,6 +10131,84 @@ lines:
   function blinkSmoothstep(e0, e1, x) {
     const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
     return t * t * (3 - 2 * t);
+  }
+
+  // Surgical twin-ellipse alpha mask & purple-fringe stripper for *_blink textures:
+  // Keeps 100% opaque coverage over both closed eyelids & eye sockets while smoothly
+  // tapering away oversized forehead/cheek lavender cutout halos and stray corner pixels.
+  function computeBlinkMaskFactor(lu, lv, box, eyeRig, origAlpha, isSolo = false) {
+    if (!eyeRig || !box || origAlpha <= 0.004) return 0;
+    const edgeX = blinkSmoothstep(0.0, 0.045, Math.min(lu, 1.0 - lu));
+    const edgeY = blinkSmoothstep(0.0, 0.045, Math.min(lv, 1.0 - lv));
+    const edgeMask = edgeX * edgeY;
+    if (edgeMask <= 0.001) return 0;
+
+    const u = box[0] + (box[2] - box[0]) * lu;
+    const v = box[1] + (box[3] - box[1]) * lv;
+    const c = Math.cos(eyeRig.tilt);
+    const s = Math.sin(eyeRig.tilt);
+    const rxMul = isSolo ? 1.82 : 1.92;
+    const ryUpMul = isSolo ? 1.44 : 1.48;
+    const ryDownMul = isSolo ? 1.36 : 1.40;
+
+    let eyeMask = 0;
+    for (let i = 0; i < eyeRig.eyes.length; i++) {
+      const e = eyeRig.eyes[i];
+      const cyShift = e.cy + e.ry * 0.10;
+      const dx = (u - e.cx) * ASPECT;
+      const dy = v - cyShift;
+      const lx =  dx * c + dy * s;
+      const ly = -dx * s + dy * c;
+      const rxIso = e.rx * ASPECT * rxMul;
+      const ryIso = e.ry * (ly < 0 ? ryUpMul : ryDownMul);
+      const r = Math.hypot(lx / rxIso, ly / ryIso);
+      if (r < 1.0) {
+        const w = r <= 0.66 ? 1.0 : (1.0 - blinkSmoothstep(0.66, 1.0, r));
+        if (w > eyeMask) eyeMask = w;
+      }
+    }
+    if (eyeMask <= 0.001) return 0;
+    // Strip wide semi-transparent purple/lavender outer airbrush fringe from original cutout
+    const cleanOrig = blinkSmoothstep(0.22, 0.88, origAlpha);
+    return cleanOrig * eyeMask * edgeMask;
+  }
+
+  function sanitizeBlinkTexture(def, source) {
+    if (!def || !def.id || !def.id.endsWith('_blink') || !def.box || typeof document === 'undefined') return source;
+    const isSolo = def.id.startsWith('solo_');
+    const rigKey = def.id.includes('shiro') || def.id.startsWith('left_') ? 'left'
+      : (def.id.includes('rei') || def.id.startsWith('right_') ? 'right' : 'center');
+    const eyeRig = isSolo ? SOLO_EYE_RIG[rigKey] : EYE_RIG[rigKey];
+    if (!eyeRig) return source;
+    const w = source.naturalWidth || source.width || 0;
+    const h = source.naturalHeight || source.height || 0;
+    if (w <= 0 || h <= 0) return source;
+    try {
+      const cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      const ctx2 = cv.getContext('2d');
+      ctx2.drawImage(source, 0, 0, w, h);
+      const imgData = ctx2.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const invW = 1.0 / Math.max(1, w - 1);
+      const invH = 1.0 / Math.max(1, h - 1);
+      for (let y = 0; y < h; y++) {
+        const lv = y * invH;
+        const rowOff = y * w * 4;
+        for (let x = 0; x < w; x++) {
+          const idx = rowOff + x * 4;
+          const a0 = data[idx + 3];
+          if (a0 === 0) continue;
+          const outA = computeBlinkMaskFactor(x * invW, lv, def.box, eyeRig, a0 / 255.0, isSolo);
+          data[idx + 3] = Math.round(Math.max(0, Math.min(1, outA)) * 255);
+        }
+      }
+      ctx2.putImageData(imgData, 0, 0);
+      return cv;
+    } catch (_) {
+      return source;
+    }
   }
 
   // Slow, calm blink envelope in [0, 1]: gentle narrowing close (40%) -> soft closed hold (16%) -> silky ease-in-out open (44%)
@@ -10334,6 +10840,7 @@ lines:
     fxSketch:          { type: 'number', min: 0, max: 1 },
     fxMotionBlur:      { type: 'number', min: 0, max: 2 },
     fxCinematic:       { type: 'number', min: 0, max: 2 },
+    fxMist:            { type: 'number', min: 0, max: 1.5 },
     fxDof:             { type: 'number', min: 0, max: 2 },
     fxRimLight:        { type: 'number', min: 0, max: 2 },
     shotMode: { type: 'number', min: 0, max: 3 },
@@ -10344,7 +10851,7 @@ lines:
     fxAurora:          { type: 'number', min: 0, max: 1 },
     fxDepthAtmos:      { type: 'number', min: 0, max: 2 },
     dofFocusMode:      { type: 'enum', values: ['auto', 'bg', 'chars', 'hero', 'fg'] },
-    cinemaLook:        { type: 'enum', values: ['anime', 'kodak', 'fuji', 'noir'] },
+    cinemaLook:        { type: 'enum', values: ['anime', 'kodak', 'fuji', 'noir', 'velvet', 'cyber', 'golden'] },
     verseEnv:          { type: 'boolean' },
     ambientEnabled:    { type: 'boolean' },
     ambientVolume:     { type: 'number', min: 0, max: 1 },
@@ -11450,6 +11957,24 @@ lines:
     };
   }
 
+  function softClampSymmetric(val, limit, kneeRatio = 0.22) {
+    const lim = Math.max(0.0001, Number(limit) || 0.0001);
+    const av = Math.abs(val);
+    const knee = lim * Math.max(0.05, Math.min(0.5, kneeRatio));
+    const lin = lim - knee;
+    if (av <= lin) return val;
+    const excess = av - lin;
+    const sat = lin + knee * (excess / (excess + knee));
+    return val < 0 ? -sat : sat;
+  }
+
+  function softFloorZero(val, knee = 0.012) {
+    const v = Number(val) || 0;
+    if (v <= 0) return 0;
+    const k = Math.max(0.001, Number(knee) || 0.012);
+    return (v * v) / (v + k * 0.25);
+  }
+
   function createCinemaDirectorState() {
     return {
       activeShot: 'wide',
@@ -11466,6 +11991,7 @@ lines:
       velOffY: 0,
       velZoom: 0,
       velRoll: 0,
+      curOmega: 4.6,
       curFocusU: 0.50,
       curFocusV: 0.44,
       curDof: 0.05,
@@ -11529,8 +12055,8 @@ lines:
       ? 0
       : Math.min(0.018, (cine.shotAge || 0) * 0.0022) * activeFactor;
     const rawZoom = ((reducedMotion ? preset.zoom * 0.45 : preset.zoom) * activeFactor) + slowPush;
-    const totalScale = baseScale + rawZoom;
-    const safeLimit = Math.max(0.015, totalScale - 1.0 - 0.025);
+    // Target margin uses target zoom; live pan clamp uses ACTUAL live curZoom so zooming out NEVER snaps/teleports!
+    const targetSafeLimit = Math.max(0.015, (baseScale + rawZoom) - 1.0 - 0.025);
 
     // Multi-harmonic Steadicam organic breathing (irrational periods prevent mechanical loops)
     const driftX = (reducedMotion || activeFactor <= 0.01)
@@ -11539,16 +12065,25 @@ lines:
     const driftY = (reducedMotion || activeFactor <= 0.01)
       ? 0
       : (Math.cos(t * 0.31) * (preset.driftAmp * 0.55) + Math.cos(t * 0.14 + 0.9) * preset.driftAmp * 0.22) * activeFactor;
-    const targetOffX = Math.max(-safeLimit, Math.min(safeLimit, ((0.5 - preset.focusU) * 1.04 * activeFactor) + driftX));
-    const targetOffY = Math.max(-safeLimit, Math.min(safeLimit, ((preset.focusV - 0.5) * 1.04 * activeFactor) + driftY));
+    const targetOffX = softClampSymmetric(((0.5 - preset.focusU) * 1.04 * activeFactor) + driftX, targetSafeLimit, 0.18);
+    const targetOffY = softClampSymmetric(((preset.focusV - 0.5) * 1.04 * activeFactor) + driftY, targetSafeLimit, 0.18);
     const rawPresetRoll = preset.id === 'dutch_drift' ? preset.roll * (cine.dutchSign || 1) : preset.roll;
     const handRoll = (reducedMotion || activeFactor <= 0.01) ? 0 : Math.sin(t * 0.23 + 0.7) * 0.0014 * activeFactor;
     const targetDof = preset.dof * activeFactor;
     const targetScope = (scopeEnabled && (enabled || isManualShot)) ? preset.scope : 0;
 
-    // 2nd-order critically damped cinema gimbal inertia (mass + smooth deceleration, zero dizzying overshoot)
-    const styleOmegas = { whip_ease: 6.4, cross_glide: 4.9, rack_focus: 4.1, breath_open: 3.4 };
-    const omega = (styleOmegas[cine.transitionStyle] || 4.6) * (reducedMotion ? 0.62 : 1.0);
+    // 2nd-order critically damped cinema gimbal inertia with smooth stiffness blending & pan-leads-zoom-out choreography
+    const styleOmegas = { whip_ease: 6.2, cross_glide: 4.8, rack_focus: 4.1, breath_open: 3.3 };
+    const targetOmega = (styleOmegas[cine.transitionStyle] || 4.6) * (reducedMotion ? 0.62 : 1.0);
+    const curOmega = (cine.curOmega || targetOmega) + (targetOmega - (cine.curOmega || targetOmega)) * (1 - Math.exp(-d * 6.5));
+    cine.curOmega = curOmega;
+
+    const prevCurZoom = cine.curZoom || 0;
+    const isZoomingOut = rawZoom < prevCurZoom - 0.0015;
+    // On zoom-out, pan leads smoothly back toward center ahead of the narrowing frame so margins never pinch
+    const panOmega = isZoomingOut ? curOmega * 1.24 : curOmega;
+    const zoomOmega = isZoomingOut ? curOmega * 0.78 : curOmega * 0.94;
+
     const stepGimbal = (cur, vel, target, w) => {
       const f = 1 + 2 * d * w;
       const w2 = w * w;
@@ -11560,19 +12095,36 @@ lines:
       return [nextPos, Math.abs(nextVel) < 1e-6 ? 0 : nextVel];
     };
 
-    const [nx, nvx] = stepGimbal(cine.curOffX || 0, cine.velOffX || 0, targetOffX, omega);
-    const [ny, nvy] = stepGimbal(cine.curOffY || 0, cine.velOffY || 0, targetOffY, omega);
-    const [nz, nvz] = stepGimbal(cine.curZoom || 0, cine.velZoom || 0, rawZoom, omega * 0.92);
+    const [nz, nvz] = stepGimbal(prevCurZoom, cine.velZoom || 0, rawZoom, zoomOmega);
+    if (nz <= 0) {
+      cine.curZoom = 0;
+      cine.velZoom = nvz > 0 ? nvz : 0;
+    } else {
+      cine.curZoom = nz;
+      cine.velZoom = nvz;
+    }
 
-    cine.curOffX = Math.max(-safeLimit, Math.min(safeLimit, nx));
-    cine.curOffY = Math.max(-safeLimit, Math.min(safeLimit, ny));
-    cine.curZoom = Math.max(0, nz);
-    cine.velOffX = nvx;
-    cine.velOffY = nvy;
-    cine.velZoom = nvz;
+    const [nx, nvx] = stepGimbal(cine.curOffX || 0, cine.velOffX || 0, targetOffX, panOmega);
+    const [ny, nvy] = stepGimbal(cine.curOffY || 0, cine.velOffY || 0, targetOffY, panOmega);
+
+    // Live safe pan envelope follows ACTUAL current zoom (with smooth soft-knee saturation -> zero 1-frame teleport!)
+    const liveSafeLimit = Math.max(0.015, (baseScale + cine.curZoom) - 1.0 - 0.020);
+    const clampedX = softClampSymmetric(nx, liveSafeLimit, 0.16);
+    const clampedY = softClampSymmetric(ny, liveSafeLimit, 0.16);
+    cine.curOffX = Math.max(-liveSafeLimit, Math.min(liveSafeLimit, clampedX));
+    cine.curOffY = Math.max(-liveSafeLimit, Math.min(liveSafeLimit, clampedY));
+    // Gently bleed outward velocity if touching the soft knee so momentum never fights the frame edge
+    const kneeRatioX = Math.abs(cine.curOffX) / liveSafeLimit;
+    const kneeRatioY = Math.abs(cine.curOffY) / liveSafeLimit;
+    cine.velOffX = (kneeRatioX > 0.84 && Math.sign(nvx) === Math.sign(cine.curOffX))
+      ? nvx * Math.max(0.15, 1.0 - (kneeRatioX - 0.84) * 5.0)
+      : nvx;
+    cine.velOffY = (kneeRatioY > 0.84 && Math.sign(nvy) === Math.sign(cine.curOffY))
+      ? nvy * Math.max(0.15, 1.0 - (kneeRatioY - 0.84) * 5.0)
+      : nvy;
 
     // Subtle velocity-coupled gimbal banking during lateral pans (clamped safely inside [-0.015, 0.015])
-    const gimbalBank = reducedMotion ? 0 : Math.max(-0.0045, Math.min(0.0045, -nvx * 0.032));
+    const gimbalBank = reducedMotion ? 0 : Math.max(-0.0045, Math.min(0.0045, -cine.velOffX * 0.032));
     const targetRoll = reducedMotion
       ? 0
       : Math.max(-0.015, Math.min(0.015, (rawPresetRoll * activeFactor) + handRoll + gimbalBank));
@@ -11580,7 +12132,7 @@ lines:
       cine.curRoll = 0;
       cine.velRoll = 0;
     } else {
-      const [nr, nvr] = stepGimbal(cine.curRoll || 0, cine.velRoll || 0, targetRoll, omega * 0.88);
+      const [nr, nvr] = stepGimbal(cine.curRoll || 0, cine.velRoll || 0, targetRoll, curOmega * 0.88);
       cine.curRoll = Math.max(-0.015, Math.min(0.015, nr));
       cine.velRoll = nvr;
     }
@@ -11588,7 +12140,11 @@ lines:
     const dofK = 1 - Math.exp(-d * (cine.transitionStyle === 'rack_focus' ? 3.8 : 2.8));
     cine.curFocusU += (preset.focusU - (cine.curFocusU ?? 0.5)) * dofK;
     cine.curFocusV += (preset.focusV - (cine.curFocusV ?? 0.44)) * dofK;
-    cine.curDof    += (targetDof  - (cine.curDof || 0)) * dofK;
+    // Coupled cinema rack-focus breath during dolly zoom / lateral pan velocity
+    const dollyRackBreath = reducedMotion
+      ? 0
+      : Math.min(0.10, (Math.abs(cine.velZoom || 0) * 0.55 + Math.hypot(cine.velOffX || 0, cine.velOffY || 0) * 0.14) * activeFactor);
+    cine.curDof    += ((targetDof + dollyRackBreath) - (cine.curDof || 0)) * dofK;
     cine.curScope  += (targetScope - (cine.curScope || 0)) * (1 - Math.exp(-d * 3.0));
 
     // Soft filmic shutter-breath curve across the first 0.34s of a scene cut (zero white strobe flash)
@@ -11680,10 +12236,11 @@ lines:
 
     const shutterDt = Math.max(0.008, Math.min(0.05, d));
     const fpsNorm = 0.016667 / shutterDt;
-    const rawDx = (offX - state.prevOffX) * fpsNorm;
-    const rawDy = (offY - state.prevOffY) * fpsNorm;
-    const rawDz = (scale - state.prevScale) * fpsNorm;
-    const rawDr = (roll - state.prevRoll) * fpsNorm;
+    const clampDelta = (v, lim) => Math.max(-lim, Math.min(lim, v));
+    const rawDx = clampDelta((offX - state.prevOffX) * fpsNorm, 0.085);
+    const rawDy = clampDelta((offY - state.prevOffY) * fpsNorm, 0.085);
+    const rawDz = clampDelta((scale - state.prevScale) * fpsNorm, 0.085);
+    const rawDr = clampDelta((roll - state.prevRoll) * fpsNorm, 0.045);
 
     state.prevOffX = offX;
     state.prevOffY = offY;
@@ -11750,7 +12307,9 @@ lines:
       bokehRgb: ['186, 212, 255', '218, 188, 255', '255, 212, 232'],
       shaftRgb: '198, 214, 255',
       rimRgb: '196, 181, 253',
-      sat: 1.05
+      sat: 1.05,
+      mistBoost: 0.14,
+      vibrance: 0.16
     },
     kodak: {
       id: 'kodak',
@@ -11761,7 +12320,9 @@ lines:
       bokehRgb: ['255, 206, 148', '132, 214, 235', '255, 182, 148'],
       shaftRgb: '255, 222, 174',
       rimRgb: '251, 191, 134',
-      sat: 1.08
+      sat: 1.08,
+      mistBoost: 0.18,
+      vibrance: 0.14
     },
     fuji: {
       id: 'fuji',
@@ -11772,7 +12333,9 @@ lines:
       bokehRgb: ['196, 244, 230', '252, 230, 204', '220, 214, 250'],
       shaftRgb: '218, 246, 234',
       rimRgb: '186, 230, 216',
-      sat: 0.86
+      sat: 0.86,
+      mistBoost: 0.16,
+      vibrance: 0.06
     },
     noir: {
       id: 'noir',
@@ -11783,7 +12346,48 @@ lines:
       bokehRgb: ['178, 208, 248', '218, 230, 252', '158, 178, 226'],
       shaftRgb: '186, 210, 246',
       rimRgb: '165, 190, 232',
-      sat: 0.42
+      sat: 0.42,
+      mistBoost: 0.22,
+      vibrance: -0.06
+    },
+    velvet: {
+      id: 'velvet',
+      label: 'Velvet Mist (Pastel)',
+      shadowTint: [0.98, 0.84, 1.12],
+      hiTint: [1.12, 0.98, 1.05],
+      flareTint: [0.92, 0.66, 1.00],
+      bokehRgb: ['234, 198, 255', '255, 206, 232', '196, 214, 255'],
+      shaftRgb: '236, 208, 255',
+      rimRgb: '224, 182, 252',
+      sat: 0.96,
+      mistBoost: 0.34,
+      vibrance: 0.14
+    },
+    cyber: {
+      id: 'cyber',
+      label: 'Neon Cyber (Tokyo Rain)',
+      shadowTint: [0.70, 0.98, 1.18],
+      hiTint: [1.14, 0.92, 1.12],
+      flareTint: [0.34, 0.94, 1.00],
+      bokehRgb: ['118, 232, 255', '252, 134, 226', '168, 162, 255'],
+      shaftRgb: '132, 228, 255',
+      rimRgb: '125, 211, 252',
+      sat: 1.18,
+      mistBoost: 0.24,
+      vibrance: 0.26
+    },
+    golden: {
+      id: 'golden',
+      label: 'Golden 35mm (Amber)',
+      shadowTint: [0.94, 0.84, 0.98],
+      hiTint: [1.18, 1.02, 0.80],
+      flareTint: [1.00, 0.76, 0.44],
+      bokehRgb: ['255, 212, 148', '255, 182, 164', '214, 196, 255'],
+      shaftRgb: '255, 218, 164',
+      rimRgb: '252, 196, 132',
+      sat: 1.10,
+      mistBoost: 0.28,
+      vibrance: 0.20
     }
   };
 
@@ -11814,6 +12418,8 @@ lines:
         gateWeaveAmp: 0,
         edgeFringe: 0,
         rackFocus: 0,
+        mistBoost: 0,
+        vibrance: 0,
         letterboxAlpha: 0.88
       };
     }
@@ -11850,6 +12456,8 @@ lines:
       : Math.min(0.00055, (raw - 0.45) * 0.00038);
     const edgeFringe = Math.min(0.85, raw * 0.42);
     const rackFocus = Math.min(0.75, cutBreath * (0.45 + raw * 0.35));
+    const mistBoost = Math.min(0.45, (profile.mistBoost ?? 0.14) * Math.min(1.35, raw) * (1.0 - holdProgress * 0.20));
+    const vibrance = Math.max(-0.18, Math.min(0.32, (profile.vibrance ?? 0.12) * Math.min(1.25, 0.55 + raw * 0.55)));
     const letterboxAlpha = Math.min(0.96, 0.86 + Math.max(0, raw - 0.65) * 0.12);
 
     return {
@@ -11867,6 +12475,8 @@ lines:
       gateWeaveAmp,
       edgeFringe,
       rackFocus,
+      mistBoost,
+      vibrance,
       letterboxAlpha
     };
   }
@@ -13664,8 +14274,12 @@ lines:
     solo_cin_halo:       { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 0.0 },
     solo_cin_x_glitch:   { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 0.0 },
     solo_cin_blink:      { enabled: false, win: 0.00, lap: 0.00, halo: 0.00, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 0.0 },
+    solo_cin_wing_l:     { enabled: true,  win: 0.96, lap: 0.44, halo: 0.98, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 4.0 },
+    solo_cin_wing_r:     { enabled: true,  win: 0.96, lap: 0.44, halo: 0.98, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 4.0 },
     solo_cin_wings_hair: { enabled: true,  win: 0.96, lap: 0.44, halo: 0.98, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 4.0 },
     solo_cin_body:       { enabled: true,  win: 0.72, lap: 0.82, halo: 0.46, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 3.8 },
+    solo_cin_ear_l:      { enabled: true,  win: 0.62, lap: 0.46, halo: 0.78, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 3.2 },
+    solo_cin_ear_r:      { enabled: true,  win: 0.62, lap: 0.46, halo: 0.78, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 3.2 },
     solo_cin_head:       { enabled: true,  win: 0.62, lap: 0.46, halo: 0.78, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 3.2 },
     solo_cin_bangs:      { enabled: true,  win: 0.88, lap: 0.36, halo: 1.04, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 3.6 },
     solo_cin_plush:      { enabled: true,  win: 0.66, lap: 0.96, halo: 0.34, haloDir: RIM_LIGHT_DIRS.haloCenter,    thicknessPx: 4.0 },
@@ -13837,7 +14451,9 @@ lines:
     bg_room: 0.0,
     center_halo: 0.0,
     left_iris: 0.0, center_iris: 0.0, right_iris: 0.0,
-    left_blink: 0.0, center_blink: 0.0, right_blink: 0.0,
+    // Closed eyelids MUST match their parent *_head gobo weight identically so cloud-shadow
+    // shading never outlines the blink skin patch over the face!
+    left_blink: 0.44, center_blink: 0.46, right_blink: 0.50,
     bg_vines: 0.86,
     left_head: 0.44, center_head: 0.46, right_head: 0.50,
     left_bangs: 0.82, center_bangs: 0.86, right_bangs: 0.96,
@@ -13848,12 +14464,13 @@ lines:
     center_backhair: 0.88, center_body: 0.92,
     right_backhair: 0.98, right_body: 0.98, right_tail: 0.94,
     fg_duvet: 1.00, fg_headphones: 0.84, fg_laptop: 0.64,
-    // Solo scenes (face-safe head weights, lush hair/clothing/props gobo, emitters/BG/blink excluded)
-    solo_cin_bg: 0.0, solo_cin_signature: 0.0, solo_cin_halo: 0.0, solo_cin_x_glitch: 0.0, solo_cin_blink: 0.0,
-    solo_cin_wings_hair: 0.92, solo_cin_body: 0.90, solo_cin_head: 0.44, solo_cin_bangs: 0.84, solo_cin_plush: 0.92,
-    solo_rei_bg: 0.0, solo_rei_signature: 0.0, solo_rei_blink: 0.0,
+    // Solo scenes (face-safe head weights; *_blink matches parent *_head gobo identically)
+    solo_cin_bg: 0.0, solo_cin_signature: 0.0, solo_cin_halo: 0.0, solo_cin_x_glitch: 0.0, solo_cin_blink: 0.44,
+    solo_cin_wing_l: 0.92, solo_cin_wing_r: 0.92, solo_cin_wings_hair: 0.92, solo_cin_body: 0.90,
+    solo_cin_ear_l: 0.44, solo_cin_ear_r: 0.44, solo_cin_head: 0.44, solo_cin_bangs: 0.84, solo_cin_plush: 0.92,
+    solo_rei_bg: 0.0, solo_rei_signature: 0.0, solo_rei_blink: 0.46,
     solo_rei_chime: 0.88, solo_rei_backhair: 0.98, solo_rei_body: 0.96, solo_rei_head: 0.46, solo_rei_bangs: 0.92, solo_rei_fg_blossoms: 0.96,
-    solo_shiro_bg: 0.0, solo_shiro_window_cat: 0.0, solo_shiro_blink: 0.0,
+    solo_shiro_bg: 0.0, solo_shiro_window_cat: 0.0, solo_shiro_blink: 0.42,
     solo_shiro_fg_leaves: 0.88, solo_shiro_lantern: 0.68, solo_shiro_body: 0.90,
     solo_shiro_ear_left: 0.86, solo_shiro_ear_right: 0.88, solo_shiro_head: 0.42, solo_shiro_bangs: 0.82, solo_shiro_plush: 0.90
   };
@@ -14450,7 +15067,7 @@ lines:
     fg_duvet:           { dx: -0.006, dy:  0.012, alpha: 0.20, blur: 0.014 },
     fg_headphones:      { dx: -0.008, dy:  0.014, alpha: 0.28, blur: 0.014 },
     fg_laptop:          { dx: -0.008, dy:  0.014, alpha: 0.28, blur: 0.014 },
-    solo_cin_head:      { dx: -0.010, dy: -0.016, alpha: 0.34, blur: 0.016 },
+    solo_cin_head:      { dx:  0.002, dy: -0.016, alpha: 0.24, blur: 0.018 },
     solo_cin_plush:     { dx: -0.008, dy: -0.012, alpha: 0.28, blur: 0.014 },
     solo_shiro_lantern: { dx:  0.014, dy: -0.014, alpha: 0.22, blur: 0.018 },
     solo_shiro_head:    { dx:  0.010, dy: -0.016, alpha: 0.32, blur: 0.015 },
@@ -14520,10 +15137,12 @@ lines:
   const holdSparks = [];
 
   function computeHoldCameraOffset(focus, progress, baseScale) {
-    if (!focus || progress <= 0.0005) {
+    if (!focus || progress <= 0.0002) {
       return { offX: 0, offY: 0, zoom: 0, roll: 0 };
     }
-    const eased = progress * progress * (3 - 2 * progress);
+    const p = Math.max(0, Math.min(1, progress));
+    // Quintic C2 smootherstep eliminates start/release acceleration kinks when zooming in or out
+    const eased = p * p * p * (p * (p * 6 - 15) + 10);
     const zoom = focus.zoom * eased;
     const totalScale = baseScale + zoom;
     const maxSafeOff = Math.max(0.02, (totalScale - 1.0) * 0.78);
@@ -14532,8 +15151,8 @@ lines:
     const rawOffX = -ndcX * 0.60 * eased;
     const rawOffY = -ndcY * 0.48 * eased;
     return {
-      offX: Math.max(-maxSafeOff, Math.min(maxSafeOff, rawOffX)),
-      offY: Math.max(-maxSafeOff, Math.min(maxSafeOff, rawOffY)),
+      offX: softClampSymmetric(rawOffX, maxSafeOff, 0.20),
+      offY: softClampSymmetric(rawOffY, maxSafeOff, 0.20),
       zoom,
       roll: (focus.roll || 0) * eased
     };
@@ -16861,7 +17480,7 @@ lines:
     // Keep release velocity continuous even when a panel is dismissed at full zoom.
     const holdRate = effectiveFocusChar ? 5.8 : 3.55;
     holdState.progress += (holdTarget - holdState.progress) * (1 - Math.exp(-dt * holdRate));
-    if (holdState.progress < 0.002 && !effectiveFocusChar) {
+    if (holdState.progress < 0.0002 && !effectiveFocusChar) {
       holdState.progress = 0;
       holdState.lastChar = null;
     }
@@ -17218,7 +17837,7 @@ lines:
         : 0)
     },dt);
     const punchTarget = holdState.active ? computeHoldIntroPhase(t - holdState.introStart).camPunch : 0;
-    holdState.punch = punchTarget || (holdState.punch||0)*Math.exp(-dt*18);
+    holdState.punch = (holdState.punch || 0) + (punchTarget - (holdState.punch || 0)) * (1 - Math.exp(-dt * 18));
     const holdIntroPunch = holdState.punch;
     const baseScale = Math.max(1.045, restBaseScale + holdCam.zoom + holdIntroPunch + lCamZoom + dropFx.camZoom + cineFx.zoom + lastTrackIntro.camZoomOffset + (lastVerseEnv ? lastVerseEnv.camZoomDrift : 0) + mainRoomTransZoom + shotMotion.zoom);
     const px = -mouse.x * 0.054 * P * (1.0 - holdState.progress * 0.45) + shakeX + dropFx.camOffX + lastTrackIntro.camPanX + mainRoomTransPanX;
@@ -17235,9 +17854,16 @@ lines:
       + activeTransRoll + shotMotion.roll;
     const camRoll = Math.max(-0.026, Math.min(0.026, rawCamRoll));
     lastCamRoll = camRoll;
+    // Unified soft camera margin envelope keeps BG, FG props, and characters decelerating in lockstep on zoom-out
+    const rollCos = Math.cos(camRoll);
+    const rollSin = Math.abs(Math.sin(camRoll));
+    const unifiedSafeX = Math.max(0.022, baseScale - (rollCos + rollSin / ASPECT + 0.018));
+    const unifiedSafeY = Math.max(0.022, baseScale - (rollCos + rollSin * ASPECT + 0.018));
+    const smoothFocusOffX = softClampSymmetric(holdCam.offX + cineFx.offX, unifiedSafeX * 0.96, 0.22);
+    const smoothFocusOffY = softClampSymmetric(holdCam.offY + cineFx.offY, unifiedSafeY * 0.96, 0.22);
     const zScale = (depth) => baseScale + (depth - 0.65) * (camBreath * 1.15 + dollyKick * 0.90 + holdCam.zoom * 0.24 + lCamZoom * 0.50 + dropFx.camZoom * 0.55 + cineFx.zoom * 0.30 + lastTrackIntro.camZoomOffset * 0.35);
-    const zOffX = (depth) => shotMotion.x * (.36+.68*depth) + px * depth + (holdCam.offX + cineFx.offX) * (0.86 + (depth - 0.75) * 0.14) + lCamX * (0.80 + (depth - 0.75) * 0.18);
-    const zOffY = (depth) => shotMotion.y * (.36+.68*depth) + py * depth + (holdCam.offY + cineFx.offY) * (0.86 + (depth - 0.75) * 0.14) + lCamY * (0.80 + (depth - 0.75) * 0.18);
+    const zOffX = (depth) => shotMotion.x * (.36+.68*depth) + px * depth + smoothFocusOffX * (0.86 + (depth - 0.75) * 0.14) + lCamX * (0.80 + (depth - 0.75) * 0.18);
+    const zOffY = (depth) => shotMotion.y * (.36+.68*depth) + py * depth + smoothFocusOffY * (0.86 + (depth - 0.75) * 0.14) + lCamY * (0.80 + (depth - 0.75) * 0.18);
     lastCharCam.offX = zOffX(0.85);
     lastCharCam.offY = zOffY(0.85);
     lastCharCam.scale = zScale(0.85);
@@ -17506,40 +18132,40 @@ lines:
       if (activeLyricDepthSlot === 0 && lyricHasContent) {
         drawLyricDepthLayer(bgSafe.offX, bgSafe.offY, bgSafe.scale, bgGlitchAmt * 0.28, tNow, 0.0, bgNeon.tint, false, bgNeon.bloomIntensity, bgNeon.coreBoost);
       }
-      if ((activeLyricDepthSlot === 1 || activeLyricDepthSlot === 2) && lyricHasContent) {
-        drawLyricDepthLayer(charPlane.offX * 0.65, charPlane.offY * 0.65, Math.max(1.0, bgSafe.scale * 0.995), bgGlitchAmt * 0.18, tNow);
-      }
-      if ((subLyricDepthSlot === 0 || subLyricDepthSlot === 1 || subLyricDepthSlot === 2) && subLyricHasContent) {
-        drawSubLyricDepthLayer(charPlane.offX * 0.65, charPlane.offY * 0.65, Math.max(1.0, bgSafe.scale * 0.995), bgGlitchAmt * 0.14, tNow);
+      if (activeLyricDepthSlot === 1 && lyricHasContent) {
+        drawLyricDepthLayer(charPlane.offX * 0.55, charPlane.offY * 0.55, Math.max(1.0, bgSafe.scale * 0.995), bgGlitchAmt * 0.16, tNow);
       }
       return bgNeon;
     };
 
     const soloFinishLyrics = (bgSafe, charPlane, bgNeon, bgGlitchAmt, tNow) => {
       // Keep close-up solo portraits 100% clean: giant Slot-0 lyrics stay purely behind the character
-      // without drawing glowing stencil outlines across their face.
+      // without drawing glowing stencil outlines across their face; Slots 2 & 3 + sub-lyrics draw cleanly in front
+      // inside unobstructed left/lower-left scenic negative space so text is never hidden behind the character.
       if (stencilPassActive) {
         stencilPassActive = false;
         gl.disable(gl.STENCIL_TEST);
       }
-      if (activeLyricDepthSlot === 3 && lyricHasContent) {
-        drawLyricDepthLayer(charPlane.offX * 0.92, charPlane.offY * 0.92, Math.max(1.0, charPlane.scale * 0.985), bgGlitchAmt * 0.12, tNow);
+      if ((activeLyricDepthSlot === 2 || activeLyricDepthSlot === 3) && lyricHasContent) {
+        drawLyricDepthLayer(charPlane.offX * 0.86, charPlane.offY * 0.86, Math.max(1.0, charPlane.scale * 0.985), bgGlitchAmt * 0.12, tNow);
       }
-      if (subLyricDepthSlot === 3 && subLyricHasContent) {
-        drawSubLyricDepthLayer(charPlane.offX * 0.92, charPlane.offY * 0.92, Math.max(1.0, charPlane.scale * 0.985), bgGlitchAmt * 0.08, tNow);
+      if (subLyricHasContent) {
+        drawSubLyricDepthLayer(charPlane.offX * 0.86, charPlane.offY * 0.86, Math.max(1.0, charPlane.scale * 0.985), bgGlitchAmt * 0.08, tNow);
       }
     };
 
     const soloCinePanX = shotMotion.x + lCamX * 0.42 + cineFx.offX * 0.30;
     const soloCinePanY = shotMotion.y + lCamY * 0.42 + cineFx.offY * 0.30;
-    const soloCineZoomAdd = shotMotion.zoom + Math.max(0, lCamZoom * 0.35 + dropFx.camZoom * 0.45 + cineFx.zoom * 0.25 + dollyKick * 0.35 + lastTrackIntro.camZoomOffset * 0.35 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.5 : 0));
-    const soloBgZoomAdd = shotMotion.zoom*.32 + Math.max(0, dropFx.camZoom * 0.24 + lastTrackIntro.camZoomOffset * 0.22 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.3 : 0));
+    const soloCineZoomAdd = shotMotion.zoom + softFloorZero(lCamZoom * 0.35 + dropFx.camZoom * 0.45 + cineFx.zoom * 0.25 + dollyKick * 0.35 + lastTrackIntro.camZoomOffset * 0.35 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.5 : 0), 0.014);
+    const soloBgZoomAdd = shotMotion.zoom*.32 + softFloorZero(dropFx.camZoom * 0.24 + lastTrackIntro.camZoomOffset * 0.22 + (lastVerseEnv ? lastVerseEnv.camZoomDrift * 0.3 : 0), 0.012);
 
     const soloPulseDrive = soloState.displayChar === 'right'
       ? Math.max(soloReiFx.earPulse || 0, soloReiFx.tailPulse || 0, Math.abs(soloReiFx.chimeVel || 0) * 0.5)
       : (soloState.displayChar === 'left'
         ? Math.max(soloShiroFx.earPulse || 0, soloShiroFx.plushSquish || 0, soloShiroFx.clipPulse || 0)
-        : 0);
+        : (soloState.displayChar === 'center'
+          ? Math.max(cinPoseState.ear_lKick || 0, cinPoseState.ear_rKick || 0, cinPoseState.wing_lKick || 0, cinPoseState.wing_rKick || 0, cinPoseState.plushKick || 0)
+          : 0));
     lastSoloMicroLife = stepSoloPortraitMicroLife(soloMicroLifeState, {
       charKey: soloState.displayChar,
       pointerX: mouse.x,
@@ -17555,17 +18181,45 @@ lines:
       const pulse=Math.min(1,beat*.6+voice*.3+drop*.4);
       const pose=cinPose(cinPoseState,t,dt,beat,voice,high,touch,
         mouse.x*.018+shotMotion.tilt+lastSoloMicroLife.headTilt,Hflow,prefersReducedMotion,B);
-      const incoming = lastSoloTrans.inCharZoom+lastSoloTrans.outZoom;
-      const bg=clampLayerTransformForEdges([0,0,1,1],px*.2+soloCinePanX*.24,py*.2+soloCinePanY*.3,1.054+soloBgZoomAdd+incoming*.38,camRoll);
-      const plane=computeSoloCharacterPlane([0,0,1,1],px*.55+soloCinePanX+lastSoloTrans.inCharSlideX-.28*soloCineZoomAdd,py*.5+soloCinePanY+lastSoloTrans.inCharLiftY,1.046+soloCineZoomAdd+incoming,camRoll);
+      const bgZoom = 1.054 + soloBgZoomAdd + lastSoloTrans.inBgZoom + lastSoloTrans.outZoom * 0.65;
+      const charZoom = 1.046 + soloCineZoomAdd + lastSoloTrans.inCharZoom + lastSoloTrans.outZoom;
+      const bg=clampLayerTransformForEdges([0,0,1,1],
+        px*.2+soloCinePanX*.24+lastSoloTrans.outPanX*.45,
+        py*.2+soloCinePanY*.3+lastSoloTrans.outPanY*.45,
+        bgZoom,camRoll);
+      const plane=computeSoloCharacterPlane([0,0,1,1],
+        px*.55+soloCinePanX+lastSoloTrans.inCharSlideX+lastSoloTrans.outPanX-.28*soloCineZoomAdd,
+        py*.5+soloCinePanY+lastSoloTrans.inCharLiftY+lastSoloTrans.outPanY,
+        charZoom,camRoll);
       Object.assign(lastCharCam,{scale:plane.scale,offX:plane.offX,offY:plane.offY});
+      const cEyeSolo = stepEyeLife('center', dt, mouse.x, mouse.y, touch, holdState.petDx, cfg.eyeLife, 0);
+      const cBlinkSolo = combineBlinkAndExpression(
+        stepBlinkCharacter('center', dt),
+        Math.max(cEyeSolo.petClose, touch * 0.86, lifeRes.sleepyLid * 0.88),
+        cEyeSolo.lidFollow
+      );
+      const cEyeGlowSolo = computeBgLyricEyeGlow(
+        Math.max(bgLyricDim, dropEyeDriveShared) * (1.0 - touch * 0.5),
+        cBlinkSolo.blinkAlpha,
+        eyeAudioPulseShared,
+        cfg.glow
+      );
+      liveEyeGlowState.center.auraAlpha = cEyeGlowSolo.auraAlpha;
+      liveEyeGlowState.center.auraScale = cEyeGlowSolo.auraScale;
+      liveEyeGlowState.center.eyes = SOLO_EYE_RIG.center.eyes.map(e => {
+        const [eu, ev] = pose.point('head', e.cx, e.cy);
+        return { u: eu, v: ev, r: e.rx };
+      });
+      if (vpNode) vpNode.dataset.blinkCenter = cBlinkSolo.b.toFixed(2);
       const still=(u,v)=>[u,v];
       const bone=id=>(u,v)=>pose.point(id,u,v);
       const part=(id,fn,light,alpha=1,p=plane)=>updateMesh('solo_cin_'+id,fn,p.offX,p.offY,p.scale,light*cfg.glow,0,0,0,t,0,alpha);
       part('bg',still,.09+voice*.18,1,bg);
-      part('signature',still,.32+high*.37,lyricFrame ? .03 : .96,bg);
       drawDepthAtmosPlane(0,bg.offX,bg.offY,bg.scale,t);
       const neon=soloPrepareLyrics(bg,plane,0,t);
+      // Decorative Cin neon signature stays permanently visible with gentle glow breathing regardless of lyrics
+      const cSigAlpha = Math.min(1.0, 0.86 + Math.sin(t * 2.1) * 0.10 + high * 0.10 + pulse * 0.12);
+      part('signature',still,.36+high*.40+pulse*.24,cSigAlpha,bg);
       part('wing_l',bone('wing_l'),.1+high*.22);
       part('wing_r',bone('wing_r'),.1+high*.22);
       part('wings_hair',bone('wings_hair'),.1+high*.22);
@@ -17573,9 +18227,11 @@ lines:
       part('body',bone('body'),.12+beat*.08);
       part('ear_l',bone('ear_l'),.11+voice*.13);
       part('ear_r',bone('ear_r'),.11+voice*.13);
-      part('head',bone('head'),.11+voice*.13);
-      const blink=Math.max(stepBlinkCharacter('center',dt),touch*.95);
-      part('blink',bone('blink'),.11+voice*.13,smoothstep(.08,.81,blink));
+      part('head',(u,v)=>{
+        const [nu,nv]=deformEyeSocketNarrowing(u,v,SOLO_EYE_RIG.center,cBlinkSolo.headNarrow);
+        return pose.point('head',nu,nv);
+      },.11+voice*.13);
+      part('blink',bone('blink'),.11+voice*.13,cBlinkSolo.blinkAlpha);
       part('bangs',bone('bangs'),.11+.13*voice);
       drawDepthAtmosPlane(1,plane.offX,plane.offY,plane.scale,t);
       part('plush',bone('plush'),.11+pose.hug*.32);
@@ -17730,8 +18386,8 @@ lines:
         return deformSoloReiHead(eu, ev);
       }, rCharPlane.offX, rCharPlane.offY, rCharPlane.scale, (high * 0.16 + vocal * 0.14 + holdPet * 0.20 + mb * 0.18) * cfg.glow, 0, 0, 0, t, 0);
 
-      // 7. Peeled Closed Eyelids (100% pixel-locked to Head, UNDER bangs!)
-      updateMesh('solo_rei_blink', deformSoloReiHead, rCharPlane.offX, rCharPlane.offY, rCharPlane.scale, (high * 0.14 + vocal * 0.10 + holdPet * 0.15) * cfg.glow, 0, 0, 0, t, 0, rBlink.blinkAlpha);
+      // 7. Peeled Closed Eyelids (100% pixel-locked & tone-matched to Head, UNDER bangs!)
+      updateMesh('solo_rei_blink', deformSoloReiHead, rCharPlane.offX, rCharPlane.offY, rCharPlane.scale, (high * 0.16 + vocal * 0.14 + holdPet * 0.20 + mb * 0.18) * cfg.glow, 0, 0, 0, t, 0, rBlink.blinkAlpha);
 
       // 8. Front Bangs & Silver Cross Clip (2nd-Order Spring Physics IN FRONT OF eyes & blink!)
       updateMesh('solo_rei_bangs', (u, v) => {
@@ -17907,8 +18563,8 @@ lines:
         return deformSoloShiroHead(eu, ev);
       }, sCharPlane.offX, sCharPlane.offY, sCharPlane.scale, (high * 0.14 + vocal * 0.14 + holdPet * 0.20 + sb * 0.18) * cfg.glow, 0, 0, 0, t, 0);
 
-      // 8. Peeled Closed Eyelids (100% pixel-locked to Head, UNDER Front Bangs!)
-      updateMesh('solo_shiro_blink', deformSoloShiroHead, sCharPlane.offX, sCharPlane.offY, sCharPlane.scale, (high * 0.12 + vocal * 0.10 + holdPet * 0.15) * cfg.glow, 0, 0, 0, t, 0, sBlink.blinkAlpha);
+      // 8. Peeled Closed Eyelids (100% pixel-locked & tone-matched to Head, UNDER Front Bangs!)
+      updateMesh('solo_shiro_blink', deformSoloShiroHead, sCharPlane.offX, sCharPlane.offY, sCharPlane.scale, (high * 0.14 + vocal * 0.14 + holdPet * 0.20 + sb * 0.18) * cfg.glow, 0, 0, 0, t, 0, sBlink.blinkAlpha);
 
       // 9. PLANE 3C (FRONT BANGS & PINK CLIPS): 2nd-Order Spring Physics IN FRONT OF Eyes & Blink!
       updateMesh('solo_shiro_bangs', (u, v) => {
@@ -18107,19 +18763,19 @@ lines:
         return applyLeftHeadParent(eu, ev);
       }, zOffX(zL), zOffY(zL), zScale(zL), (bass * 0.18 + hL * 0.16 + lEyeGlow.shaderGlow * 0.28) * cfg.glow, 0, 0, 0, t, 0, lBlink.irisAlpha, eyeShimmerBase + hL * 0.45 + socialBond.affection.left * 0.26, 0.0, lEyeGlow.shaderGlow);
 
-      // 08. Left Front Bangs (2nd-order spring physics + multi-strand ripple, cleanly settles before blink fades in)
+      // 08. Left Blink Eyelid (drawn strictly UNDER Front Bangs & tone-matched to Left Head!)
+      updateMesh('left_blink', (u, v) => {
+        const [eu, ev] = deformBlinkLidSettle(u, v, EYE_RIG.left, lBlink);
+        return applyLeftHeadParent(eu, ev);
+      }, zOffX(zL), zOffY(zL), zScale(zL), bass * 0.15 * cfg.glow, 0, 0, 0, t, 0, lBlink.blinkAlpha);
+
+      // 09. Left Front Bangs (2nd-order spring physics + multi-strand ripple, sits cleanly OVER eyes & blink)
       updateMesh('left_bangs', (u, v) => {
         const tipW = smoothstep(0.36, 0.54, v) * lBlink.bangsHold;
         const ripple = (Math.sin(t * 2.1 + u * 22.0 + 0.7) * 0.0010 + Math.cos(t * 3.4 - u * 31.0) * 0.0004) * Hflow;
         const sway = (lBangsSp + ripple) * tipW;
         return applyLeftHeadParent(u + sway, v + Math.abs(sway) * 0.25);
       }, zOffX(zL), zOffY(zL), zScale(zL), bass * 0.15 * cfg.glow);
-
-      // 09. Left Blink Eyelid (pixel-locked smooth fade-in / fade-out)
-      updateMesh('left_blink', (u, v) => {
-        const [eu, ev] = deformBlinkLidSettle(u, v, EYE_RIG.left, lBlink);
-        return applyLeftHeadParent(eu, ev);
-      }, zOffX(zL), zOffY(zL), zScale(zL), bass * 0.15 * cfg.glow, 0, 0, 0, t, 0, lBlink.blinkAlpha);
 
       // 10. Left Floppy Bunny Ear L (OWN independent layer! Heavy pendulum quadratic bend!)
       updateMesh('left_ear_L', (u, v) => {
@@ -18208,19 +18864,19 @@ lines:
         return applyRightHeadParent(eu, ev);
       }, zOffX(zR), zOffY(zR), zScale(zR), (mid * 0.20 + hR * 0.16 + rEyeGlow.shaderGlow * 0.28) * cfg.glow, 0, 0, 0, t, 0, rBlink.irisAlpha, eyeShimmerBase + hR * 0.45 + socialBond.affection.right * 0.26, 0.0, rEyeGlow.shaderGlow);
 
-      // 19. Right Front Bangs & Diamond Clip (2nd-order spring physics + multi-strand ripple)
+      // 19. Right Blink Eyelid (drawn strictly UNDER Front Bangs & tone-matched to Right Head!)
+      updateMesh('right_blink', (u, v) => {
+        const [eu, ev] = deformBlinkLidSettle(u, v, EYE_RIG.right, rBlink);
+        return applyRightHeadParent(eu, ev);
+      }, zOffX(zR), zOffY(zR), zScale(zR), mid * 0.18 * cfg.glow, 0, 0, 0, t, 0, rBlink.blinkAlpha);
+
+      // 20. Right Front Bangs & Diamond Clip (2nd-order spring physics + multi-strand ripple, sits cleanly OVER eyes & blink)
       updateMesh('right_bangs', (u, v) => {
         const tipW = smoothstep(0.42, 0.58, v) * rBlink.bangsHold;
         const ripple = (Math.sin(t * 2.0 + u * 20.0 + 1.9) * 0.0010 + Math.cos(t * 3.2 - u * 29.0) * 0.0004) * Hflow;
         const sway = (rBangsSp + ripple) * tipW;
         return applyRightHeadParent(u + sway, v + Math.abs(sway) * 0.25);
       }, zOffX(zR), zOffY(zR), zScale(zR), mid * 0.18 * cfg.glow);
-
-      // 20. Right Blink Eyelid (pixel-locked smooth fade-in / fade-out)
-      updateMesh('right_blink', (u, v) => {
-        const [eu, ev] = deformBlinkLidSettle(u, v, EYE_RIG.right, rBlink);
-        return applyRightHeadParent(eu, ev);
-      }, zOffX(zR), zOffY(zR), zScale(zR), mid * 0.18 * cfg.glow, 0, 0, 0, t, 0, rBlink.blinkAlpha);
 
       // Depth Slot 2: Between Shiro/Rei and Cinnamley (ONLY Cin overlaps text!)
       if (activeLyricDepthSlot === 2) {
@@ -18242,11 +18898,11 @@ lines:
       const cHairLagR = Math.max(-0.020, Math.min(0.020, -springs.cHairR.v * 0.016));
       updateMesh('center_backhair', (u, v) => {
         const drop = smoothstep(0.24, 0.88, v);
-        const side = u < RC.neck.x ? -1 : 1;
-        const hairSpring = side < 0 ? cHairL : cHairR;
-        const hairLag = side < 0 ? cHairLagL : cHairLagR;
+        const sideT = smoothstep(RC.neck.x - 0.06, RC.neck.x + 0.06, u);
+        const hairSpring = cHairL + (cHairR - cHairL) * sideT;
+        const hairLag = cHairLagL + (cHairLagR - cHairLagL) * sideT;
         const strandPhase = u * 18.0;
-        const wave1 = Math.sin(t * 2.15 - drop * 4.2 + (side > 0 ? 1.1 : 0) + strandPhase * 0.18) * 0.0095 * Hflow;
+        const wave1 = Math.sin(t * 2.15 - drop * 4.2 + sideT * 1.1 + strandPhase * 0.18) * 0.0095 * Hflow;
         const wave2 = Math.sin(t * 3.45 - drop * 6.6 - strandPhase * 0.28) * 0.0032 * Hflow * (0.45 + mid);
         const du = (hairSpring * drop * 1.18 + (hairLag + wave1 + wave2) * drop * drop);
         const dv = Math.abs(du) * 0.22 + cBodyRise * 0.65;
@@ -18299,19 +18955,19 @@ lines:
         return applyCenterHeadParent(eu, ev);
       }, zOffX(zC), zOffY(zC), zScale(zC), (high * 0.22 + bass * 0.12 + hC * 0.18 + cEyeGlow.shaderGlow * 0.30) * cfg.glow, 0, 0, 0, t, 0, cBlink.irisAlpha, eyeShimmerBase + hC * 0.50 + socialBond.affection.center * 0.28, 0.0, cEyeGlow.shaderGlow);
 
-      // 27. Center Front Bangs (2nd-order spring physics + multi-strand ripple)
+      // 27. Center Blink Eyelid (drawn strictly UNDER Front Bangs & tone-matched to Center Head!)
+      updateMesh('center_blink', (u, v) => {
+        const [eu, ev] = deformBlinkLidSettle(u, v, EYE_RIG.center, cBlink);
+        return applyCenterHeadParent(eu, ev);
+      }, zOffX(zC), zOffY(zC), zScale(zC), (high * 0.18 + bass * 0.10) * cfg.glow, 0, 0, 0, t, 0, cBlink.blinkAlpha);
+
+      // 28. Center Front Bangs (2nd-order spring physics + multi-strand ripple, sits cleanly OVER eyes & blink)
       updateMesh('center_bangs', (u, v) => {
         const tipW = smoothstep(0.26, 0.40, v) * cBlink.bangsHold;
         const ripple = (Math.sin(t * 2.2 + u * 24.0) * 0.0010 + Math.cos(t * 3.5 - u * 32.0) * 0.0004) * Hflow;
         const sway = (cBangsSp + ripple) * tipW;
         return applyCenterHeadParent(u + sway, v + Math.abs(sway) * 0.25);
       }, zOffX(zC), zOffY(zC), zScale(zC), (high * 0.18 + bass * 0.10) * cfg.glow);
-
-      // 28. Center Blink Eyelid (pixel-locked smooth fade-in / fade-out)
-      updateMesh('center_blink', (u, v) => {
-        const [eu, ev] = deformBlinkLidSettle(u, v, EYE_RIG.center, cBlink);
-        return applyCenterHeadParent(eu, ev);
-      }, zOffX(zC), zOffY(zC), zScale(zC), (high * 0.18 + bass * 0.10) * cfg.glow, 0, 0, 0, t, 0, cBlink.blinkAlpha);
 
       // 29. Center Glowing Double Neon Halo (2.5D perspective tilt + levitation + vocal/drop glow & interactive chime)
       updateMesh('center_halo', (u, v) => {
@@ -18467,6 +19123,15 @@ lines:
       gl.uniform1f(pLocCineEdge, lastCineParams.edgeFringe || 0);
       gl.uniform1f(pLocRackFocus, IS_SOFTWARE_GL ? 0.0 : (lastCineParams.rackFocus || 0));
       gl.uniform1f(pLocPerLayerDof, (lastOpticalDof && lastOpticalDof.enabled) ? 1.0 : 0.0);
+      const effMist = cfg.filtersMaster
+        ? Math.max(0, Math.min(1.65, (Number(cfg.fxMist ?? 0.42) || 0) + (lastCineParams.mistBoost || 0)))
+        : 0;
+      const effVibrance = cfg.filtersMaster
+        ? (lastCineParams.vibrance || ((cp.vibrance ?? 0.10) * Math.min(1.0, cfg.fxGrade)))
+        : 0;
+      gl.uniform1f(pLocMist, effMist);
+      gl.uniform1f(pLocVibrance, effVibrance);
+      if (vpNode) vpNode.dataset.mist = effMist.toFixed(2);
       if (locUv >= 0 && locUv !== pLocQuad) gl.disableVertexAttribArray(locUv);
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
       gl.enableVertexAttribArray(pLocQuad);
@@ -18961,6 +19626,8 @@ lines:
     const meta = parseTrackMetadata(rawTitle || trackTitle.textContent);
     if (npTitleEl) npTitleEl.textContent = meta.title;
     if (npArtistEl) npArtistEl.textContent = meta.artist;
+    if (trackIntroTitleEl) trackIntroTitleEl.textContent = meta.title;
+    if (trackIntroArtistEl) trackIntroArtistEl.textContent = meta.artist;
     if (activeTrackCover.url) {
       applyTrackCoverToUi(activeTrackCover.url, activeTrackCover.source);
     } else {
@@ -19238,10 +19905,17 @@ lines:
     if (lrcIn) lrcIn.value = bt.fullTitle;
     applySavedOffsetForTrack(bt.fullTitle);
     loadLrcText(bt.lyrics, bt.statusMsg, 'sample');
+    if (npTimeDur) npTimeDur.textContent = '--:--';
+    if (npLyricCurEl && npLyricNextEl) {
+      const firstChunk = (lyricState.chunks && lyricState.chunks[0]) || null;
+      const meta = parseTrackMetadata(bt.fullTitle);
+      npLyricCurEl.textContent = firstChunk ? firstChunk.text : meta.title;
+      npLyricNextEl.textContent = 'Bấm phát hoặc tua tới đoạn có lời';
+    }
     syncBuiltinTrackButtons();
     updateMetersUI();
     saveUserSettingsNow();
-    const seedMap = { naive: 0, pupstar: 1, spellcaster: 2, livelearn: 3, riddance: 4 };
+    const seedMap = { naive: 0, pupstar: 1, spellcaster: 2, livelearn: 3, riddance: 4, heavensays: 5, magicaldoctor: 6 };
     const trackSeed = (bt.id in seedMap) ? seedMap[bt.id] : 0;
     analyzeTrackStructureOffline(bt.src, bt.src, trackSeed);
     if (!opts.silent) {
@@ -19299,7 +19973,7 @@ lines:
     activeTrackCover = { key: fileKey, url: '', source: 'fallback' };
     syncNowPlayingTrack(displayTitle);
     const meta = parseTrackMetadata(displayTitle);
-    const matchedSeedMap = { naive: 0, pupstar: 1, spellcaster: 2, livelearn: 3, riddance: 4 };
+    const matchedSeedMap = { naive: 0, pupstar: 1, spellcaster: 2, livelearn: 3, riddance: 4, heavensays: 5, magicaldoctor: 6 };
     const matchedSeed = matchedBuiltin && (matchedBuiltin.id in matchedSeedMap) ? matchedSeedMap[matchedBuiltin.id] : 0;
     resetVerseEnvironmentState(verseEnvState, matchedSeed, Boolean(cfg.verseEnv));
     if (typeof syncVerseEnvUI === 'function') syncVerseEnvUI();
@@ -19487,7 +20161,7 @@ lines:
       const nextShot = cycleEnumOption(['auto', ...CINEMA_SHOT_ORDER], cfg.cinemaShotMode);
       setCinemaShotMode(nextShot);
     } else if (k === 'v' || k === 'V') {
-      const nextLook = cycleEnumOption(['anime', 'kodak', 'fuji', 'noir'], cfg.cinemaLook);
+      const nextLook = cycleEnumOption(Object.keys(CINEMA_LOOKS), cfg.cinemaLook);
       setCinemaLook(nextLook);
     } else if (k === 'e' || k === 'E') {
       triggerNextVerseEnv();
@@ -19530,6 +20204,7 @@ lines:
     ['slFxGrain',    'valFxGrain',    'fxGrain',    v => v.toFixed(2)],
     ['slFxMotionBlur', 'valFxMotionBlur', 'fxMotionBlur', v => v.toFixed(2)],
     ['slFxCinematic',  'valFxCinematic',  'fxCinematic',  v => v.toFixed(2)],
+    ['slFxMist',       'valFxMist',       'fxMist',       v => v.toFixed(2)],
     ['slFxDof',        'valFxDof',        'fxDof',        v => v.toFixed(2)],
     ['slFxRimLight',   'valFxRimLight',   'fxRimLight',   v => v.toFixed(2)],
     ['slFxPrismRoom', 'valFxPrismRoom', 'prismRoom', v => v.toFixed(2)],
@@ -19546,6 +20221,7 @@ lines:
     ['hubSlGrade',      'hubValGrade',      'fxGrade',   v => v.toFixed(2)],
     ['hubSlMotionBlur', 'hubValMotionBlur', 'fxMotionBlur', v => v.toFixed(2)],
     ['hubSlCinematic',  'hubValCinematic',  'fxCinematic',  v => v.toFixed(2)],
+    ['hubSlMist',       'hubValMist',       'fxMist',       v => v.toFixed(2)],
     ['hubSlDof',        'hubValDof',        'fxDof',        v => v.toFixed(2)],
     ['hubSlRimLight',   'hubValRimLight',   'fxRimLight',   v => v.toFixed(2)],
     ['hubSlPrismRoom', 'hubValPrismRoom', 'prismRoom', v => v.toFixed(2)],
@@ -20001,7 +20677,7 @@ lines:
   }
 
   function setCinemaLook(lookId, opts = {}) {
-    if (!['anime', 'kodak', 'fuji', 'noir'].includes(lookId)) return;
+    if (!Object.prototype.hasOwnProperty.call(CINEMA_LOOKS, lookId)) return;
     cfg.cinemaLook = lookId;
     if (!opts.silent && cfg.verseEnv) {
       cfg.verseEnv = false;

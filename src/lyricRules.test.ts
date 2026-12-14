@@ -51,7 +51,7 @@ function loadLyricHelpersFromIndexHtml() {
     ${html.slice(hStart, hEnd)}
     ${html.slice(smStart, smEnd)}
     ${html.slice(blStart, blEnd)}
-    module.exports = { SAMPLE_NAIVE_YAML, SAMPLE_PUPSTAR_YAML, SAMPLE_LIVELEARN_YAML, BUILTIN_TRACKS, cleanUploadedAudioFilename, matchBuiltinTrackByTitle, parseEnhancedLrc, buildLyricChunks, shouldRunSampleIdleDemo, isShortBackgroundChunk, assignChunkLayouts, RANDOM_LYRIC_ZONES, classifySpecialWordEffect, computeCensorMosaicState, computeVisibleCanvasSpan, computeHoldCameraOffset, computeWordCameraCue, clampLayerTransformForEdges, resolveCharacterClickAction, resolveHubFocusChar, computeHoldIntroPhase, resolveCharacterIntroMotif, parseTrackMetadata, computeInterpolatedWeMediaTime, applyWeMediaTimelineEvent, cleanMediaQueryForLrclib, tokenizeLyricText, estimateWordWeight, computeWordSpans, shouldMergeAdjacentLrcLine, buildWallpaperCinQueryPairs, evaluateLyricCandidate, isGoodLyricCandidate, computeLrcDecoyPenalty, rankLyricCandidates, parseLrclibYamlLyricsfile, parseNeteaseYrcToLrc, parseKugouKrcToLrc, EYE_RIG, computeBlinkEnvelope, computeBlinkBlend, deformEyeSocketNarrowing, deformIrisBlinkAndGaze, deformBlinkLidSettle, computeLidFollow, computePettingEyeClose, clampGazeOffset, combineBlinkAndExpression, computeUnifiedBreeze, computeHeadNeckTilt, computePlushSquish, hitTestForegroundProp, computeWindowLightIntensity, computeBgLyricEyeGlow, computeBgLyricNeonGlow, projectNdcThroughFisheye, stepAdaptiveAudioEngine, createMusicDirectorState, stepMusicSectionDirector, computeDropShowVisuals, serializeUserSettings, deserializeUserSettings, computeCircadianAtmosphere, createWindowWeatherState, stepWindowWeather, formatAmbientClockLabel, createBpmTrackerState, stepBpmTracker, computeStereoCharacterGroove, resolveLyricDepthSeparation, computeRealStereoPan, computeFilmicBloomParams, createSocialBondState, stepCharacterSocialBond, resolveWindowPropTap, cycleEnumOption, computeWordKineticState, resolveLyricPalette, computeWhisperTypographyDrift, CINEMA_SHOT_PRESETS, CINEMA_SHOT_ORDER, extractSpectrum24, createSpectrumTriggerState, stepSpectrumTriggerEngine, createCinemaDirectorState, stepCinemaDirector, computeSketchShaderMix, createCameraMotionBlurState, stepCameraMotionBlur, CINEMA_LOOKS, getCinemaLookProfile, computeCinematicPipelineParams, computeAnamorphicBokehOrbs, extractEmbeddedAudioCover, createTrackIntroState, triggerTrackIntro, stepTrackIntro, VERSE_ENVIRONMENTS, createVerseEnvironmentState, resetVerseEnvironmentState, cycleVerseEnvironment, stepVerseEnvironmentDirector, blendAtmosphereWithVerse, STRUCTURE_SECTION_META, extractAudioBandEnvelopesFromPcm, analyzeSongStructureFromEnvelopes, parseExternalStructureJson, lookupStructureAtTime, computeAmbientMixTargets, createCompanionLifeState, stepCompanionLifeState, DOF_FOCUS_MODES, DOF_TIER_PRESETS, getLayerOpticalDepth, createOpticalDofState, resolveOpticalFocusTarget, computeLayerOpticalDof, computeLayerDofUvRadius, stepOpticalDofState, RIM_LIGHT_DIRS, getLayerRimProfile, computeRimDirectionalWeight, computeSceneRimLights, computeLayerRimUniforms, ATMOS_DEPTH_TIERS, getLayerGoboWeight, evaluateWindowGoboAt, createDepthAtmosState, stepDepthAtmosState, computeLayerGoboUniforms, cfg };
+    module.exports = { SAMPLE_NAIVE_YAML, SAMPLE_PUPSTAR_YAML, SAMPLE_LIVELEARN_YAML, BUILTIN_TRACKS, cleanUploadedAudioFilename, matchBuiltinTrackByTitle, parseEnhancedLrc, buildLyricChunks, shouldRunSampleIdleDemo, isShortBackgroundChunk, assignChunkLayouts, RANDOM_LYRIC_ZONES, SOLO_LYRIC_LAYOUTS, resolveSoloLyricPlacement, classifySpecialWordEffect, computeCensorMosaicState, computeVisibleCanvasSpan, computeHoldCameraOffset, computeWordCameraCue, clampLayerTransformForEdges, resolveCharacterClickAction, resolveHubFocusChar, computeHoldIntroPhase, resolveCharacterIntroMotif, parseTrackMetadata, computeInterpolatedWeMediaTime, applyWeMediaTimelineEvent, cleanMediaQueryForLrclib, tokenizeLyricText, estimateWordWeight, computeWordSpans, shouldMergeAdjacentLrcLine, buildWallpaperCinQueryPairs, evaluateLyricCandidate, isGoodLyricCandidate, computeLrcDecoyPenalty, rankLyricCandidates, parseLrclibYamlLyricsfile, parseNeteaseYrcToLrc, parseKugouKrcToLrc, EYE_RIG, computeBlinkEnvelope, computeBlinkBlend, deformEyeSocketNarrowing, deformIrisBlinkAndGaze, deformBlinkLidSettle, computeLidFollow, computePettingEyeClose, clampGazeOffset, combineBlinkAndExpression, computeUnifiedBreeze, computeHeadNeckTilt, computePlushSquish, hitTestForegroundProp, computeWindowLightIntensity, computeBgLyricEyeGlow, computeBgLyricNeonGlow, projectNdcThroughFisheye, stepAdaptiveAudioEngine, createMusicDirectorState, stepMusicSectionDirector, computeDropShowVisuals, serializeUserSettings, deserializeUserSettings, computeCircadianAtmosphere, createWindowWeatherState, stepWindowWeather, formatAmbientClockLabel, createBpmTrackerState, stepBpmTracker, computeStereoCharacterGroove, resolveLyricDepthSeparation, computeRealStereoPan, computeFilmicBloomParams, createSocialBondState, stepCharacterSocialBond, resolveWindowPropTap, cycleEnumOption, computeWordKineticState, resolveLyricPalette, computeWhisperTypographyDrift, CINEMA_SHOT_PRESETS, CINEMA_SHOT_ORDER, extractSpectrum24, createSpectrumTriggerState, stepSpectrumTriggerEngine, softClampSymmetric, softFloorZero, createCinemaDirectorState, stepCinemaDirector, computeSketchShaderMix, createCameraMotionBlurState, stepCameraMotionBlur, CINEMA_LOOKS, getCinemaLookProfile, computeCinematicPipelineParams, computeAnamorphicBokehOrbs, extractEmbeddedAudioCover, createTrackIntroState, triggerTrackIntro, stepTrackIntro, VERSE_ENVIRONMENTS, createVerseEnvironmentState, resetVerseEnvironmentState, cycleVerseEnvironment, stepVerseEnvironmentDirector, blendAtmosphereWithVerse, STRUCTURE_SECTION_META, extractAudioBandEnvelopesFromPcm, analyzeSongStructureFromEnvelopes, parseExternalStructureJson, lookupStructureAtTime, computeAmbientMixTargets, createCompanionLifeState, stepCompanionLifeState, DOF_FOCUS_MODES, DOF_TIER_PRESETS, getLayerOpticalDepth, createOpticalDofState, resolveOpticalFocusTarget, computeLayerOpticalDof, computeLayerDofUvRadius, stepOpticalDofState, RIM_LIGHT_DIRS, getLayerRimProfile, computeRimDirectionalWeight, computeSceneRimLights, computeLayerRimUniforms, ATMOS_DEPTH_TIERS, getLayerGoboWeight, evaluateWindowGoboAt, createDepthAtmosState, stepDepthAtmosState, computeLayerGoboUniforms, cfg };
   `;
   const ctx: Record<string, unknown> = { module: { exports: {} }, Math, Intl, Date };
   vm.runInNewContext(snippet, ctx);
@@ -1585,7 +1585,7 @@ test('26. cozy ambient soundscape mixer, drowsy night-owl companion cycle, Kemon
 });
 
 test('27. Test Track #3 (INTERNET PUPSTAR feat. pawcord) word sync, silence breaks, quotes, whisper layers & stutter glitch FX', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 5, 'Expected 5 built-in test tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in test tracks');
   const pupTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'pupstar');
   assert.ok(pupTrack, 'Expected built-in pupstar track in BUILTIN_TRACKS');
   assert.equal(pupTrack.index, 3);
@@ -1809,7 +1809,7 @@ test('29. 35mm Cinema Film Looks, Anamorphic Oval Bokeh Face-Safety, Gate Weave,
   const pj = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'project.json'), 'utf8'));
   assert.ok(pj.general.properties.cinema_look, 'Missing project.json property cinema_look');
   assert.equal(pj.general.properties.cinema_look.type, 'combo');
-  assert.equal(pj.general.properties.cinema_look.options.length, 4);
+  assert.equal(pj.general.properties.cinema_look.options.length, 7);
 });
 
 test('30. Embedded Audio Cover Art Extraction (3 real MP3s + MP4), Track-Change Intro, Gimbal Camera & Focal Motion Blur', () => {
@@ -2354,7 +2354,7 @@ test('33. True 4-Tier Per-Layer Optical DOF (CoC math, focus pull, aspect-correc
 });
 
 test('34. Test Track #4 (LIVE & LEARN Interlude) word-level sync, speedcore drop silence break, embedded cover & filename auto-match', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 5, 'Expected 5 built-in tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in tracks');
   const llTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'livelearn');
   assert.ok(llTrack, 'Expected built-in livelearn track in BUILTIN_TRACKS');
   assert.equal(llTrack.index, 4);
@@ -2375,14 +2375,30 @@ test('34. Test Track #4 (LIVE & LEARN Interlude) word-level sync, speedcore drop
 
   // Parse YAML -> Enhanced LRC -> Lines -> Chunks
   const lrc = helpers.parseLrclibYamlLyricsfile(helpers.SAMPLE_LIVELEARN_YAML);
-  assert.ok(lrc && lrc.includes('<00:18.18>I <00:18.52>was'), 'YAML must convert to inline word-synced LRC');
-  assert.ok(lrc.includes('<00:20.82>naive') && lrc.includes("<00:22.58>Didn't"), 'Step-2 calibrated beat-7 and line-2 onsets must be preserved');
-  assert.ok(lrc.includes('[01:10.45]'), 'Speedcore drop break must emit [01:10.45] silence marker');
-  assert.ok(lrc.includes('[02:56.40]'), 'Outro break must emit [02:56.40] silence marker');
+  assert.ok(lrc && lrc.includes('<00:18.23>I <00:18.65>was'), 'YAML must convert to inline word-synced LRC');
+  assert.ok(lrc.includes('<00:20.92>naive') && lrc.includes("<00:22.37>Didn't"), 'Step-2 calibrated beat-7 and line-2 onsets must be preserved');
+  assert.ok(lrc.includes('[01:10.46]'), 'Speedcore drop break must emit [01:10.46] silence marker');
+  assert.ok(lrc.includes('[02:56.39]'), 'Outro break must emit [02:56.39] silence marker');
 
   const lines = helpers.parseEnhancedLrc(lrc);
   assert.equal(lines.length, 32, `Expected 32 vocal lines (2x16 across both choruses), got ${lines.length}`);
   assert.ok(lines.every((ln: any) => ln.syncMode === 'word'), 'Every line in Track #4 must use word-level sync');
+
+  // Exact 145.000 BPM 8-bar phrase periodicity (13.241s) and +105.931s Chorus 1 -> Chorus 2 alignment
+  for (let i = 0; i < 16; i++) {
+    const deltaC1C2 = lines[i + 16].start - lines[i].start;
+    assert.ok(
+      Math.abs(deltaC1C2 - 105.931) <= 0.025,
+      `Chorus 2 line ${i} drifted from exact +105.931s (256-beat) offset: got ${deltaC1C2.toFixed(3)}s`
+    );
+  }
+  for (let p = 1; p < 4; p++) {
+    const phraseDelta = lines[p * 4].start - lines[(p - 1) * 4].start;
+    assert.ok(
+      Math.abs(phraseDelta - 13.241) <= 0.02,
+      `Phrase ${p} start drifted from exact 8-bar 145 BPM interval (13.241s): got ${phraseDelta.toFixed(3)}s`
+    );
+  }
 
   // Strictly monotonic word timestamps within every line and across consecutive lines
   for (let li = 0; li < lines.length; li++) {
@@ -2512,10 +2528,13 @@ test('depth-interleaved 3D atmosphere & window cloud-shadow gobo: 3 tiers, face-
   assert.ok(backT.zPlane < midT.zPlane && midT.zPlane < frontT.zPlane, 'Depth tiers must strictly increase in Z');
   assert.ok(backT.opticalZ < midT.opticalZ && midT.opticalZ < frontT.opticalZ, 'Optical DOF depths must strictly increase');
 
-  // 2. Eye/eyelid/halo/bg_room stay gobo-free; heads stay soft; clothes/duvet/ears receive rich cloud-shadow gobo
-  for (const id of ['bg_room', 'center_halo', 'left_iris', 'center_iris', 'right_iris', 'left_blink', 'center_blink', 'right_blink']) {
+  // 2. Irises/halo/bg_room stay gobo-free; eyelids match their parent head gobo identically; clothes/duvet/ears receive rich cloud-shadow gobo
+  for (const id of ['bg_room', 'center_halo', 'left_iris', 'center_iris', 'right_iris']) {
     assert.equal(helpers.getLayerGoboWeight(id), 0, `Expected ${id} to have zero gobo weight`);
   }
+  assert.equal(helpers.getLayerGoboWeight('left_blink'), helpers.getLayerGoboWeight('left_head'));
+  assert.equal(helpers.getLayerGoboWeight('center_blink'), helpers.getLayerGoboWeight('center_head'));
+  assert.equal(helpers.getLayerGoboWeight('right_blink'), helpers.getLayerGoboWeight('right_head'));
   assert.ok(helpers.getLayerGoboWeight('center_head') > 0.3 && helpers.getLayerGoboWeight('center_head') <= 0.55);
   assert.ok(helpers.getLayerGoboWeight('fg_duvet') >= 0.95);
   assert.ok(helpers.getLayerGoboWeight('right_ear_R') >= 1.0);
@@ -2601,5 +2620,288 @@ test('GOOD RIDDANCE matches local audio, preserves word times and both instrumen
     if(i) assert.ok(w.start>words[i-1].start);
   }
   for(const gap of [70,170,228]) assert.ok(!lines.some((ln:any)=>ln.start<=gap && ln.end>gap));
-  assert.ok(lines.some((ln:any)=>Math.abs(ln.start-131.76)<.01));
+  // Step-2 calibrated 80.000 BPM grid: Chorus 2 starts at exact 02:12.36 (+96.00s from Chorus 1 at 00:36.36)
+  const lineText = (ln:any) => (ln.text || (ln.words || []).map((w:any)=>w.text).join(' '));
+  const c1 = lines.find((ln:any)=>lineText(ln).startsWith('Good riddance'));
+  const c2 = lines.find((ln:any)=>Math.abs(ln.start-132.36)<.01 && lineText(ln).startsWith('Good riddance'));
+  assert.ok(c1 && c2, 'Expected both Chorus 1 (00:36.36) and Chorus 2 (02:12.36) Good riddance lines');
+  assert.ok(Math.abs((c2.start - c1.start) - 96.0) < 0.01, `Expected exact +96.00s Chorus 1->2 offset, got ${c2.start - c1.start}`);
+  // Post-drop 1 (01:24.60) -> Post-drop 2 (03:00.60) also locks to exact +96.00s
+  const pd1 = lines.find((ln:any)=>lineText(ln).startsWith('I can see without'));
+  const pd2 = lines.find((ln:any)=>ln.start > 150 && lineText(ln).startsWith('I can see without'));
+  assert.ok(pd1 && pd2 && Math.abs((pd2.start - pd1.start) - 96.0) < 0.01, 'Expected exact +96.00s Post-drop 1->2 offset');
+  // Verse 1 lines lock cleanly to 6.00s (2-bar 80 BPM) grid
+  const v1Starts = lines.slice(4, 8).map((ln:any)=>ln.start);
+  for (let i = 1; i < v1Starts.length; i++) {
+    assert.ok(Math.abs((v1Starts[i] - v1Starts[i - 1]) - 6.0) < 0.02, `Verse 1 line ${i} drifted from 6.00s grid`);
+  }
 });
+
+test('Track #6 (HEAVEN SAYS MANDELA MIX) LRCLIB sync, instrumental drop breaks, embedded cover & filename auto-match', () => {
+  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in tracks');
+  const hsTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'heavensays');
+  assert.ok(hsTrack, 'Expected built-in heavensays track in BUILTIN_TRACKS');
+  assert.equal(hsTrack.index, 6);
+  assert.ok(Math.abs(hsTrack.durationSec - 257.045) < 0.5);
+  assert.equal(
+    hsTrack.src,
+    '/assets/aistudio/Z_Sharp_Studios_-_HEAVEN_SAYS__MANDELA_MIX__30c168a8.mp3'
+  );
+
+  // Audio file exists on disk and contains embedded ID3 APIC album cover art
+  const audioDiskPath = path.resolve(process.cwd(), 'public', hsTrack.src.replace(/^\//, ''));
+  assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
+  const mp3Buf = fs.readFileSync(audioDiskPath);
+  const cover = helpers.extractEmbeddedAudioCover(
+    new Uint8Array(mp3Buf.buffer, mp3Buf.byteOffset, Math.min(mp3Buf.byteLength, 1024 * 1024))
+  );
+  assert.ok(cover && cover.size > 20000 && cover.bytes && cover.bytes.byteLength > 20000, 'Expected embedded album cover in HEAVEN SAYS MP3');
+
+  // Parse LRCLIB LRC -> Lines -> Chunks
+  const lines = helpers.parseEnhancedLrc(hsTrack.lyrics);
+  assert.equal(lines.length, 95, `Expected 95 LRCLIB vocal lines for HEAVEN SAYS (MANDELA MIX), got ${lines.length}`);
+
+  // Strictly monotonic line & word timestamps within track duration
+  for (let li = 0; li < lines.length; li++) {
+    const l = lines[li];
+    assert.ok(l.start >= 0 && l.start < l.end && l.end <= hsTrack.durationSec, `Out-of-bounds line ${li}`);
+    if (li > 0) {
+      assert.ok(l.start >= lines[li - 1].end - 0.001, `Line ${li} overlaps previous line`);
+    }
+    assert.ok(Array.isArray(l.words) && l.words.length >= 1);
+    for (let i = 1; i < l.words.length; i++) {
+      assert.ok(l.words[i].start > l.words[i - 1].start, `Non-increasing word timestamp in line ${li}`);
+    }
+  }
+
+  // Silence breaks clear lyrics during intro speech (0:05), metal drop (0:40), and ending drone (4:08)
+  const chunks = helpers.buildLyricChunks(lines);
+  for (const silentSec of [5.0, 40.0, 248.0]) {
+    const active = chunks.filter((c: any) => c.start <= silentSec && c.end >= silentSec);
+    assert.equal(active.length, 0, `Expected zero active lyric chunks during instrumental at ${silentSec}s`);
+  }
+
+  // Vocals are active across intro, Chorus 1, Spelling 1, Rap verse, Final Chorus & Outro
+  for (const vocalSec of [12.0, 48.5, 62.0, 123.0, 171.0, 235.0]) {
+    const active = chunks.filter((c: any) => c.start <= vocalSec && c.end >= vocalSec);
+    assert.ok(active.length >= 1, `Expected active vocal chunk at ${vocalSec}s`);
+  }
+
+  // Filename & SMTC auto-matching resolves cleanly to heavensays
+  const matchedFile = helpers.matchBuiltinTrackByTitle(
+    'Z_Sharp_Studios_-_HEAVEN_SAYS__MANDELA_MIX__30c168a8.mp3'
+  );
+  assert.ok(matchedFile && matchedFile.id === 'heavensays', 'Uploaded HEAVEN SAYS MP3 must match built-in track #6');
+  const matchedSmtc = helpers.matchBuiltinTrackByTitle('Z Sharp Studios - HEAVEN SAYS (MANDELA MIX)');
+  assert.ok(matchedSmtc && matchedSmtc.id === 'heavensays', 'SMTC title for HEAVEN SAYS must match built-in track #6');
+});
+
+test('Track #7 (MARETU - マジカルドクター) LRCLIB sync, speedcore drop breaks, embedded cover & JP/EN title auto-match', () => {
+  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in tracks');
+  const mdTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'magicaldoctor');
+  assert.ok(mdTrack, 'Expected built-in magicaldoctor track in BUILTIN_TRACKS');
+  assert.equal(mdTrack.index, 7);
+  assert.ok(Math.abs(mdTrack.durationSec - 220.238) < 0.5);
+  assert.equal(
+    mdTrack.src,
+    '/assets/aistudio/MARETU_-__________782d48c9.mp3'
+  );
+
+  // Audio file exists on disk and contains embedded ID3 APIC album cover art
+  const audioDiskPath = path.resolve(process.cwd(), 'public', mdTrack.src.replace(/^\//, ''));
+  assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
+  const mp3Buf = fs.readFileSync(audioDiskPath);
+  const cover = helpers.extractEmbeddedAudioCover(
+    new Uint8Array(mp3Buf.buffer, mp3Buf.byteOffset, Math.min(mp3Buf.byteLength, 1024 * 1024))
+  );
+  assert.ok(cover && cover.size > 20000 && cover.bytes && cover.bytes.byteLength > 20000, 'Expected embedded album cover in マジカルドクター MP3');
+
+  // Parse LRCLIB LRC -> Lines -> Chunks
+  const lines = helpers.parseEnhancedLrc(mdTrack.lyrics);
+  assert.equal(lines.length, 51, `Expected 51 LRCLIB vocal lines for マジカルドクター, got ${lines.length}`);
+
+  // Strictly monotonic line & word timestamps within track duration
+  for (let li = 0; li < lines.length; li++) {
+    const l = lines[li];
+    assert.ok(l.start >= 0 && l.start < l.end && l.end <= mdTrack.durationSec, `Out-of-bounds line ${li}`);
+    if (li > 0) {
+      assert.ok(l.start >= lines[li - 1].end - 0.001, `Line ${li} overlaps previous line`);
+    }
+    assert.ok(Array.isArray(l.words) && l.words.length >= 1);
+    for (let i = 1; i < l.words.length; i++) {
+      assert.ok(l.words[i].start > l.words[i - 1].start, `Non-increasing word timestamp in line ${li}`);
+    }
+  }
+
+  // Silence breaks clear lyrics during drop 1 (0:40), drop 2 (2:08), bass solo (2:50) & outro silence (3:39)
+  const chunks = helpers.buildLyricChunks(lines);
+  for (const silentSec of [40.0, 128.0, 170.0, 219.0]) {
+    const active = chunks.filter((c: any) => c.start <= silentSec && c.end >= silentSec);
+    assert.equal(active.length, 0, `Expected zero active lyric chunks during instrumental at ${silentSec}s`);
+  }
+
+  // Vocals are active across intro, Chorus 1, Bridge, Chorus 2 & Finale
+  for (const vocalSec of [2.2, 64.0, 102.0, 144.0, 182.5, 212.0]) {
+    const active = chunks.filter((c: any) => c.start <= vocalSec && c.end >= vocalSec);
+    assert.ok(active.length >= 1, `Expected active vocal chunk at ${vocalSec}s`);
+  }
+
+  // Japanese & English title auto-matching resolves cleanly to magicaldoctor
+  const matchedJp = helpers.matchBuiltinTrackByTitle('MARETU - マジカルドクター');
+  assert.ok(matchedJp && matchedJp.id === 'magicaldoctor', 'JP title for マジカルドクター must match built-in track #7');
+  const matchedEn = helpers.matchBuiltinTrackByTitle('MARETU - Magical Doctor.mp3');
+  assert.ok(matchedEn && matchedEn.id === 'magicaldoctor', 'EN alias Magical Doctor must match built-in track #7');
+});
+
+test('resolveSoloLyricPlacement keeps all 3 solo characters lyrics in unobstructed scenic space without affecting Main Room', () => {
+  // Main Room returns null (uses default room choreography untouched)
+  assert.equal(helpers.resolveSoloLyricPlacement(null, {}, 0, true, false, 0), null);
+  assert.equal(helpers.resolveSoloLyricPlacement(undefined, {}, 2, false, false, 1), null);
+
+  for (const ch of ['left', 'center', 'right']) {
+    const bg = helpers.resolveSoloLyricPlacement(ch, {}, 0, true, false, 0);
+    assert.ok(bg && bg.mode === 'bg');
+    assert.ok(bg.cx <= 0.36, `${ch} Slot-0 giant lyric must stay in open left window, got cx=${bg.cx}`);
+    assert.ok(bg.maxW <= 0.40, `${ch} Slot-0 width must fit left negative space, got maxW=${bg.maxW}`);
+
+    const behind = helpers.resolveSoloLyricPlacement(ch, {}, 1, false, false, 0);
+    assert.ok(behind && behind.mode === 'behind');
+    assert.ok(behind.x <= 0.36, `${ch} Slot-1 behind-character lyric must stay left of portrait, got x=${behind.x}`);
+
+    for (let idx = 0; idx < 3; idx++) {
+      const front = helpers.resolveSoloLyricPlacement(ch, {}, 2, false, false, idx);
+      assert.ok(front && front.mode === 'front');
+      assert.ok(front.x <= 0.36, `${ch} front kinetic lyric #${idx} must stay clear of portrait face, got x=${front.x}`);
+      assert.ok(front.y >= 0.18 && front.y <= 0.80, `${ch} front kinetic lyric #${idx} must stay clear of top/bottom HUD, got y=${front.y}`);
+    }
+
+    const wh = helpers.resolveSoloLyricPlacement(ch, {}, 2, false, true, 0);
+    assert.ok(wh && wh.mode === 'whisper' && wh.x <= 0.32);
+  }
+
+  // Rei Slot-0 stays strictly above Rei... decorative signature (y = 0.51..0.70)
+  const reiBg = helpers.resolveSoloLyricPlacement('right', {}, 0, true, false, 0);
+  assert.ok(reiBg.cy < 0.34, `Rei Slot-0 should stay in upper-left moonlit sky above signature, got cy=${reiBg.cy}`);
+
+  // Cin Slot-0 stays to the right of Cin decorative signature (x = 0.014..0.25) and left of Cin portrait (x >= 0.43)
+  const cinBg = helpers.resolveSoloLyricPlacement('center', {}, 0, true, false, 0);
+  assert.ok(cinBg.cx >= 0.31 && cinBg.cx <= 0.37, `Cin Slot-0 should sit in moonlit gap between signature and ear, got cx=${cinBg.cx}`);
+});
+
+test('cinematic camera zoom-out has zero 1-frame teleport jump across all zoomed shots and hold release', () => {
+  // 1. softClampSymmetric & softFloorZero are strictly bounded and C1 smooth
+  assert.equal(helpers.softClampSymmetric(0, 0.2), 0);
+  assert.ok(Math.abs(helpers.softClampSymmetric(5.0, 0.2)) < 0.2);
+  assert.ok(helpers.softClampSymmetric(-5.0, 0.2) > -0.2);
+  assert.equal(helpers.softFloorZero(-0.05), 0);
+  assert.equal(helpers.softFloorZero(0), 0);
+  assert.ok(helpers.softFloorZero(0.08) > 0.07 && helpers.softFloorZero(0.08) < 0.08);
+
+  // 2. Settling into any zoomed shot (portrait_left, portrait_right, hero_center, dutch_drift)
+  //    then cutting back to 'wide' MUST NOT teleport offX/offY/zoom on frame 1 or any subsequent frame!
+  const dt = 1 / 60;
+  for (const shot of ['portrait_left', 'portrait_right', 'hero_center', 'dutch_drift']) {
+    const cine = helpers.createCinemaDirectorState();
+    let t = 0;
+    let prev = helpers.stepCinemaDirector(
+      cine,
+      null,
+      null,
+      { playing: true, energy: 0.7 },
+      dt,
+      { enabled: true, shotMode: shot, scopeEnabled: true, holdProgress: 0, baseScale: 1.145, reducedMotion: false, timeSec: t }
+    );
+    for (let i = 0; i < 150; i++) {
+      t += dt;
+      prev = helpers.stepCinemaDirector(
+        cine,
+        null,
+        null,
+        { playing: true, energy: 0.7 },
+        dt,
+        { enabled: true, shotMode: shot, scopeEnabled: true, holdProgress: 0, baseScale: 1.145, reducedMotion: false, timeSec: t }
+      );
+    }
+    assert.ok(prev.zoom > 0.05, `Expected ${shot} to be zoomed in before pull-out, got zoom=${prev.zoom}`);
+
+    // Now zoom out back to 'wide' and measure worst single-frame jump across 120 frames (2 full seconds)
+    let maxDx = 0;
+    let maxDy = 0;
+    let maxDz = 0;
+    for (let i = 0; i < 120; i++) {
+      t += dt;
+      const cur = helpers.stepCinemaDirector(
+        cine,
+        null,
+        null,
+        { playing: true, energy: 0.5 },
+        dt,
+        { enabled: true, shotMode: 'wide', scopeEnabled: true, holdProgress: 0, baseScale: 1.145, reducedMotion: false, timeSec: t }
+      );
+      maxDx = Math.max(maxDx, Math.abs(cur.offX - prev.offX));
+      maxDy = Math.max(maxDy, Math.abs(cur.offY - prev.offY));
+      maxDz = Math.max(maxDz, Math.abs(cur.zoom - prev.zoom));
+      prev = cur;
+    }
+    assert.ok(maxDx < 0.015, `${shot} -> wide caused horizontal snap/jump: maxDx=${maxDx.toFixed(4)}`);
+    assert.ok(maxDy < 0.015, `${shot} -> wide caused vertical snap/jump: maxDy=${maxDy.toFixed(4)}`);
+    assert.ok(maxDz < 0.010, `${shot} -> wide caused zoom jump: maxDz=${maxDz.toFixed(4)}`);
+    assert.ok(prev.zoom < 0.025, `Expected ${shot} -> wide to settle cleanly near wide zoom, got ${prev.zoom}`);
+  }
+
+  // 3. computeHoldCameraOffset release curve from progress=1 -> 0 has smooth, jump-free steps
+  const focusLeft = { u: 0.24, v: 0.44, zoom: 0.22, roll: 0.014 };
+  let prevHold = helpers.computeHoldCameraOffset(focusLeft, 1.0, 1.145);
+  let maxHoldDx = 0;
+  let maxHoldDz = 0;
+  for (let step = 59; step >= 0; step--) {
+    const p = step / 60;
+    const cur = helpers.computeHoldCameraOffset(focusLeft, p, 1.145);
+    maxHoldDx = Math.max(maxHoldDx, Math.abs(cur.offX - prevHold.offX));
+    maxHoldDz = Math.max(maxHoldDz, Math.abs(cur.zoom - prevHold.zoom));
+    prevHold = cur;
+  }
+  assert.ok(maxHoldDx < 0.015, `Hold release caused horizontal jump: maxHoldDx=${maxHoldDx.toFixed(4)}`);
+  assert.ok(maxHoldDz < 0.010, `Hold release caused zoom jump: maxHoldDz=${maxHoldDz.toFixed(4)}`);
+});
+
+test('upgraded 7-look film filters (Velvet, Cyber, Golden) and Black Pro-Mist diffusion persist and resolve cleanly', () => {
+  for (const id of ['anime', 'kodak', 'fuji', 'noir', 'velvet', 'cyber', 'golden']) {
+    const p = helpers.getCinemaLookProfile(id);
+    assert.equal(p.id, id);
+    assert.equal(p.shadowTint.length, 3);
+    assert.equal(p.hiTint.length, 3);
+    assert.equal(p.flareTint.length, 3);
+    assert.ok(typeof p.mistBoost === 'number' && p.mistBoost > 0, `Expected mistBoost > 0 for ${id}`);
+    assert.ok(typeof p.vibrance === 'number', `Expected vibrance for ${id}`);
+  }
+
+  const velvetParams = helpers.computeCinematicPipelineParams(0.95, {
+    filtersMaster: true,
+    nightFactor: 0.8,
+    cinemaLook: 'velvet'
+  });
+  assert.equal(velvetParams.lookId, 'velvet');
+  assert.ok(velvetParams.mistBoost > 0.2, `Expected Velvet Mist strong mistBoost, got ${velvetParams.mistBoost}`);
+  assert.ok(velvetParams.vibrance > 0.05);
+
+  const cyberParams = helpers.computeCinematicPipelineParams(1.1, {
+    filtersMaster: true,
+    nightFactor: 0.9,
+    cinemaLook: 'cyber'
+  });
+  assert.equal(cyberParams.lookId, 'cyber');
+  assert.ok(cyberParams.vibrance > velvetParams.vibrance, 'Cyber look should have higher vibrance than pastel Velvet');
+
+  const ser = helpers.serializeUserSettings({ cinemaLook: 'velvet', fxMist: 0.68 }, {});
+  const deser = helpers.deserializeUserSettings(ser, { cinemaLook: 'anime', fxMist: 0.42 });
+  assert.equal(deser.ok, true);
+  assert.equal(deser.cfg.cinemaLook, 'velvet');
+  assert.equal(deser.cfg.fxMist, 0.68);
+
+  const pj = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'project.json'), 'utf8'));
+  assert.ok(pj.general.properties.fx_mist, 'Missing project.json property fx_mist');
+  assert.equal(pj.general.properties.cinema_look.options.length, 7);
+});
+
+

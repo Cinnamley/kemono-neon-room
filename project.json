@@ -466,6 +466,17 @@
         "precision": 2,
         "step": 0.05
       },
+      "fx_mist": {
+        "order": 208.97,
+        "text": "Filter: Mờ sương ống kính (Black Pro-Mist)",
+        "type": "slider",
+        "value": 0.42,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
       "cinema_look": {
         "order": 209,
         "text": "Màu phim điện ảnh (35mm Film Look)",
@@ -475,7 +486,10 @@
           { "label": "Anime (Shinkai)", "value": "anime" },
           { "label": "Kodak 2383 (Theatrical)", "value": "kodak" },
           { "label": "Fujifilm Eterna (Soft)", "value": "fuji" },
-          { "label": "Moonlit Noir (Silver)", "value": "noir" }
+          { "label": "Moonlit Noir (Silver)", "value": "noir" },
+          { "label": "Velvet Mist (Pastel)", "value": "velvet" },
+          { "label": "Neon Cyber (Tokyo Rain)", "value": "cyber" },
+          { "label": "Golden 35mm (Amber)", "value": "golden" }
         ]
       },
       "verse_env": {
