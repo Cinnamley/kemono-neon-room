@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { loadAppSource } from './loadAppSource';
 
 function loadLyricHelpersFromIndexHtml() {
-  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const html = loadAppSource();
   const startMarker = 'function parseTimestampTag(m, s, frac)';
   const endMarker = 'function clearLyricsForTrackChange(statusMsg)';
   const sIdx = html.indexOf(startMarker);
@@ -1308,7 +1309,7 @@ test('24. kinetic lyric karaoke sweep, circadian ink palettes, breathy whisper d
   assert.equal(wReduced.letterSpaceFactor, 0.05);
 
   // 4. Anti-AI-slop source audit: no downward stage spotlights or drop shockwave ring clutter in index.html
-  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const html = loadAppSource();
   assert.ok(!html.includes('Automatic Drop Show Volumetric Stage Beams'), 'Downward stage beams must remain removed');
   assert.ok(!html.includes('dropShockwaves.push'), 'Expanding drop shockwave rings must remain removed');
 });
@@ -1585,7 +1586,7 @@ test('26. cozy ambient soundscape mixer, drowsy night-owl companion cycle, Kemon
 });
 
 test('27. Test Track #3 (INTERNET PUPSTAR feat. pawcord) word sync, silence breaks, quotes, whisper layers & stutter glitch FX', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in test tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 8, 'Expected 8 built-in test tracks');
   const pupTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'pupstar');
   assert.ok(pupTrack, 'Expected built-in pupstar track in BUILTIN_TRACKS');
   assert.equal(pupTrack.index, 3);
@@ -2354,7 +2355,7 @@ test('33. True 4-Tier Per-Layer Optical DOF (CoC math, focus pull, aspect-correc
 });
 
 test('34. Test Track #4 (LIVE & LEARN Interlude) word-level sync, speedcore drop silence break, embedded cover & filename auto-match', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 8, 'Expected 8 built-in tracks');
   const llTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'livelearn');
   assert.ok(llTrack, 'Expected built-in livelearn track in BUILTIN_TRACKS');
   assert.equal(llTrack.index, 4);
@@ -2638,7 +2639,7 @@ test('GOOD RIDDANCE matches local audio, preserves word times and both instrumen
 });
 
 test('Track #6 (HEAVEN SAYS MANDELA MIX) LRCLIB sync, instrumental drop breaks, embedded cover & filename auto-match', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 8, 'Expected 8 built-in tracks');
   const hsTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'heavensays');
   assert.ok(hsTrack, 'Expected built-in heavensays track in BUILTIN_TRACKS');
   assert.equal(hsTrack.index, 6);
@@ -2697,7 +2698,7 @@ test('Track #6 (HEAVEN SAYS MANDELA MIX) LRCLIB sync, instrumental drop breaks, 
 });
 
 test('Track #7 (MARETU - マジカルドクター) LRCLIB sync, speedcore drop breaks, embedded cover & JP/EN title auto-match', () => {
-  assert.equal(helpers.BUILTIN_TRACKS.length, 7, 'Expected 7 built-in tracks');
+  assert.equal(helpers.BUILTIN_TRACKS.length, 8, 'Expected 8 built-in tracks');
   const mdTrack = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'magicaldoctor');
   assert.ok(mdTrack, 'Expected built-in magicaldoctor track in BUILTIN_TRACKS');
   assert.equal(mdTrack.index, 7);
@@ -2751,6 +2752,58 @@ test('Track #7 (MARETU - マジカルドクター) LRCLIB sync, speedcore drop b
   assert.ok(matchedJp && matchedJp.id === 'magicaldoctor', 'JP title for マジカルドクター must match built-in track #7');
   const matchedEn = helpers.matchBuiltinTrackByTitle('MARETU - Magical Doctor.mp3');
   assert.ok(matchedEn && matchedEn.id === 'magicaldoctor', 'EN alias Magical Doctor must match built-in track #7');
+});
+
+test('Track #8 (APOCALIPSIS, mentalHAZRD - You Are an Idiot!) word-sync, rave drop breaks, embedded cover & title auto-match', () => {
+  assert.equal(helpers.BUILTIN_TRACKS.length, 8, 'Expected 8 built-in tracks');
+  const track = helpers.BUILTIN_TRACKS.find((t: any) => t.id === 'idiot');
+  assert.ok(track, 'Expected built-in idiot track in BUILTIN_TRACKS');
+  assert.equal(track.index, 8);
+  assert.ok(Math.abs(track.durationSec - 125.884) < 0.5);
+  assert.equal(track.src, 'assets/music/you-are-an-idiot.mp3');
+
+  // Audio file exists on disk and contains embedded ID3 APIC JPEG album cover art
+  const audioDiskPath = path.resolve(process.cwd(), track.src.replace(/^\//, ''));
+  assert.ok(fs.existsSync(audioDiskPath), `Expected audio file on disk at ${audioDiskPath}`);
+  const mp3Buf = fs.readFileSync(audioDiskPath);
+  const cover = helpers.extractEmbeddedAudioCover(
+    new Uint8Array(mp3Buf.buffer, mp3Buf.byteOffset, Math.min(mp3Buf.byteLength, 1024 * 1024))
+  );
+  assert.ok(cover && cover.size > 20000 && cover.bytes && cover.bytes.byteLength > 20000, 'Expected embedded album cover in You Are an Idiot! MP3');
+
+  // Parse word-synced LRC -> Lines -> Chunks
+  const lines = helpers.parseEnhancedLrc(track.lyrics);
+  assert.ok(lines.length >= 20, `Expected >=20 vocal lines for You Are an Idiot!, got ${lines.length}`);
+  for (let li = 0; li < lines.length; li++) {
+    const l = lines[li];
+    assert.ok(l.start >= 0 && l.start < l.end && l.end <= track.durationSec, `Out-of-bounds line ${li}`);
+    if (li > 0) {
+      assert.ok(l.start >= lines[li - 1].end - 0.001, `Line ${li} overlaps previous line`);
+    }
+    assert.ok(Array.isArray(l.words) && l.words.length >= 1);
+    for (let i = 1; i < l.words.length; i++) {
+      assert.ok(l.words[i].start > l.words[i - 1].start, `Non-increasing word timestamp in line ${li}`);
+    }
+  }
+
+  // Instrumental build & rave drops stay clear of stale lyrics
+  const chunks = helpers.buildLyricChunks(lines);
+  for (const silentSec of [12.0, 58.0, 108.0, 125.4]) {
+    const active = chunks.filter((c: any) => c.start <= silentSec && c.end >= silentSec);
+    assert.equal(active.length, 0, `Expected zero active lyric chunks during instrumental at ${silentSec}s`);
+  }
+
+  // Vocals are active across JP intro, chant loop, rave laugh hook, Tennis chop & finale
+  for (const vocalSec of [0.8, 25.5, 46.8, 70.2, 79.6, 120.5]) {
+    const active = chunks.filter((c: any) => c.start <= vocalSec && c.end >= vocalSec);
+    assert.ok(active.length >= 1, `Expected active vocal chunk at ${vocalSec}s`);
+  }
+
+  // Filename & SMTC auto-matching resolves cleanly to idiot
+  const matchedFile = helpers.matchBuiltinTrackByTitle('APOCALIPSIS__mentalHAZRD_-_You_Are_an_Idiot__50ae1582.mp3');
+  assert.ok(matchedFile && matchedFile.id === 'idiot', 'Uploaded filename must match built-in track #8');
+  const matchedSmtc = helpers.matchBuiltinTrackByTitle('APOCALIPSIS, mentalHAZRD - You Are an Idiot!');
+  assert.ok(matchedSmtc && matchedSmtc.id === 'idiot', 'SMTC title must match built-in track #8');
 });
 
 test('resolveSoloLyricPlacement keeps all 3 solo characters lyrics in unobstructed scenic space without affecting Main Room', () => {

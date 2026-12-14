@@ -7,9 +7,17 @@ export default defineConfig({
   plugins: [{
     name: 'wallpaper-assets',
     apply: 'build',
+    transformIndexHtml(html) {
+      return html.replace(/<link rel="stylesheet" crossorigin /g, '<link rel="stylesheet" ');
+    },
     writeBundle({dir}) {
-      // The wallpaper resolves tracks and layer names at runtime.
-      if (dir) cpSync('assets', resolve(dir, 'assets'), {recursive: true});
+      // The wallpaper resolves tracks, layer assets, and classic JS modules at runtime.
+      if (dir) {
+        cpSync('assets', resolve(dir, 'assets'), {recursive: true});
+        cpSync('js', resolve(dir, 'js'), {recursive: true});
+        cpSync('project.json', resolve(dir, 'project.json'));
+        cpSync('preview.jpg', resolve(dir, 'preview.jpg'));
+      }
     },
   }],
   server: {

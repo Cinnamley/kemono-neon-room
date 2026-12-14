@@ -12,7 +12,7 @@
     "noEmit": true
   },
   "include": [
-    "src/*.test.ts",
+    "src/*.ts",
     "vite.config.ts"
   ]
 }

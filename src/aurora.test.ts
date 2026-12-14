@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { loadAppSource } from './loadAppSource';
 
-const html = fs.readFileSync('index.html','utf8');
+const html = loadAppSource();
 function section(start: string, end: string) {
   const i = html.indexOf(start);
   const j = html.indexOf(end, i);

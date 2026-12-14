@@ -477,6 +477,61 @@
         "precision": 2,
         "step": 0.05
       },
+      "fx_rain_glass": {
+        "order": 208.98,
+        "text": "Kính cửa sổ: Hạt mưa khúc xạ",
+        "type": "slider",
+        "value": 0.78,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_fur_sheen": {
+        "order": 208.984,
+        "text": "Kemono: Bóng lụa tóc & lông tai",
+        "type": "slider",
+        "value": 0.72,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_eye_catch": {
+        "order": 208.988,
+        "text": "Ánh mắt: Phản chiếu cửa sổ vi sai",
+        "type": "slider",
+        "value": 0.85,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_lap_bounce": {
+        "order": 208.991,
+        "text": "Laptop: Ánh sáng hắt đồng bộ bài hát",
+        "type": "slider",
+        "value": 0.75,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "fx_drop_crt": {
+        "order": 208.994,
+        "text": "Hậu kỳ: Quét CRT nhẹ đoạn Drop",
+        "type": "slider",
+        "value": 0.62,
+        "min": 0.0,
+        "max": 1.5,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
       "cinema_look": {
         "order": 209,
         "text": "Màu phim điện ảnh (35mm Film Look)",

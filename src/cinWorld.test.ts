@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import vm from 'node:vm';
+import {loadAppSource} from './loadAppSource';
 
-const src=fs.readFileSync('index.html','utf8');
+const src=loadAppSource();
 function part(from:string,to:string){
   const start=src.indexOf(from),end=src.indexOf(to,start);
   assert.ok(start>=0&&end>start);
@@ -17,9 +17,9 @@ const engine=vm.runInNewContext([
   '({cinWorld,cinSky,cinAngel,cinDetails,cinGrade,cinRearType,cinPose,cinDrag,cinPart,shardY,extractSpectrum24,mvFrame,MV_CUTS,CIN_LOOKS})'
 ].join('\n'));
 const world=(s:number,sky='auto')=>engine.cinWorld('riddance',s,engine.mvFrame('riddance',s),Array(24).fill(.44),.8,.45,sky);
-test('Seven lighting scripts, continuous drop entrance, reversible seek and weather override',()=>{
+test('Eight lighting scripts, continuous drop entrance, reversible seek and weather override',()=>{
   assert.deepEqual(Object.keys(engine.CIN_LOOKS).sort(),Object.keys(engine.MV_CUTS).sort());
-  assert.equal(new Set(Object.values(engine.CIN_LOOKS).map(String)).size,7);
+  assert.equal(new Set(Object.values(engine.CIN_LOOKS).map(String)).size,8);
   assert.equal(world(55).charge,0);assert.ok(world(59.99).charge>.99);
   assert.ok(world(60).charge>.99);assert.equal(world(60.5).flare,1);
   assert.equal(world(65).flare,0);assert.equal(world(60.5).flare,1);

@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {loadAppSource} from './loadAppSource';
 
-const html=fs.readFileSync('index.html','utf8');
+const html=loadAppSource();
 function section(a:string,b:string){
   const i=html.indexOf(a),j=html.indexOf(b,i);
   assert.ok(i>=0 && j>i);

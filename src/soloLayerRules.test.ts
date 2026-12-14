@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { loadAppSource } from './loadAppSource';
 
-const htmlPath = path.resolve(process.cwd(), 'index.html');
-const html = fs.readFileSync(htmlPath, 'utf8');
+const html = loadAppSource();
 
 function extractSlice(startMarker: string, endMarker: string): string {
   const s = html.indexOf(startMarker);

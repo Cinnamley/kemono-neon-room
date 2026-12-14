@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import vm from 'node:vm';
-const html=fs.readFileSync('index.html','utf8');
+import {loadAppSource} from './loadAppSource';
+const html=loadAppSource();
 const advance=vm.runInNewContext(html.slice(html.indexOf('function advancePortraitShot('),html.indexOf('const portraitShot = {}'))+'; advancePortraitShot');
 const opts={char:'left',mode:1,playing:true,auto:true,voice:.7,high:.8,kick:.65,bpm:120,confidence:.9,expression:1};
 function run(o={},fps=60,s:any={}) {

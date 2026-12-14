@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import vm from 'node:vm';
+import { loadAppSource } from './loadAppSource';
 
-const html = fs.readFileSync('index.html','utf8');
+const html = loadAppSource();
 const source = html.slice(html.indexOf('function prismWord('),html.indexOf('function renderOverlayFX('));
 const audio = {playing:true, bassEnv:.7, subEnv:.8, vocalEnv:.6, highEnv:.2, kickHit:.4, dropIntensity:.3, spec24:Array(24).fill(.6)};
 const cfg = {filtersMaster:true, prismRoom:.85, wordTrail:.85, audio:1, particles:true, showLyrics:true};

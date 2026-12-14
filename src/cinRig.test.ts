@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import vm from 'node:vm';
-const html=fs.readFileSync('index.html','utf8');
+import {loadAppSource} from './loadAppSource';
+const html=loadAppSource();
 const rig=vm.runInNewContext(html.slice(html.indexOf('const CIN_ART ='),html.indexOf('  if (!gl) {'))+
   html.slice(html.indexOf('function smoothstep('),html.indexOf('function rotPoint('))+
   ';({CIN_LAYERS,cinPose,cinPoseState,tapCin})');
