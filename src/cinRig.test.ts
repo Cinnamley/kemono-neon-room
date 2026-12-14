@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {loadAppSource} from './loadAppSource';
+import {loadAppSource} from './loadAppSource.ts';
 const html=loadAppSource();
 const rig=vm.runInNewContext(html.slice(html.indexOf('const CIN_ART ='),html.indexOf('  if (!gl) {'))+
   html.slice(html.indexOf('function smoothstep('),html.indexOf('function rotPoint('))+

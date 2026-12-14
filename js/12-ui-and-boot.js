@@ -667,6 +667,7 @@
   };
 
   window.addEventListener('keydown', (e) => {
+    if (window.__KNR_NO_WEBGL) return;
     const tag = e.target && e.target.tagName;
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
     if (e.key === 'Escape') {
@@ -988,6 +989,7 @@
   document.getElementById('hideUiBtn').addEventListener('click', () => setHudHidden(true));
 
   window.addEventListener('keydown', (e) => {
+    if (window.__KNR_NO_WEBGL) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
@@ -1954,6 +1956,7 @@
       enterSoloCharacter('center');
       const play=document.createElement('button');
       play.type='button';
+      play.className="preview-play";
       play.textContent='▶   '+previewTrack.title;
       play.style.cssText='position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:#18132de8;border:1px solid #cec3ff90;color:white;padding:13px 24px;font:600 13px system-ui;letter-spacing:2px;border-radius:10px;cursor:pointer;z-index:130';
       play.onclick=()=>togglePlay();

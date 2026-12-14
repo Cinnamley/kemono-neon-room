@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {loadAppSource} from './loadAppSource';
+import {loadAppSource} from './loadAppSource.ts';
 
 const src=loadAppSource();
 function part(from:string,to:string){

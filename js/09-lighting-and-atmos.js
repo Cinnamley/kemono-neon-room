@@ -584,8 +584,12 @@
       const depthSpd = 0.65 + ti * 0.42;
       const windPush = (-0.012 + breezeX * 0.028) * depthSpd;
       const flutter = Math.sin(st.cloudScroll * 1.4 + p.phase) * 0.008 * depthSpd;
-      p.x += (p.vx * 0.55 + windPush + flutter) * safeDt * motionScale;
-      p.y += (p.vy * 0.45 + driftFall * depthSpd * (0.65 + weatherInt * 0.35) - audioFloat * (ti === 0 ? 0.4 : 0.8)) * safeDt * motionScale;
+      // Heavier near-field dust takes longer to reverse when the wind turns.
+      const response = -Math.expm1(-safeDt * (4.8 - ti*1.25));
+      p.driftX = (p.driftX || 0) + (windPush + flutter - (p.driftX || 0))*response;
+      p.lift = (p.lift || 0) + (audioFloat - (p.lift || 0))*response;
+      p.x += (p.vx * 0.55 + p.driftX) * safeDt * motionScale;
+      p.y += (p.vy * 0.45 + driftFall * depthSpd * (0.65 + weatherInt * 0.35) - p.lift * (ti === 0 ? 0.4 : 0.8)) * safeDt * motionScale;
       p.rot += p.vrot * safeDt * motionScale;
       if (p.x < -0.06) p.x += 1.12;
       else if (p.x > 1.06) p.x -= 1.12;
@@ -1763,8 +1767,8 @@
       time: timeSec
     });
     gl.uniform4f(locRainGlass, rainGlass.enabled ? rainGlass.str : 0.0, rainGlass.speed, rainGlass.mode, 0.0);
-    gl.uniform4f(locFurSheen, furSheen.enabled ? furSheen.str : 0.0, furSheen.angle, furSheen.bandPos, furSheen.freq);
-    gl.uniform4f(locEyeCatch, eyeCatch.enabled ? eyeCatch.str : 0.0, eyeCatch.offX, eyeCatch.offY, eyeCatch.depth);
+    gl.uniform4f(locFurSheen, furSheen.enabled ? furSheen.str * (1 + (prefersReducedMotion ? 0 : .32*windowLight.glint)) : 0.0, furSheen.angle, furSheen.bandPos, furSheen.freq);
+    gl.uniform4f(locEyeCatch, eyeCatch.enabled ? eyeCatch.str * (1 + (prefersReducedMotion ? 0 : .24*windowLight.low)) : 0.0, eyeCatch.offX, eyeCatch.offY, eyeCatch.depth);
     gl.uniform4f(locEyeCenters, eyeCatch.centers[0], eyeCatch.centers[1], eyeCatch.centers[2], eyeCatch.centers[3]);
     gl.uniform4f(locLapBounce, lapBounce.rgb[0], lapBounce.rgb[1], lapBounce.rgb[2], lapBounce.enabled ? lapBounce.str : 0.0);
     gl.drawElements(gl.TRIANGLES, m.indices.length, gl.UNSIGNED_SHORT, 0);

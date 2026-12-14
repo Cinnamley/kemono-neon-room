@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { loadAppSource } from './loadAppSource';
+import { loadAppSource } from './loadAppSource.ts';
 
 const html = loadAppSource();
 function section(start: string, end: string) {

@@ -6,8 +6,8 @@
   // =========================================================================
   function resize() {
     const vp = document.getElementById('viewport');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const glScale = IS_SOFTWARE_GL ? 0.48 : dpr;
+    const dpr = Math.min(window.devicePixelRatio || 1, wallpaper.eco ? 1 : 2);
+    const glScale = IS_SOFTWARE_GL ? 0.48 : wallpaper.eco ? dpr * .8 : dpr;
     const w = Math.max(320, Math.round(vp.clientWidth * dpr));
     const h = Math.max(180, Math.round(vp.clientHeight * dpr));
     const gw = Math.max(320, Math.round(vp.clientWidth * glScale));
@@ -29,10 +29,10 @@
   let fisheyeEnv = 0.0;
 
   function tick(now) {
-    if (!IS_SOFTWARE_GL) {
-      requestAnimationFrame(tick);
-    }
-    if (glContextLost) return;
+    if (IS_SOFTWARE_GL) setTimeout(() => requestAnimationFrame(tick), 380);
+    else requestAnimationFrame(tick);
+    const music = audioState.playing || (audioState.weActive && audioState.energy > .01) || (weMedia.active && weMedia.playing);
+    if (glContextLost || !wallpaper.due(now, music)) return;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
     const t = now / 1000;
@@ -100,7 +100,9 @@
 
     // Step autonomous kemono ear twitches, tail flicks & unified room breeze (with smooth drop swell)
     stepKemonoMicroBehavior(dt, t, S);
-    const breezeBoost = springs.breeze.step(drop * 0.42, dt);
+    const light = stepWindowLight(windowLight, dt, bass, mid, high);
+    const gust = prefersReducedMotion ? 0 : light.wind;
+    const breezeBoost = springs.breeze.step(drop * 0.42 + gust * .56, dt);
     const roomBreeze = computeUnifiedBreeze(t, audioState.energy * A + drop * 0.35, breezeBoost);
 
     // Subtle, spring-damped acoustic ear perk on musical transients (organic, never jerky!)
@@ -799,7 +801,7 @@
         world.age=effAudioTime;
       }
       const pose=cinPose(cinPoseState,t,dt,beat,voice,high,touch,
-        mouse.x*.018+shotMotion.tilt+lastSoloMicroLife.headTilt,Hflow,prefersReducedMotion,B,world.flare);
+        mouse.x*.018+shotMotion.tilt+lastSoloMicroLife.headTilt,Hflow,prefersReducedMotion,B,world.flare, gust);
       const bgZoom = 1.054 + soloBgZoomAdd + lastSoloTrans.inBgZoom + lastSoloTrans.outZoom * 0.65;
       const charZoom = 1.046 + soloCineZoomAdd + lastSoloTrans.inCharZoom + lastSoloTrans.outZoom;
       const bg=clampLayerTransformForEdges([0,0,1,1],
@@ -909,7 +911,7 @@
       soloReiFx.tailPulse *= Math.exp(-dt * 3.0);
       soloReiFx.sigPulse *= Math.exp(-dt * 3.5);
       // Damped harmonic pendulum for glass wind chime (furin) coupled to Unified Room Breeze
-      const breezeTarget = shotMotion.wind + Math.sin(t * 1.15) * 0.052 + Math.sin(t * 2.35) * 0.018 + roomBreeze.waveAt(0.86) * 0.045 + vocal * 0.035;
+      const breezeTarget = gust * .063 + shotMotion.wind + Math.sin(t * 1.15) * 0.052 + Math.sin(t * 2.35) * 0.018 + roomBreeze.waveAt(0.86) * 0.045 + vocal * 0.035;
       const chimeAcc = -28.0 * (soloReiFx.chimeAngle - breezeTarget) - 2.6 * soloReiFx.chimeVel;
       soloReiFx.chimeVel += chimeAcc * dt;
       soloReiFx.chimeAngle += soloReiFx.chimeVel * dt;
@@ -933,7 +935,7 @@
       const rHeadShiftY = shotMotion.nod + py * 0.0014 - sBreath * 1.18 + lifeRes.sleepyNod * 0.55 + Math.abs(sgR.headRot || 0) * 0.06 + lastSoloMicroLife.headNod;
       const rEarLSolo = Math.sin(t * 1.75) * 0.018 + rEarL * 0.46 + Math.max(0, high * 0.022) + soloReiFx.earPulse * 0.065 + holdPet * 0.024 + lastSoloMicroLife.earJoy;
       const rEarRSolo = shotMotion.ear + Math.cos(t * 1.55 + 0.7) * 0.016 - rEarR * 0.46 + Math.max(0, high * 0.020) + soloReiFx.earPulse * 0.055 + holdPet * 0.022 + lastSoloMicroLife.earJoy;
-      const rHairWave = (0.65 + cfg.hair * 0.55);
+      const rHairWave = (0.65 + cfg.hair * 0.55) * (1 + .38*gust);
       const rBangsSp = springs.rBangs.step((roomBreeze.waveAt(0.68) * 0.0015 - rHeadRotSolo * 0.038 + holdPet * holdState.petDx * 0.0042 - mouse.x * 0.0007) * Hflow, dt);
       const rTailLag = Math.max(-0.08, Math.min(0.08, -springs.rTail.v * 0.024));
       const reiBgNeonPre = computeSoloBgNeon();
@@ -983,7 +985,7 @@
         const torsoW = smoothstep(0.96, 0.56, v) * pinB;
         const collarW = smoothstep(0.76, 0.54, v) * pinB;
         const ribW = Math.exp(-(((u - 0.44) / 0.10) ** 2 + ((v - 0.75) / 0.08) ** 2));
-        const ribWave = (Math.sin(t * 2.6 + u * 16.0) * 0.0045 + roomBreeze.waveAt(u) * 0.0028) * ribW;
+        const ribWave = (1 + gust * .6) * (Math.sin(t * 2.6 + u * 16.0) * 0.0045 + roomBreeze.waveAt(u) * 0.0028) * ribW;
         const bu = u + (u - 0.615) * sBreath * 1.65 * torsoW + ribWave;
         const bv = v - sBreath * (1.20 * pinB) + ribWave * 0.45;
         return rotPoint(bu, bv, 0.615, 0.560, rHeadRotSolo * 0.20 * collarW);
@@ -1089,7 +1091,7 @@
       soloShiroFx.photoPulse *= Math.exp(-dt * 3.4);
 
       // Damped harmonic pendulum for hanging vintage star lantern coupled to Unified Room Breeze
-      const lanternBreeze = shotMotion.wind + Math.sin(t * 0.95) * 0.036 + Math.sin(t * 1.95) * 0.012 + roomBreeze.waveAt(0.14) * 0.032 + vocal * 0.022;
+      const lanternBreeze = gust * .035 + shotMotion.wind + Math.sin(t * 0.95) * 0.036 + Math.sin(t * 1.95) * 0.012 + roomBreeze.waveAt(0.14) * 0.032 + vocal * 0.022;
       const lanternAcc = -18.5 * (soloShiroFx.lanternAngle - lanternBreeze) - 2.3 * soloShiroFx.lanternVel;
       soloShiroFx.lanternVel += lanternAcc * dt;
       soloShiroFx.lanternAngle += soloShiroFx.lanternVel * dt;
@@ -1121,7 +1123,7 @@
       const sHeadRot = (lHeadRot * 0.95 + Math.sin(t * 0.58) * 0.008 + px * 0.036 + sgL.headRot * 1.10 + shotMotion.tilt + lastSoloMicroLife.headTilt) * (0.65 + cfg.spring * 0.35);
       const sHeadShiftX = px * 0.0024 + Math.sin(t * 0.52) * 0.0012;
       const sHeadShiftY = shotMotion.nod + py * 0.0020 - sBreath * 1.28 + sPlushChinFollow + lifeRes.sleepyNod * 0.55 + Math.abs(sgL.headRot || 0) * 0.06 + lastSoloMicroLife.headNod;
-      const sHairWave = (0.65 + cfg.hair * 0.55);
+      const sHairWave = (0.65 + cfg.hair * 0.55) * (1 + .26*gust);
       const lBangsSp = springs.lBangs.step((roomBreeze.waveAt(0.62) * 0.0014 - sHeadRot * 0.036 + holdPet * holdState.petDx * 0.0042 - mouse.x * 0.0007) * Hflow, dt);
       const shiroBgNeonPre = computeSoloBgNeon();
 
@@ -1157,7 +1159,7 @@
         const pinEdges = (1.0 - smoothstep(0.96, 1.0, u)) * smoothstep(0.0, 0.04, u);
         const torsoW = smoothstep(0.96, 0.56, v) * pinB;
         const collarW = smoothstep(0.76, 0.54, v) * pinB;
-        const bu = u + Math.sin(t * 1.02) * 0.0012 * pinEdges + (u - 0.625) * sBreath * 1.75 * torsoW;
+        const bu = u + (Math.sin(t * 1.02) * 0.0012 + gust * .0026 * Math.sin(v*15-t*2.1) * (1-torsoW)) * pinB * pinEdges + (u - 0.625) * sBreath * 1.75 * torsoW;
         const bv = v - sBreath * (1.28 * pinB);
         return rotPoint(bu, bv, 0.625, 0.545, sHeadRot * 0.22 * collarW);
       }, sCharPlane.offX, sCharPlane.offY, sCharPlane.scale, (high * 0.10 + bass * 0.08 + sb * 0.14) * cfg.glow, 0, 0, 0, t, 0);
@@ -1792,8 +1794,6 @@
     renderOverlayFX(t, dt, lyricFrame, zOffX(1.12), zOffY(1.12), zScale(1.12), zOffX(0.12), zOffY(0.12), zScale(0.12));
 
     if (++meterFrame % 3 === 0) updateMetersUI();
-    if (IS_SOFTWARE_GL) {
-      setTimeout(() => requestAnimationFrame(tick), 380);
-    }
+
   }
 

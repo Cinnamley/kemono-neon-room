@@ -39,7 +39,7 @@
     const zoom=prev+(near+(far-near)*ease(p)-prev)*blend;
     const side=i%2?1:-1,travel=Math.sin(Math.PI*p)**2;
     const arc=travel*Math.sin(p*Math.PI*(key==='drop'?4:2))*side;
-    return {i,key,type,zoom,x:arc*Math.min(.039,zoom*.32),
+    return {i,key,type,color:MV_SCENES[key][1],zoom,x:arc*Math.min(.039,zoom*.32),
       y:travel*(key==='build'?.017:-.009),roll:arc*(key==='drop'?.008:.0035),
       impact:key==='drop' && age<1?Math.sin(Math.PI*age)**2:0};
   }
@@ -822,7 +822,7 @@
   }
   // Critically damped local joint targets. Rotations are in artwork pixels,
   // independent of viewport aspect ratio. Children inherit the neck transform.
-  function cinPose(s,t,dt,beat,voice,high,touch,tilt,wind,reduced,breathing=1,angel=0){
+  function cinPose(s,t,dt,beat,voice,high,touch,tilt,wind,reduced,breathing=1,angel=0,gust=0){
     const step=Math.min(.065,Math.max(0,dt));
     function joint(key,target,speed,impulse){
       const k=key+'Kick', pulse=s[k]||0;
@@ -833,17 +833,18 @@
       s[key+'V']=reduced?0:(vel-speed*j*step)*decay;
       return s[key]=reduced?0:goal+(delta+j*step)*decay;
     }
-    const breath=joint('breath',(Math.sin(t*1.45)*2.2-voice*1.4)*breathing,9,0);
+    const inhale=t*1.32+.22*Math.sin(.37*t);
+    const breath=joint('breath',(Math.sin(inhale-.19*Math.cos(inhale))*2.45-voice*1.4)*breathing,9,0);
     const nod=joint('nod',beat*3+touch*2,15,8);
     const neck=joint('neck',Math.sin(t*.83)*.006+tilt*.46+.023*(s.stroke||0),9,0);
-    const sway=joint('sway',wind*(Math.sin(t*1.2)*.009-neck*.55+high*.008),6,0);
+    const sway=joint('sway',wind*(Math.sin(t*1.2)*.009-neck*.55+high*.008+gust*.015*Math.sin(t*1.7)),6,0);
     const hug=joint('plush',.25*beat+.36*touch+.14*voice+.72*(s.squeeze||0),14,1);
     const halo=joint('halo',3*Math.sin(t*1.28)-beat*3-6*angel,10,-9);
     const local={
-      ear_l:[806,198,joint('ear_l',-.015*Math.sin(2*t)-.031*high,21,-.105)],
-      ear_r:[1240,129,joint('ear_r',.012*Math.sin(1.77*t+.6)+.026*high,18,.095)],
-      wing_l:[470,554,joint('wing_l',.013*Math.sin(t*1.1)+.013*voice+.089*angel+.092*(s.pullL||0),8,.045)],
-      wing_r:[1576,485,joint('wing_r',-.009*Math.sin(t*1.1-.35)-.009*voice-.053*angel+.076*(s.pullR||0),8,-.025)],
+      ear_l:[806,198,joint('ear_l',-.015*Math.sin(2*t)-.031*high-.016*gust,21,-.105)],
+      ear_r:[1240,129,joint('ear_r',.012*Math.sin(1.77*t+.6)+.026*high+.013*gust,18,.095)],
+      wing_l:[470,554,joint('wing_l',.013*Math.sin(t*1.1)+.013*voice+.027*gust+.089*angel+.092*(s.pullL||0),8,.045)],
+      wing_r:[1576,485,joint('wing_r',-.009*Math.sin(t*1.1-.35)-.009*voice-.019*gust-.053*angel+.076*(s.pullR||0),8,-.025)],
       plush:[945,686,hug*.026],halo:[960,83,neck*.38+joint('orbit',.046*angel+.015*high,7,0)]
     };
     const face=[1100,482,neck];
@@ -915,7 +916,14 @@
     const stage=document.createElement('main');
     stage.style.cssText='position:fixed;inset:0;background:#0d0b22;display:grid;place-items:center;color:white;font-family:system-ui;z-index:999999;';
     const surface=document.createElement('canvas');
-    surface.width=1536; surface.height=864;
+    function sizeSurface(){
+      const scale=wallpaper.eco ? .75 : 1;
+      surface.width=1536*scale;
+      surface.height=864*scale;
+      surface.getContext('2d').setTransform(scale,0,0,scale,0,0);
+    }
+    sizeSurface();
+    window.addEventListener('resize',sizeSurface);
     surface.style.cssText='width:min(100vw,177.77vh);height:auto;display:block';
     const controls=document.createElement('section');
     controls.setAttribute('aria-label','Trình phát nhạc');
@@ -936,7 +944,9 @@
     const controlLabel=document.createElement('label');
     controlLabel.append('Hiệu ứng ',intensity);
     controlLabel.style.cssText='display:flex;align-items:center;gap:7px;white-space:nowrap';
-    toolbar.append(pick,controlLabel);
+    const ecoLabel=document.createElement('label');
+    ecoLabel.append(document.getElementById('ecoMode'),' Tiết kiệm GPU');
+    toolbar.append(pick,controlLabel,ecoLabel);
     controls.append(toolbar);
     const player=new Audio(track.src);
     seekPreview(player,track);
@@ -989,10 +999,19 @@
     window.addEventListener('keydown',e=>{
       if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('select,input,textarea'))return;
       if(e.key.toLowerCase()==='h'){collapse.click();collapse.focus()}
+      if(e.code==='Space' && !e.target.closest('audio,button,summary')){
+        e.preventDefault();
+        if(player.paused)player.play().catch(()=>{});else player.pause();
+      }
     });
     controls.append(collapse);
     stage.append(surface,controls);
-    document.body.replaceChildren(stage);
+    // The later classic scripts still bind shared controls by id.
+    for(const el of document.body.children) {
+      if (el.tagName !== 'SCRIPT') { el.inert=true; el.style.display='none'; }
+    }
+    surface.className='playback-surface';
+    document.body.append(stage);
     const c=surface.getContext('2d');
     const layers=CIN_LAYERS.map(d=>{
       const image=new Image(), layer={...d,image:null};
@@ -1002,7 +1021,7 @@
     });
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let camZoom=0,camX=0,camY=0;
-    let drag=null,lookX=0,lookY=0;
+    let drag=null,lookX=0,lookY=0,parallax=0;
     function pointer(e){
       const box=surface.getBoundingClientRect();
       return [((e.clientX-box.left)/box.width-camX)/(1+camZoom),
@@ -1043,18 +1062,20 @@
     let prev=-100;
     function paint(ms){
       requestAnimationFrame(paint);
-      if(ms-prev<32)return;
-      const dt=(ms-prev)/1000;prev=ms;
+      if(!wallpaper.due(ms,!player.paused,true))return;
+      const dt=Math.min(.1,(ms-prev)/1000);prev=ms;
       const now=player.currentTime,time=still?0:ms/1000;
       const line=lines.findLast(l=>l.start<=now && now<l.end);
       if(fft&&!player.paused)fft.getByteFrequencyData(data);
       const spectrum=extractSpectrum24(player.paused?null:data,null);
-      const beat=spectrum.zones.sub;
+      const light=stepWindowLight(windowLight,dt,spectrum.zones.sub,spectrum.zones.vocal,spectrum.zones.air);
+      const beat=light.low;
       const mv=cfg.mvMode&&!still?mvFrame(track.id,now):null;
       const world=cinWorld(track.id,now,mv,spectrum.bins,beat,spectrum.zones.air,cfg.cinWeather);
       const blink=Math.max(0,1-Math.abs(time%4.4-2.1)*9);
-      const pose=cinPose(cinPoseState,time,dt,beat,spectrum.zones.vocal,world.air,0,0,1,still,1,world.flare);
+      const pose=cinPose(cinPoseState,time,dt,beat,light.wind,light.glint,0,0,1,still,1,world.flare,light.wind);
       const damp=1-Math.exp(-dt*10);
+      parallax+=((still?0:lookX)-parallax)*(1-Math.exp(-dt*3));
       camZoom+=((mv?.zoom||0)-camZoom)*damp;
       const clampView=x=>Math.max(-camZoom,Math.min(0,x));
       camX=clampView(camX+(clampView(-camZoom*.69+(mv?.x||0))-camX)*damp);
@@ -1067,6 +1088,7 @@
         const id=layer.id.slice(9);
         c.save();
         c.scale(.96,.96);
+        if(id==='bg'){c.translate(-10+parallax*9,-5);c.scale(1.013,1.013)}
         if(id==='signature')c.globalAlpha=0.88+Math.sin(time*2.1)*0.10;
         if(id==='blink')c.globalAlpha=blink;
         if(id==='x_glitch')c.globalAlpha=.54+.46*beat;
@@ -1102,6 +1124,7 @@
           c.save();c.scale(.96,.96);
           if(id==='bg'){
             cinSky(c,world,time,true);
+            windowReflection(c,1600,900,'center',time,lookX,light,.78);
             if(mv)cinRearType(c,line,now,cfg.wordAccent);
             cinAngel(c,world,time,pose,true);
           }else cinDetails(c,world,pose,blink,lookX+camX,lookY+camY,true,true);
@@ -1152,6 +1175,8 @@
           c.save();
           c.translate(x,y);
           kineticType(c,word,now,len,size,cfg.wordAccent,mv,true);
+          if(!still && !word.censored && cfg.particles)
+            lyricDust(c,word.text,len,size,line,now,mv?.color || '#bdedff',cfg.wordAccent);
           c.translate(-x,-y);
           if(word.censored && now>=word.start+.11){
             c.fillStyle='#e3ceff';
@@ -1909,5 +1934,5 @@
     meshes[id] = mesh;
   }
 
-  LAYER_DEFS.forEach(createLayerMesh);
+  if (!window.__KNR_NO_WEBGL) LAYER_DEFS.forEach(createLayerMesh);
 

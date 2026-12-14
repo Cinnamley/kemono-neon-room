@@ -645,7 +645,10 @@
   }
 
   window.wallpaperPropertyListener = {
+    setPaused(value) { wallpaper.pause(value); },
+    applyGeneralProperties(props) { wallpaper.cap(props?.fps); },
     applyUserProperties(props) {
+      if (props?.eco_mode) wallpaper.setEco(props.eco_mode.value);
       if (!props) return;
       if (props.parallax_strength) { cfg.parallax = props.parallax_strength.value; syncSliders(); }
       if (props.audio_reactivity)  { cfg.audio    = props.audio_reactivity.value;  syncSliders(); }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadAppSource } from './loadAppSource';
+import { loadAppSource } from './loadAppSource.ts';
 
 function loadVisualCraftHelpers() {
   const src = loadAppSource();

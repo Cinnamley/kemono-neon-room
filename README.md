@@ -1,12 +1,19 @@
 # Kemono Neon Room
 
-Hình nền tương tác với Cin, Shiro và Rei. Bảy bài nhạc đi kèm có lời đồng bộ và các cảnh được đặt theo từng đoạn nhạc.
+Hình nền tương tác với Cin, Shiro và Rei. Tám bài nhạc đi kèm có lời đồng bộ và các cảnh được đặt theo từng đoạn nhạc.
 
 ## Dùng trong Wallpaper Engine
 
-1. Chép thư mục dự án vào `wallpaper_engine/projects/myprojects/kemono-neon-room`. Giữ `index.html`, `project.json`, `preview.jpg` và thư mục `assets` cạnh nhau.
+1. Chép thư mục dự án vào `wallpaper_engine/projects/myprojects/kemono-neon-room`. Giữ `index.html`, `project.json`, `preview.jpg` cùng `styles.css`, `js/` và `assets/` cạnh nhau.
 2. Chọn **Kemono Neon Room** trong Wallpaper Engine.
 3. Bấm Cin để mở trình phát, Shiro để chỉnh chuyển động hoặc Rei để chỉnh đồ họa. Bấm đúp để vào cảnh riêng. Nhấn **Esc** để về phòng chính.
+
+## v14 · Living Wallpaper
+
+- Di chuột để hiện lại thanh điều khiển sau khoảng 5 giây không thao tác. Bảng chỉnh sửa đang mở sẽ giữ nguyên.
+- Bật **Tiết kiệm GPU** ở bảng chuyển động của Shiro hoặc trong thuộc tính Wallpaper Engine để giảm độ phân giải và giới hạn ở 30 FPS, xuống 20 FPS khi không phát nhạc và không tương tác.
+- WebGL thông thường giới hạn ở 60 FPS, xuống 30 FPS khi nghỉ. Canvas giới hạn ở 30 FPS. Wallpaper Engine có thể đặt mức thấp hơn và gửi tín hiệu tạm dừng khi ứng dụng khác chạy toàn màn hình.
+- Ánh sáng trên kính theo bass, gió theo âm trung và phản sáng theo âm cao. Bật hạt và hậu kỳ để thấy nét chữ tan dần ở cuối câu.
 
 ## Nhạc và lời hát
 

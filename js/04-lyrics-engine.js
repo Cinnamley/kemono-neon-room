@@ -1658,6 +1658,8 @@
         if(!isIdleDemo && cfg.filtersMaster && !prefersReducedMotion)
           drawWordAccent(lyricCtx,w,adjT,ww,inkH,cfg.wordAccent,IS_SOFTWARE_GL);
         kineticType(lyricCtx,w,adjT,ww,inkH,cfg.wordAccent,mvType,IS_SOFTWARE_GL,txt);
+        if (!isIdleDemo && !censorState && cfg.filtersMaster && cfg.particles && !prefersReducedMotion)
+          lyricDust(lyricCtx,txt,ww,inkH,chunk,adjT,mvType?.color || pal.mid,cfg.wordAccent);
         const makeBgFill = (ctx, midY = 0) => {
           const g = ctx.createLinearGradient(0, midY - inkH * 0.55, 0, midY + inkH * 0.55);
           if (isCurrent || fxType !== 'normal') {
@@ -1825,6 +1827,9 @@
       anchorX = Math.max(safeMinX + halfW, Math.min(safeMaxX - halfW, anchorX));
       anchorY = Math.max(safeMinY + halfH, Math.min(safeMaxY - halfH, anchorY));
 
+      if (!soloPlace && !isIdleDemo) {
+        anchorY = faceSafeY(anchorX,anchorY,halfW,halfH,W,H,safeMinY,safeMaxY,activeLyricDepthSlot);
+      }
       const exitLift = -(1 - exitP) * (isWhisper ? 10 : 16);
       const exitScale = 1.0 + (1 - exitP) * (isWhisper ? 0.015 : 0.032);
       const beatScale = 1.0 + (bassBeat * (isWhisper ? 0.005 : 0.020) + bpmBeatPulse * (isWhisper ? 0.003 : 0.010));
@@ -1933,6 +1938,8 @@
           if(!isIdleDemo && cfg.filtersMaster && !prefersReducedMotion)
             drawWordAccent(lyricCtx,w,adjT,ww,fontSize,cfg.wordAccent,IS_SOFTWARE_GL,isWhisper);
           kineticType(lyricCtx,w,adjT,ww,fontSize,cfg.wordAccent,mvType,IS_SOFTWARE_GL,txt);
+          if (!isIdleDemo && !censorState && cfg.filtersMaster && cfg.particles && !prefersReducedMotion)
+            lyricDust(lyricCtx,txt,ww,fontSize,chunk,adjT,mvType?.color || pal.mid,cfg.wordAccent);
           const strokeColor = isWhisper ? pal.whisperStroke : pal.stroke;
           const makeWordFill = (ctx, midY = 0) => {
             if (isWhisper) {

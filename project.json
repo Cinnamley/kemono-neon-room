@@ -4,6 +4,7 @@
   "file": "index.html",
   "general": {
     "properties": {
+      "eco_mode": {"order": 99, "type": "bool", "text": "Tiết kiệm GPU · 20–30 FPS", "value": false},
       "parallax_strength": {
         "order": 100,
         "text": "Độ sâu Parallax 2.5D",

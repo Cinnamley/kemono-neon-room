@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {loadAppSource} from './loadAppSource';
+import {loadAppSource} from './loadAppSource.ts';
 const html=loadAppSource();
 const advance=vm.runInNewContext(html.slice(html.indexOf('function advancePortraitShot('),html.indexOf('const portraitShot = {}'))+'; advancePortraitShot');
 const opts={char:'left',mode:1,playing:true,auto:true,voice:.7,high:.8,kick:.65,bpm:120,confidence:.9,expression:1};

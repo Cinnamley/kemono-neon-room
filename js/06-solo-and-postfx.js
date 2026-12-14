@@ -1483,7 +1483,8 @@
 
       // Tier 0 (back): Volumetric Diagonal Window God-Rays behind all 3 Kemono characters
       if (ti === 0 && atmosSnap.rayAlpha > 0.004) {
-        const ra = atmosSnap.rayAlpha;
+        const ra = atmosSnap.rayAlpha * (prefersReducedMotion ? 1 : .94 + .62*windowLight.low);
+        if (!prefersReducedMotion) windowReflection(ctx2d,W,H,soloState.displayChar,tSec,mouse.x,windowLight,str);
         ctx2d.save();
         const beamConfigs = [
           { x0: W * 0.84, y0: H * 0.04, x1: W * 0.14, y1: H * 0.88, spread: W * 0.14, ph: 0.0 },
@@ -1526,7 +1527,7 @@
         drawn++;
         const px = p.x * W;
         const py = p.y * H;
-        const twinkle = 0.62 + 0.38 * Math.sin(tSec * (1.3 + p.speed * 0.8) + p.phase);
+        const twinkle = .62 + (prefersReducedMotion ? 0 : .26*windowLight.glint) + .38 * Math.sin(tSec * (1.3 + p.speed * 0.8) + p.phase);
         const tierBoost = ti === 2 ? 0.72 : (ti === 1 ? 0.95 : 0.78);
         const alpha = Math.min(0.88, p.alpha * twinkle * tierBoost * Math.min(1.35, str));
         if (alpha < 0.02) continue;
@@ -1895,7 +1896,8 @@
       if (uScatter > .001) {
         vec3 diffuse = texture2D(uDiffusion,uv).rgb;
         vec3 room = max(vec3(0.0),1.0-col);
-        col += diffuse * room * (uScatter * .48);
+        float localLight = dot(diffuse,vec3(.299,.587,.114));
+        col += diffuse * room * (uScatter * mix(.57,.32,smoothstep(.16,.68,localLight)));
       } else if (uBloom > 0.008) {
         vec2 texel = (1.0 / max(vec2(320.0), uRes)) * (3.2 + uNight * 1.2);
         vec2 dTex = texel * 1.18;
@@ -1921,7 +1923,8 @@
         vec3 halationTint = mix(vec3(1.0, 0.96, 1.02), normalize(uRayTint + vec3(0.35)), 0.35);
         // Preserve line contrast inside white hair and luminous windows.
         float headroom = 1.0 - 0.94 * smoothstep(0.36, 0.96, dot(col, lumW));
-        col += bloomAcc * halationTint * headroom * uBloom * (1.0 - uWeatherDim * 0.25);
+        float adaptation = mix(1.12,.62,smoothstep(.18,.82,dot(bloomAcc,lumW)));
+        col += bloomAcc * halationTint * headroom * adaptation * uBloom * (1.0 - uWeatherDim * 0.25);
       }`}
 
       // 5C. Cinematic Anamorphic Horizontal Streak Flare & 35mm Warm Film Halation (strictly specular-gated > 0.76 luma)

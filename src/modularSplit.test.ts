@@ -29,7 +29,7 @@ test('Every linked stylesheet and classic JS module uses relative paths, exists 
   }
 
   const scriptMatches = [...rawHtml.matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(m => m[1]);
-  assert.equal(scriptMatches.length, 12, `Expected 12 ordered JS modules, got ${scriptMatches.length}`);
+  assert.equal(scriptMatches.length, 13, `Expected 13 ordered JS modules, got ${scriptMatches.length}`);
 
   const seen = new Set<string>();
   for (const src of scriptMatches) {
